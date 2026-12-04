@@ -1,6 +1,6 @@
 import {eventYoutubeId,eventYoutubeEmbed} from './event-youtube.js';
-import {presentationForm,preparePresentationImage} from './presentation.js?v=event2';
-import * as S from './shared-store.js?v=event2';
+import {presentationForm,preparePresentationImage} from './presentation.js?v=qrtext1';
+import * as S from './shared-store.js?v=qrtext1';
 import { scheduleFields, resizeSchedule, readSchedule, posterFields } from './movie-form.js';
 import { screeningsFor, validateScreenings } from './screenings.js';
 import { preparePoster, validatePosterFile } from './poster.js';
@@ -59,6 +59,7 @@ if(f.id==='specialEvent'){
  if(!media?.key)throw Error('Selecciona una imagen o video.');await S.saveEvent({active:true,key:media.key,title:v.title});
  }
 }
+else if(f.id==='qrCaption'){message('Publicando el texto…');await S.savePresentation({...db.presentation,qrLabel:v.qrLabel.trim()})}
 else if(f.id==='presentation'){message('Publicando y verificando la imagen…');const p={...db.presentation,bannerEnabled:f.elements.bannerEnabled.checked,qrEnabled:f.elements.qrEnabled.checked,bannerAlt:v.bannerAlt,qrLabel:v.qrLabel,qrUrl:v.qrUrl};if(removeImage){Object.assign(p,db.presentation);p[removeImage+'Image']='';p[removeImage+'Enabled']=false}else{for(const kind of ['banner','qr']){const file=f.elements[kind+'File'].files[0];if(file){p[kind+'Image']=await preparePresentationImage(file,kind);p[kind+'Enabled']=true}}}await S.savePresentation(p)}
 else if(f.id==='entry'){for(const k of ['active','free'])if(f.elements[k])v[k]=f.elements[k].checked;if('price'in v){if(!v.free&&v.price==='')throw Error('Indica el precio.');v.price=v.free?0:Number(v.price)}if (tab === 'movies') {
   v.screenings = readSchedule(f);
@@ -84,5 +85,5 @@ else if(f.id==='change'){await S.pinChange(v.old,v.next);action=''}
 else if(f.id==='settings'){if(v.token)sessionStorage.setItem('ccu-tmdb',v.token.trim());else sessionStorage.removeItem('ccu-tmdb')}
 else if(f.id==='import'){if(!confirm('¿Reemplazar todo el contenido local por este respaldo?'))return;S.restore(JSON.parse(await f.elements.file.files[0].text()))}
 else if(f.id==='lookup'){const params=new URLSearchParams({query:v.query,language:'es-MX'});if(v.year)params.set('year',v.year);matches=(await tmdb('/search/movie?'+params)).results;const box=out.querySelector('#results');box.replaceChildren();if(!matches.length)box.textContent='Sin coincidencias.';for(const m of matches.slice(0,12)){const b=document.createElement('button');b.type='button';b.textContent=m.title+' · '+(m.release_date||'');b.onclick=()=>show(async()=>{const entry=out.querySelector('#entry');let videos=(await tmdb('/movie/'+m.id+'/videos?language=es-MX')).results;if(!videos.length)videos=(await tmdb('/movie/'+m.id+'/videos?language=en-US')).results;const clip=videos.filter(x=>x.site==='YouTube').sort((a,b)=>Number(b.type==='Trailer')-Number(a.type==='Trailer'))[0];for(const [k,w] of Object.entries({title:m.title,year:m.release_date?.slice(0,4),tmdb:m.id,poster:m.poster_path?'https://image.tmdb.org/t/p/w780'+m.poster_path:'',synopsis:m.overview,trailer:clip?'https://youtu.be/'+clip.key:''}))if(entry.elements[k])entry.elements[k].value=w||'';message('Ficha cargada. Revisa y guarda los cambios.')});box.append(b)}return}
-await refresh();await render();message(f.id==='presentation'?(removeImage?'Imagen quitada y eliminación verificada. El lobby se actualizará en un máximo de 30 segundos.':'Cabecera y QR guardados y verificados. El lobby se actualizará en un máximo de 30 segundos.'):S.shared||S.cloud?'Cambios publicados. El lobby se actualizará en un máximo de 30 segundos.':'Borrador local.')} ).finally(()=>{panel.inert=false;delete submitted.dataset.saving});});
+await refresh();await render();message(f.id==='qrCaption'?'Texto del QR publicado y verificado. El lobby se actualizará en un máximo de 30 segundos.':f.id==='presentation'?(removeImage?'Imagen quitada y eliminación verificada. El lobby se actualizará en un máximo de 30 segundos.':'Cabecera y QR guardados y verificados. El lobby se actualizará en un máximo de 30 segundos.'):S.shared||S.cloud?'Cambios publicados. El lobby se actualizará en un máximo de 30 segundos.':'Borrador local.')} ).finally(()=>{panel.inert=false;delete submitted.dataset.saving});});
 async function tmdb(path){const t=sessionStorage.getItem('ccu-tmdb');if(!t)throw Error('Configura el token TMDB en esta pestaña.');const r=await fetch('https://api.themoviedb.org/3'+path,{headers:{Authorization:'Bearer '+t}});if(!r.ok)throw Error('Consulta TMDB rechazada ('+r.status+').');return r.json()}}
