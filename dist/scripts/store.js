@@ -1,8 +1,8 @@
-import { validateScreenings } from './screenings.js';
-import {uuid} from './id.js';
-import {seed} from './seed.js';
+import { validateScreenings } from './screenings.js?v=security1';
+import {uuid} from './id.js?v=security1';
+import {seed} from './seed.js?v=security1';
 import {config} from '../config/settings.js';
-import {allowed,roles} from './util.js';
+import {allowed,roles} from './util.js?v=security1';
 export const cloud=config.mode==='cloud', tables=['movies','candy','upcoming'];
 const key='cinema-ccu-v1', usersKey=key+'-users';
 let session=null,token='',cloudProfile=null;

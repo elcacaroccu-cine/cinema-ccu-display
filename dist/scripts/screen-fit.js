@@ -1,6 +1,5 @@
 // Keep the lobby display within the actual browser viewport, including TV toolbars.
 const surface = document.querySelector('#displaySurface');
-const fullscreen = document.querySelector('#fullscreen');
 let queued = false;
 function fit() {
   queued = false;
@@ -21,16 +20,4 @@ window.addEventListener('resize', scheduleFit);
 window.addEventListener('orientationchange', scheduleFit);
 surface.addEventListener('load', scheduleFit, true);
 document.addEventListener('fullscreenchange', scheduleFit);
-if (document.documentElement.requestFullscreen) {
-  fullscreen.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch { fullscreen.textContent = 'Usa pantalla completa del navegador'; }
-    scheduleFit();
-  });
-  document.addEventListener('fullscreenchange', () => {
-    fullscreen.textContent = document.fullscreenElement ? 'Salir de pantalla completa' : 'Pantalla completa';
-  });
-} else fullscreen.hidden = true;
 fit();

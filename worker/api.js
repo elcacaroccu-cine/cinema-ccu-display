@@ -1,28 +1,19 @@
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
+import {InputError,MAX_BODY,plain,pick,recordFields,validate,validateRecord,imageValue,mediaSignature,boundedBytes,publicCatalog} from './security.js';
+export {validate} from './security.js';
 const defaultPresentation={bannerEnabled:true,bannerImage:'https://cinema-ccu-display.diosdelcine.chatgpt.site/assets/ciclo-cuerpos.png',bannerAlt:'Cuerpos políticamente revolucionarios · 9 al 15 de noviembre de 2026',qrEnabled:true,qrImage:'https://cinema-ccu-display.diosdelcine.chatgpt.site/assets/facebook-qr.png',qrUrl:'https://www.facebook.com/salasdecinedearte/',qrLabel:'Síguenos en Facebook'};
 export function validatePresentation(p){
- if(!p||typeof p!=='object')throw Error('Presentación inválida.');
- for(const k of ['bannerImage','qrImage']){
-  const v=p[k];if(typeof v!=='string'||v.length>650000||!(v===''||/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v)||v.startsWith('https://cinema-ccu-display.diosdelcine.chatgpt.site/assets/')))throw Error('Imagen inválida. Usa JPG, PNG o WebP.');
- }
- for(const k of ['bannerEnabled','qrEnabled'])if(typeof p[k]!=='boolean')throw Error('Visibilidad inválida.');
- if(typeof p.bannerAlt!=='string'||p.bannerAlt.length>200||typeof p.qrLabel!=='string'||p.qrLabel.length>100)throw Error('Texto demasiado largo.');
- if(p.qrUrl){try{if(new URL(p.qrUrl).protocol!=='https:')throw Error()}catch{throw Error('El enlace debe comenzar con https://');}}
- return Object.fromEntries(Object.keys(defaultPresentation).map(k=>[k,p[k]]));
+ if(!plain(p))throw new InputError('Presentación inválida.');
+ for(const k of ['bannerImage','qrImage']){if(typeof p[k]!=='string')throw new InputError('Imagen inválida.');imageValue(p[k])}
+ for(const k of ['bannerEnabled','qrEnabled'])if(typeof p[k]!=='boolean')throw new InputError('Visibilidad inválida.');
+ if(typeof p.bannerAlt!=='string'||p.bannerAlt.length>200||typeof p.qrLabel!=='string'||p.qrLabel.length>100)throw new InputError('Texto demasiado largo.');
+ if(typeof p.qrUrl!=='string'||p.qrUrl.length>2048)throw new InputError('Enlace inválido.');
+ if(p.qrUrl){try{const u=new URL(p.qrUrl);if(u.protocol!=='https:'||u.username||u.password)throw Error()}catch{throw new InputError('El enlace debe comenzar con https://');}}
+ return pick(p,Object.keys(defaultPresentation));
 }
 const roles=['Administrador','Programación','Dulcería','Consulta'];
-const tables=['movies','candy','upcoming'];
-const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});
-export function validate(db){
- if(!db||!tables.every(t=>Array.isArray(db[t])))throw Error('Contenido inválido.');
- for(const t of tables)for(const r of db[t]){
-  if(!r.id||!r.title||typeof r.title!=='string')throw Error('Cada ficha necesita título e identificador.');
-  if(t==='movies'){
-   const fs=r.screenings||[{date:r.date,time:r.time,room:r.room}];
-   if(fs.length<1||fs.length>5||fs.some(f=>!/^\d{4}-\d{2}-\d{2}$/.test(f.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(f.time)||!String(f.room||'').trim()))throw Error('Revisa las funciones (1 a 5), fecha, horario y sala.');
-  }
- }
-}
+const tables=Object.keys(recordFields);
+const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export function can(role,table){return role==='Administrador'||role==='Programación'&&['movies','upcoming'].includes(table)||role==='Dulcería'&&table==='candy'}
 export async function identity(req,env){
  const email=(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase();
@@ -31,84 +22,120 @@ export async function identity(req,env){
  const m=await env.DB.prepare('SELECT email,role,active FROM members WHERE email=?').bind(email).first();
  return m?.active?{id:email,name:email,role:m.role,active:true}:null;
 }
+async function catalog(env,seed){const row=await env.DB.prepare('SELECT payload,revision FROM catalog WHERE id=1').first();return {row,db:row?JSON.parse(row.payload):structuredClone(seed),revision:row?.revision||0}}
+async function checkedEvent(b,env){
+ if(!plain(b)||typeof b.active!=='boolean')throw new InputError('Estado de evento inválido.');
+ if(!b.active)return {active:false};
+ if(typeof b.title!=='string'||b.title.length>120)throw new InputError('Título de evento inválido.');
+ if(b.source==='youtube'){
+  const id=eventYoutubeId(b.youtubeUrl);if(!id)throw new InputError('Pega un enlace válido a un video de YouTube.');
+  return {active:true,source:'youtube',youtubeId:id,youtubeUrl:'https://www.youtube.com/watch?v='+id,title:b.title};
+ }
+ if(!/^[a-f0-9-]{36}$/.test(b.key||''))throw new InputError('Primero sube un archivo.');
+ const media=await env.BUCKET.head('events/'+b.key);if(!media)throw new InputError('El archivo del evento ya no está disponible.');
+ return {active:true,key:b.key,type:media.httpMetadata.contentType,title:b.title};
+}
 export async function api(req,env,seed){
- const path=new URL(req.url).pathname;
+ const url=new URL(req.url),path=url.pathname;
  try{
   if(path==='/api/state'&&req.method==='GET'){
-   const row=await env.DB.prepare('SELECT payload,revision FROM catalog WHERE id=1').first();
-   const db=row?JSON.parse(row.payload):seed;return json({data:{...db,presentation:db.presentation||defaultPresentation},revision:row?.revision||0});
+   const {db,revision}=await catalog(env,seed);return json({data:publicCatalog(db,defaultPresentation),revision});
   }
+  const user=await identity(req,env);
   if(path.startsWith('/api/event-media/')&&['GET','HEAD'].includes(req.method)){
    const key=path.slice('/api/event-media/'.length);
    if(!/^[a-f0-9-]{36}$/.test(key))return json({error:'Archivo inválido.'},404);
+   const {db}=await catalog(env,seed);
+   if(user?.role!=='Administrador'&&!(db.specialEvent?.active===true&&db.specialEvent.key===key))return json({error:'Archivo no publicado.'},404);
    const object=await env.BUCKET.get('events/'+key,{range:req.headers});
    if(!object)return json({error:'Archivo no encontrado.'},404);
-   const headers=new Headers({'Content-Type':object.httpMetadata.contentType,'Cache-Control':'public, max-age=31536000, immutable','Accept-Ranges':'bytes','Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'});
+   const headers=new Headers({'Content-Type':object.httpMetadata.contentType,'Cache-Control':'no-store','Accept-Ranges':'bytes','Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'});
    const range=object.range;let status=200;
    if(range){const offset=range.offset??Math.max(0,object.size-range.suffix),length=range.length??object.size-offset;headers.set('Content-Range',`bytes ${offset}-${offset+length-1}/${object.size}`);headers.set('Content-Length',String(length));status=206}else headers.set('Content-Length',String(object.size));
    return new Response(req.method==='HEAD'?null:object.body,{status,headers});
   }
-  const user=await identity(req,env);
   if(path==='/api/me'&&req.method==='GET'){
    const members=user?.role==='Administrador'?(await env.DB.prepare('SELECT email,role,active FROM members').all()).results.map(m=>({id:m.email,name:m.email,role:m.role,active:!!m.active})):[];
    return json({user,members});
   }
   if(!user)return json({error:'Inicia sesión con una cuenta autorizada.'},403);
+  if(path==='/api/admin-state'&&req.method==='GET'){
+   const {db,revision}=await catalog(env,seed);return json({data:{...db,presentation:db.presentation||defaultPresentation},revision});
+  }
+  if(path==='/api/history'&&req.method==='GET'){
+   if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
+   const versions=(await env.DB.prepare('SELECT revision,archived_at,actor,action FROM catalog_history ORDER BY revision DESC LIMIT 100').all()).results;
+   const audit=(await env.DB.prepare('SELECT id,created_at,actor,action,target FROM audit_log ORDER BY id DESC LIMIT 1000').all()).results;
+   return json({versions,audit});
+  }
   if(req.method!=='POST')return json({error:'Método no permitido.'},405);
-  if(req.headers.get('Origin')!==new URL(req.url).origin)return json({error:'Origen no autorizado.'},403);
+  if(req.headers.get('Origin')!==url.origin)return json({error:'Origen no autorizado.'},403);
   if(path==='/api/event-upload'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
-   const type=req.headers.get('Content-Type'),limit=50*1024*1024;
+   const type=req.headers.get('Content-Type');
    if(!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(type))return json({error:'Usa JPG, PNG, WebP, MP4 o WebM.'},415);
-   if(Number(req.headers.get('Content-Length'))>limit)return json({error:'Máximo 50 MB.'},413);
-   if(!req.body)return json({error:'Archivo vacío.'},400);
-   const key=crypto.randomUUID();let size=0;
-   const stream=req.body.pipeThrough(new TransformStream({transform(chunk,controller){size+=chunk.byteLength;if(size>limit)throw Error('Máximo 50 MB.');controller.enqueue(chunk)}}));
-   const bytes=await new Response(stream).arrayBuffer();
-   if(!bytes.byteLength)return json({error:'Archivo vacío.'},400);
-   await env.BUCKET.put('events/'+key,bytes,{httpMetadata:{contentType:type}});
+   const bytes=await boundedBytes(req,50*1024*1024);
+   if(!mediaSignature(bytes,type))throw new InputError('El contenido del archivo no corresponde con su formato.',415);
+   const key=crypto.randomUUID();await env.BUCKET.put('events/'+key,bytes,{httpMetadata:{contentType:type}});
    return json({key,type});
   }
-  if(!req.headers.get('Content-Type')?.includes('application/json'))return json({error:'Formato no permitido.'},415);
-  const text=await req.text();if(text.length>12000000)return json({error:'El contenido excede 12 MB.'},413);
-  const b=JSON.parse(text);
+  if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Formato no permitido.'},415);
+  let b;try{b=JSON.parse(new TextDecoder().decode(await boundedBytes(req,MAX_BODY)))}catch(e){if(e instanceof InputError)throw e;throw new InputError('JSON inválido.')}
+  if(!plain(b))throw new InputError('Solicitud inválida.');
   if(path==='/api/members'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
    const email=String(b.name||b.id||'').trim().toLowerCase();
-   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email===env.OWNER_EMAIL?.toLowerCase())throw Error('Indica un correo válido distinto de la cuenta propietaria.');
-   if(b.id&&b.name&&b.id.toLowerCase()!==email)throw Error('Para cambiar un correo, elimina el acceso anterior y agrega el nuevo.');
-   if(!b.remove&&!roles.includes(b.role))throw Error('Rol inválido.');
-   if(b.remove)await env.DB.prepare('DELETE FROM members WHERE email=?').bind(email).run();
-   else await env.DB.prepare('INSERT INTO members(email,role,active) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET role=excluded.role,active=excluded.active').bind(email,b.role,b.active?1:0).run();
+   if(email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email===env.OWNER_EMAIL?.toLowerCase())throw new InputError('Indica un correo válido distinto de la cuenta propietaria.');
+   if(b.id&&b.name&&b.id.toLowerCase()!==email)throw new InputError('Para cambiar un correo, elimina el acceso anterior y agrega el nuevo.');
+   if(!b.remove&&(!roles.includes(b.role)||typeof b.active!=='boolean'))throw new InputError('Rol o estado inválido.');
+   const change=b.remove?env.DB.prepare('DELETE FROM members WHERE email=?').bind(email):env.DB.prepare('INSERT INTO members(email,role,active) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET role=excluded.role,active=excluded.active').bind(email,b.role,b.active?1:0);
+   const action=b.remove?'Retirar acceso':'Acceso: '+b.role+' · '+(b.active?'activo':'inactivo');
+   await env.DB.batch([change,env.DB.prepare('INSERT INTO audit_log(actor,action,target) VALUES(?,?,?)').bind(user.id,action,email)]);
    return json({ok:true});
   }
-  if(!['/api/record','/api/presentation','/api/event'].includes(path))return json({error:'Ruta no encontrada.'},404);
-  if(path==='/api/event'?user.role!=='Administrador':path==='/api/presentation'?!['Administrador','Programación'].includes(user.role):(!tables.includes(b.table)||!can(user.role,b.table)))return json({error:'No tienes permiso para esta sección.'},403);
-  const old=await env.DB.prepare('SELECT payload,revision FROM catalog WHERE id=1').first();
-  const revision=old?.revision||0;
-  if(b.revision!==revision)return json({error:'Otra persona actualizó la cartelera. Cierra y vuelve a abrir Administrar antes de guardar.'},409);
-  const db=old?JSON.parse(old.payload):structuredClone(seed),list=db[b.table];
-  if(path==='/api/event'){
-   if(typeof b.active!=='boolean')throw Error('Estado inválido.');
-   if(b.active&&b.source==='youtube'){
-    const id=eventYoutubeId(b.youtubeUrl);if(!id)throw Error('Pega un enlace válido a un video de YouTube.');
-    db.specialEvent={active:true,source:'youtube',youtubeId:id,youtubeUrl:'https://www.youtube.com/watch?v='+id,title:String(b.title||'Evento especial').slice(0,120)};
-   }else if(b.active){
-    if(!/^[a-f0-9-]{36}$/.test(b.key||''))throw Error('Primero sube un archivo.');
-    const media=await env.BUCKET.head('events/'+b.key);if(!media)throw Error('El archivo no existe.');
-    db.specialEvent={active:true,key:b.key,type:media.httpMetadata.contentType,title:String(b.title||'Evento especial').slice(0,120)};
-   }else db.specialEvent={...(db.specialEvent||{}),active:false};
-  }else if(path==='/api/presentation'){db.presentation=validatePresentation(b.presentation)}else{
-  const row=b.row;
-  if(!row||typeof row!=='object')throw Error('Ficha inválida.');
-  const i=list.findIndex(r=>r.id===row.id);
-  if(row.id&&i<0)throw Error('La ficha ya no existe.');
-  if(b.remove){if(i<0)throw Error('Ficha inexistente.');list.splice(i,1)}
-  else if(i>=0)list[i]=row;else list.push({...row,id:crypto.randomUUID()});
+  if(!['/api/record','/api/presentation','/api/event','/api/restore'].includes(path))return json({error:'Ruta no encontrada.'},404);
+  const permit=path==='/api/record'?tables.includes(b.table)&&can(user.role,b.table):path==='/api/presentation'?['Administrador','Programación'].includes(user.role):user.role==='Administrador';
+  if(!permit)return json({error:'No tienes permiso para esta sección.'},403);
+  const {row:old,db:previous,revision}=await catalog(env,seed);
+  if(!Number.isSafeInteger(b.revision)||b.revision!==revision)return json({error:'Otra persona actualizó la cartelera. Vuelve a abrir Administrar antes de guardar.'},409);
+  let db=structuredClone(previous),action;
+  if(path==='/api/restore'){
+   let restored;
+   if(Number.isSafeInteger(b.version)){
+    const snapshot=await env.DB.prepare('SELECT payload FROM catalog_history WHERE revision=?').bind(b.version).first();
+    if(!snapshot)throw new InputError('La versión solicitada ya no está en el historial.',404);
+    restored=JSON.parse(snapshot.payload);
+   }else restored=b.data;
+   validate(restored);
+   db=Object.fromEntries(tables.map(t=>[t,restored[t]]));
+   db.presentation=validatePresentation(restored.presentation||previous.presentation||defaultPresentation);
+   db.specialEvent=await checkedEvent(restored.specialEvent||{active:false},env);
+   action=Number.isSafeInteger(b.version)?'Restaurar versión '+b.version:'Importar respaldo JSON';
+  }else if(path==='/api/event'){
+   if(b.active===false)db.specialEvent={...(db.specialEvent||{}),active:false};
+   else db.specialEvent=await checkedEvent({...b,title:b.title||'Evento especial'},env);
+   action=b.active?'Iniciar evento: '+db.specialEvent.title:'Finalizar evento';
+  }else if(path==='/api/presentation'){
+   db.presentation=validatePresentation(b.presentation);action='Actualizar cabecera y QR';
+  }else{
+   if(!plain(b.row))throw new InputError('Ficha inválida.');
+   const list=db[b.table],i=list.findIndex(r=>r.id===b.row.id);
+   if(b.row.id&&i<0)throw new InputError('La ficha ya no existe.');
+   if(b.remove){if(i<0)throw new InputError('Ficha inexistente.');action='Eliminar '+b.table+': '+String(list[i].title).slice(0,200);list.splice(i,1)}
+   else{if(i<0&&list.length>=1500)throw new InputError('Máximo 1500 fichas por sección.');const record={...b.row,id:b.row.id||crypto.randomUUID()};validateRecord(b.table,record);if(i>=0)list[i]=record;else list.push(record);action=(i>=0?'Editar ':'Agregar ')+b.table+': '+record.title.slice(0,200)}
   }
-  validate(db);
-  const result=old?await env.DB.prepare('UPDATE catalog SET payload=?,revision=revision+1 WHERE id=1 AND revision=?').bind(JSON.stringify(db),revision).run():await env.DB.prepare('INSERT OR IGNORE INTO catalog(id,payload,revision) VALUES(1,?,1)').bind(JSON.stringify(db)).run();
+  // Validate the changed record above; legacy records are not rewritten by unrelated edits.
+  const payload=JSON.stringify(db);if(new TextEncoder().encode(payload).length>MAX_BODY)throw new InputError('El catálogo supera el límite permitido.',413);
+  let result;
+  if(old)result=await env.DB.prepare('UPDATE catalog SET payload=?,revision=revision+1,updated_by=?,change_action=? WHERE id=1 AND revision=?').bind(payload,user.id,action,revision).run();
+  else{
+   // Seed and first update form one transaction. The trigger archives the initial state.
+   const results=await env.DB.batch([
+    env.DB.prepare('INSERT OR IGNORE INTO catalog(id,payload,revision) VALUES(1,?,0)').bind(JSON.stringify(previous)),
+    env.DB.prepare('UPDATE catalog SET payload=?,revision=revision+1,updated_by=?,change_action=? WHERE id=1 AND revision=0').bind(payload,user.id,action)
+   ]);result=results[1];
+  }
   if(result.meta.changes!==1)return json({error:'Otra persona guardó primero. Actualiza antes de volver a guardar.'},409);
   return json({ok:true,revision:revision+1});
- }catch(e){return json({error:e.message||'No se pudo guardar.'},400)}
+ }catch(e){if(e instanceof InputError)return json({error:e.message},e.status);console.error('CCU API error',e.name);return json({error:'No se pudo completar la operación. Intenta de nuevo.'},500)}
 }

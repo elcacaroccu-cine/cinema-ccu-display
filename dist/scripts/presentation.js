@@ -1,5 +1,5 @@
-import {esc,safeImage} from './util.js';
-import {validatePosterFile} from './poster.js';
+import {esc,safeImage} from './util.js?v=security1';
+import {validatePosterFile} from './poster.js?v=security1';
 export function renderPresentation(p={}){
  const banner=document.querySelector('#cycleBanner'),qr=document.querySelector('#socialQr');
  banner.hidden=p.bannerEnabled===false||!p.bannerImage;

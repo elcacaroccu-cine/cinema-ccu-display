@@ -1,5 +1,5 @@
-import { esc, safeImage } from './util.js';
-import { screeningsFor } from './screenings.js';
+import { esc, safeImage } from './util.js?v=security1';
+import { screeningsFor } from './screenings.js?v=security1';
 
 export function scheduleFields(record) {
   const screenings = screeningsFor(record);

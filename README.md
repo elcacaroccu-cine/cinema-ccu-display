@@ -64,3 +64,18 @@ En **Configuración / TMDB**, ingresa un API Read Access Token de TMDB. Se conse
 Las pruebas automatizadas se ejecutaron en modo local. El acceso real a TMDB y la instalación de SQL/RLS en un proyecto Supabase quedan pendientes de credenciales. El simulacro se crea una sola vez; las funciones de ejemplo caducan normalmente al pasar las fechas. Para cargar la cartelera real, edita el calendario en administración. Antes de operar dos pantallas en producción, valida Supabase con dos navegadores, un usuario por rol y el monitor físico del vestíbulo.
 
 No se adjunta una licencia abierta a los logotipos institucionales ni a materiales de terceros.
+
+## Seguridad y vista informativa — diciembre de 2026
+
+La portada pública ya no muestra «Administrar» ni «Pantalla completa». La administración permanece en `https://cinema-ccu-display.diosdelcine.chatgpt.site/?admin=1`, con identidad de ChatGPT y permisos verificados en el servidor. Conocer esa URL no concede acceso. Los eventos tampoco muestran controles administrativos públicos.
+
+- `/api/state` entrega solo campos publicados y fichas activas; `/api/admin-state` requiere una cuenta autorizada. El historial y las restauraciones son exclusivos de Administrador.
+- La migración `0001_security_history.sql` agrega instantáneas automáticas de las 100 versiones anteriores y un registro de las últimas 1000 operaciones sobre catálogo y usuarios. El historial comienza con el primer cambio después de esta actualización; no recupera cambios anteriores a su instalación.
+- En **Respaldos**, el administrador puede descargar el catálogo, importar JSON o restaurar una versión. Cada restauración guarda primero el estado reemplazado. Los usuarios no se restauran con la cartelera. Los archivos de eventos permanecen en R2; un respaldo JSON no contiene sus bytes.
+- La escritura y la copia previa son atómicas mediante un trigger de SQLite/D1. Si la copia falla, la publicación también falla. Se mantiene el control de revisiones para evitar sobrescribir cambios concurrentes.
+- El servidor valida campos, tipos, fechas civiles, funciones, URLs, tamaños y firmas de PNG/JPEG/WebP/MP4/WebM. La comprobación de firma no es un antivirus ni una garantía de que todos los códecs funcionen en todas las TV.
+- El Site aplica CSP, `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, HSTS y política de referencias. GitHub Pages recibe CSP en HTML; sus cabeceras de servidor las controla GitHub. La administración se realiza en el Site protegido, nunca en Pages.
+- Los archivos de eventos sin publicar requieren acceso de administrador. No se pueden revocar copias que un tercero ya haya descargado, incluidos archivos previamente servidos con caché prolongada.
+- No se modifican las contraseñas, MFA, permisos del proveedor ni sus respaldos internos. Las instantáneas del catálogo son recuperación dentro de la misma base de datos, no un respaldo independiente ante pérdida de esa base.
+
+Pruebas: `node --test tests/*.test.mjs`. Compilación del Worker: `node scripts/build-worker.mjs`. Vista previa: `npm run dev -- --port 4173` (solo lectura pública, sin identidad de administrador simulada).

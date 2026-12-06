@@ -1,4 +1,4 @@
-import {uuid} from './id.js';
+import {uuid} from './id.js?v=security1';
 // Dates are civil dates in Puebla. UTC arithmetic avoids browser/time-zone drift.
 export function pueblaDate(offset = 0, now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', {
