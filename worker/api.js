@@ -135,7 +135,9 @@ export async function api(req,env,seed){
     env.DB.prepare('UPDATE catalog SET payload=?,revision=revision+1,updated_by=?,change_action=? WHERE id=1 AND revision=0').bind(payload,user.id,action)
    ]);result=results[1];
   }
-  if(result.meta.changes!==1)return json({error:'Otra persona guardó primero. Actualiza antes de volver a guardar.'},409);
+  // D1 counts trigger writes too; a successful update can change several rows.
+  // The revision predicate still guarantees zero changes when another writer wins.
+  if(!(result.meta.changes>0))return json({error:'Otra persona guardó primero. Actualiza antes de volver a guardar.'},409);
   return json({ok:true,revision:revision+1});
  }catch(e){if(e instanceof InputError)return json({error:e.message},e.status);console.error('CCU API error',e.name);return json({error:'No se pudo completar la operación. Intenta de nuevo.'},500)}
 }

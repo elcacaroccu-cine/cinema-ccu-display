@@ -97,3 +97,21 @@ test('legacy IMDb references and Vimeo trailers remain editable without unsafe d
  validateRecord('movies',{...seed.movies[0],tmdb:'https://www.imdb.com/es/title/tt17278206/',trailer:'https://vimeo.com/1178306116'});
  assert.throws(()=>validateRecord('movies',{...seed.movies[0],tmdb:'https://evil.example/'}));
 });
+test('D1 trigger-inclusive change counts report successful saves and concurrent lost writes correctly',async()=>{
+ const env=environment();
+ assert.equal((await change(env,'Guardado con respaldo',0)).status,200);
+ assert.equal((await change(env,'Segundo guardado con respaldo',1)).status,200);
+ assert.equal((await state(env)).revision,2);
+ assert.equal((await state(env,'/api/history')).versions.length,2);
+ const prepare=env.DB.prepare;
+ let raced=false;
+ env.DB.prepare=query=>{
+  const stmt=prepare(query);
+  if(query.startsWith('UPDATE catalog SET payload=')){
+   const run=stmt.run;stmt.run=async()=>{if(!raced){raced=true;env.sql.exec('UPDATE catalog SET revision=revision+1 WHERE id=1')}return run()};
+  }
+  return stmt;
+ };
+ assert.equal((await change(env,'No sobrescribir',2)).status,409);
+ assert.equal((await state(env)).data.movies[0].title,'Segundo guardado con respaldo');
+});
