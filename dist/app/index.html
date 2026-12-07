@@ -4,13 +4,14 @@
 <meta name="theme-color" content="#f4eedf"><meta name="description" content="Películas, horarios y eventos de Cinema CCU. Instala la cartelera en tu celular.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cinema CCU"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; media-src https://cinema-ccu-display.diosdelcine.chatgpt.site; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
-<title>Cinema CCU · Cartelera</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="stylesheet" href="./app.css"><script type="module" src="./app.js"></script>
+<title>Cinema CCU · Cartelera</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="stylesheet" href="./app.css"><script defer src="./startup.js"></script><script type="module" src="./app.js"></script>
 </head><body>
 <a class="skip" href="#cartelera">Ir a la cartelera</a>
 <header class="brand"><a href="./" aria-label="Cinema CCU, inicio"><img src="./icon-192.png" width="48" height="48" alt=""><span><strong>Cinema CCU</strong><small>Salas de Cine de Arte · Puebla</small></span></a><button id="install" type="button">Instalar</button></header>
 <main>
 <div class="intro"><p class="eyebrow">Tu próxima visita al cine</p><h1>En pantalla<span>.</span></h1><p>Historias para ver, pensar y compartir.</p></div>
 <div class="connection"><p id="status" role="status">Cargando la cartelera compartida…</p><button id="refresh" type="button">Actualizar</button></div>
+<div id="startupProblem" class="empty" role="status" hidden><p>La aplicación está tardando en iniciar. Puedes recargarla o abrir el otro enlace público.</p><button id="reloadApp" type="button">Volver a cargar</button><p><a href="https://elcacaroccu-cine.github.io/cinema-ccu-display/app/">Abrir Cinema CCU en GitHub Pages</a></p></div>
 <p id="updateNotice" hidden>Hay una nueva versión. <button id="update" type="button">Actualizar aplicación</button></p>
 <section id="banner" aria-label="Ciclo de cine" hidden></section>
 <nav class="sections" aria-label="Secciones"><a href="#cartelera">Cartelera</a><a href="#eventos">Eventos</a><a href="#dulceria">Dulcería</a></nav>

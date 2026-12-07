@@ -31,7 +31,8 @@ function renderExtras(){
 }
 async function refresh(){
  if(busy)return;busy=true;$('#refresh').disabled=true;
- try{const result=await loadCatalog();db=result.data;const next=JSON.stringify(db)+dates()[0];if(next!==signature){signature=next;renderFilms();renderExtras()}
+ try{const result=await loadCatalog();db=result.data;const next=JSON.stringify(db)+dates()[0];if(next!==signature){renderFilms();renderExtras();signature=next}
+  document.documentElement.setAttribute('data-app-ready','true');document.dispatchEvent(new Event('ccu-ready'));
   document.body.classList.toggle('offline',result.offline);
   const stamp=new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short',timeZone:'America/Mexico_City'}).format(result.savedAt);
   $('#status').textContent=result.offline?'Sin conexión con la cartelera · Copia del '+stamp+' (Puebla). Los horarios pueden haber cambiado.':'Actualizada: '+stamp+' · Puebla'+(result.saved?'':' · No se pudo guardar la copia sin conexión.');
@@ -46,13 +47,15 @@ function installed(){return matchMedia('(display-mode: standalone)').matches||na
 $('#install').hidden=installed();
 addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('#install').hidden=false});
 addEventListener('appinstalled',()=>{installPrompt=null;$('#install').hidden=true});
-$('#install').addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice}else $('#installHelp').showModal()});
-if('serviceWorker' in navigator){
+$('#install').addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice}else {const help=$('#installHelp');if(typeof help.showModal==='function')help.showModal();else help.setAttribute('open','')}});
+refresh();
+try{if('serviceWorker' in navigator){
+ const hadController=!!navigator.serviceWorker.controller;
  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
   registration=reg;const notify=()=>{if(reg.waiting&&navigator.serviceWorker.controller)$('#updateNotice').hidden=false};notify();
   reg.addEventListener('updatefound',()=>{reg.installing?.addEventListener('statechange',notify)});
  }).catch(()=>{});
- let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload()});
+ let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading||!hadController)return;reloading=true;location.reload()});
  $('#update').addEventListener('click',()=>registration?.waiting?.postMessage({type:'ACTIVATE'}));
-}
-refresh();
+}}catch{}
+
