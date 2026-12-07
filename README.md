@@ -79,3 +79,19 @@ La portada pública ya no muestra «Administrar» ni «Pantalla completa». La a
 - No se modifican las contraseñas, MFA, permisos del proveedor ni sus respaldos internos. Las instantáneas del catálogo son recuperación dentro de la misma base de datos, no un respaldo independiente ante pérdida de esa base.
 
 Pruebas: `node --test tests/*.test.mjs`. Compilación del Worker: `node scripts/build-worker.mjs`. Vista previa: `npm run dev -- --port 4173` (solo lectura pública, sin identidad de administrador simulada).
+
+## Aplicación instalable (PWA)
+
+Enlace público: https://cinema-ccu-display.diosdelcine.chatgpt.site/app/
+
+También disponible en GitHub Pages: https://elcacaroccu-cine.github.io/cinema-ccu-display/app/
+
+Android: abrir en Chrome y pulsar Instalar, o usar el menú del navegador. iPhone/iPad: abrir en Safari → Compartir → Añadir a pantalla de inicio; activar Abrir como app web si aparece.
+
+La aplicación es informativa y no incluye administración ni controles de pantalla completa. Comparte la API pública del lobby y actualiza cada 30 segundos mientras está visible, al regresar a la app y al recuperar conexión. Incluye búsqueda, fechas de Puebla, todas las funciones agrupadas por película y sala, sinopsis, avances, eventos y dulcería. Los cambios de programación se hacen desde la administración habitual.
+
+Guarda el catálogo público tras una descarga correcta. Sin conexión muestra la fecha de esa copia y advierte que puede estar desactualizada. Imágenes externas, videos y YouTube necesitan conexión. El navegador puede borrar la copia si falta espacio o el usuario elimina sus datos. No se almacenan videos ni datos privados.
+
+El service worker solo controla `/app/` y guarda una lista explícita de recursos de la aplicación. No intercepta APIs, administración, consultas con parámetros, archivos privados ni terceros. La descarga del catálogo omite credenciales. Para publicar una nueva versión del código de la app, incrementar el identificador de caché en `dist/app/sw.js`; se ofrece Actualizar aplicación cuando queda una versión en espera.
+
+Manifest e iconos PNG de 192 y 512 px, más Apple de 180 px, con rutas relativas para ambos alojamientos. Las pruebas `tests/pwa.test.mjs` cubren rutas, manifiesto, iconos, agrupación, copia sin conexión, fallos de almacenamiento y exclusión de APIs privadas. La verificación en navegador no sustituye la instalación en dispositivos físicos Android/iOS.

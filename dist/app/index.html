@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es-MX"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4eedf"><meta name="description" content="Películas, horarios y eventos de Cinema CCU. Instala la cartelera en tu celular.">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cinema CCU"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; media-src https://cinema-ccu-display.diosdelcine.chatgpt.site; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Cinema CCU · Cartelera</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="stylesheet" href="./app.css"><script type="module" src="./app.js"></script>
+</head><body>
+<a class="skip" href="#cartelera">Ir a la cartelera</a>
+<header class="brand"><a href="./" aria-label="Cinema CCU, inicio"><img src="./icon-192.png" width="48" height="48" alt=""><span><strong>Cinema CCU</strong><small>Salas de Cine de Arte · Puebla</small></span></a><button id="install" type="button">Instalar</button></header>
+<main>
+<div class="intro"><p class="eyebrow">Tu próxima visita al cine</p><h1>En pantalla<span>.</span></h1><p>Historias para ver, pensar y compartir.</p></div>
+<div class="connection"><p id="status" role="status">Cargando la cartelera compartida…</p><button id="refresh" type="button">Actualizar</button></div>
+<p id="updateNotice" hidden>Hay una nueva versión. <button id="update" type="button">Actualizar aplicación</button></p>
+<section id="banner" aria-label="Ciclo de cine" hidden></section>
+<nav class="sections" aria-label="Secciones"><a href="#cartelera">Cartelera</a><a href="#eventos">Eventos</a><a href="#dulceria">Dulcería</a></nav>
+<section id="cartelera" aria-labelledby="filmsTitle"><div class="sectionHeading"><span class="eyebrow">Películas y funciones</span><h2 id="filmsTitle">Elige tu función</h2></div><label class="search">Buscar película<input id="search" type="search" placeholder="Título de la película" autocomplete="off"></label><div id="days" class="days" aria-label="Fecha de las funciones"></div><p class="hint">Horarios de Puebla · Programación sujeta a cambios.</p><div id="films" class="films"><p class="empty">Cargando películas…</p></div></section>
+<section id="eventos" aria-labelledby="eventsTitle"><div class="sectionHeading"><span class="eyebrow">Para tu agenda</span><h2 id="eventsTitle">Eventos y próximamente</h2></div><div id="events" class="events"></div></section>
+<section id="dulceria" aria-labelledby="candyTitle"><div class="sectionHeading"><span class="eyebrow">Acompaña tu película</span><h2 id="candyTitle">Dulcería</h2></div><div id="candy" class="products"></div></section>
+<aside id="social" hidden></aside>
+</main><footer><strong>Cinema CCU</strong><p>Salas de Cine de Arte · Puebla</p><a href="https://www.facebook.com/salasdecinedearte/" target="_blank" rel="noopener noreferrer">Visita nuestra página de Facebook</a></footer>
+<dialog id="installHelp" aria-labelledby="installTitle"><h2 id="installTitle">Cinema CCU en tu celular</h2><p><strong>Android:</strong> abre este enlace en Chrome. En su menú, elige «Instalar aplicación» o «Añadir a la pantalla de inicio».</p><p><strong>iPhone o iPad:</strong> abre el enlace en Safari, toca Compartir y «Añadir a pantalla de inicio». Si aparece, activa «Abrir como app web» y toca Añadir.</p><p>Si estás dentro de WhatsApp o Facebook, abre primero el enlace en el navegador de tu teléfono.</p><form method="dialog"><button>Cerrar</button></form></dialog>
+<noscript>Activa JavaScript para consultar la programación actualizada.</noscript>
+</body></html>
