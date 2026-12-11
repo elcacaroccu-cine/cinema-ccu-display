@@ -2,18 +2,50 @@
 
 Fecha de corte: 2026-12-11, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
-## Etapas y puertas de salida
+## Macroetapas y puertas de salida
+
+Estas seis macroetapas agrupan la agenda original 00–20; no la sustituyen ni autorizan saltos. El número «1» de macroetapa y el «01» de agenda se distinguen explícitamente.
 
 | Etapa | Alcance | Entrega verificable | Estado |
 | --- | --- | --- | --- |
-| 0 · Gobierno del repositorio | Protocolo, inventario histórico, dependencias, riesgos y pruebas de referencia | Documentos en rama independiente y revisión sin publicación | Etapa actual; resultados en TESTS.md |
-| 1 · Conciliación y diagnóstico | Comparar GitHub, fuente Sites y despliegues; elegir fuente de verdad; revisar README y automatizaciones | Plan de conciliación sin pérdida de funciones, propuesta de protección de ramas y entorno de pruebas | Pendiente de autorización; no iniciado |
+| 0 · Gobierno del repositorio | Protocolo, inventario histórico, dependencias, riesgos y pruebas de referencia | Documentos en rama independiente y revisión sin publicación | Etapa 00 entregada en PR #1, pendiente de integración autorizada |
+| 1 · Conciliación y diagnóstico | Comparar GitHub, fuente Sites y despliegues; elegir fuente de verdad; revisar README y automatizaciones | Plan de conciliación sin pérdida de funciones, propuesta de protección de ramas y entorno de pruebas | Auditoría 01 entregada en AUDIT.md; conciliación y correcciones aún no implementadas |
 | 2 · Diseño multisede | Sedes, salas, cineclubes, permisos centrales/locales, catálogo compartido y programación por sede | Modelo, contratos API, amenaza de acceso cruzado, migración, presupuesto y reversión propuestos | Pendiente; sin arquitectura definitiva |
 | 3 · Implementación aislada | Incrementos pequeños del modelo y permisos; preservar sede Cinema CCU | Pruebas de aislamiento entre dos sedes, regresión y migración/reversión en datos de prueba | Pendiente |
 | 4 · Piloto | Cinema CCU y una sede asociada autorizada | Validación de operadores, TV, iPhone/Safari/Chrome, Android, accesibilidad y costes observados | Pendiente |
 | 5 · Expansión gradual | Incorporación de sedes aprobadas | Manual operativo, respaldo independiente, monitoreo y aceptación por sede | Pendiente |
 
 Finalizar una etapa no autoriza la siguiente. No se promete calendario ni coste sin medir alcance, volumen y servicios. Las funciones históricas pendientes siguen registradas en [REQUIREMENTS.md](REQUIREMENTS.md); no se pierden ni se incorporan automáticamente a una entrega.
+
+## Agenda original 00–20 y correspondencia
+
+Agenda recuperada del historial «Viabilidad de expansión cinematográfica» del 11 de diciembre de 2026. Se conservan secuencia, temas y objetivos; la columna de macroetapa es una correspondencia de planificación, no una renumeración. Las etapas transversales pueden apoyar varias macroetapas.
+
+| Etapa original | Tema / objetivo conservado | Macroetapa relacionada | Estado |
+| --- | --- | --- | --- |
+| 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
+| 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Pendiente, no iniciada |
+| 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Pendiente |
+| 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Pendiente |
+| 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | Pendiente |
+| 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | Pendiente; inspección preliminar en 01 no la sustituye |
+| 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | Pendiente; evaluación preliminar en 01 no la sustituye |
+| 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | Pendiente |
+| 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | Pendiente |
+| 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | Pendiente |
+| 11 | Gestor de sedes — crear cineclubes | 3 Implementación | Pendiente |
+| 12 | Generador de páginas — carteleras automáticas | 3 Implementación | Pendiente |
+| 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | Pendiente |
+| 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | Pendiente |
+| 15 | Aplicación multisede — red de consulta | 3 Implementación | Pendiente |
+| 16 | Cultura cinematográfica — contenidos | 3 Implementación | Pendiente |
+| 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | Pendiente |
+| 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | Pendiente |
+| 19 | Prueba piloto — validación | 4 Piloto | Pendiente |
+| 20 | Producción y documentación — liberación | 5 Expansión gradual | Pendiente; requiere autorización de publicación |
+
+La etapa 01 incluye únicamente diagnóstico de rendimiento, seguridad, operación y PWA. No adelanta las implementaciones de 03–07 ni la arquitectura definitiva de 08. La propuesta de fuente de verdad y la conciliación están documentadas, no ejecutadas. La siguiente puerta de decisión es 02: respaldos independientes y entorno aislado, previa autorización.
 
 ## Dependencias y riesgos identificados antes de cambios
 

@@ -1,0 +1,706 @@
+{
+  "source": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/bd40330566f3cd1aa742194c357d9d75d435eb88?recursive=1",
+  "retrievedDate": "2026-12-11",
+  "sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+  "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/bd40330566f3cd1aa742194c357d9d75d435eb88",
+  "tree": [
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e746eff5ef5cb78a1a3b8a5d13082f1b2919815a",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/e746eff5ef5cb78a1a3b8a5d13082f1b2919815a"
+    },
+    {
+      "path": ".github/workflows",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f3a84341c9e9a0412699082c6d70f32911aaa388",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/f3a84341c9e9a0412699082c6d70f32911aaa388"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a23ac0d23bd925b062cf5acffee1925c72298b5",
+      "size": 676,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/2a23ac0d23bd925b062cf5acffee1925c72298b5"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bcdbdcb19ab0d1eddb23e78ed9398c5de97d8e1",
+      "size": 36,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/1bcdbdcb19ab0d1eddb23e78ed9398c5de97d8e1"
+    },
+    {
+      "path": ".openai",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "805bf21bd79a46217cd219671c7af6a29ea31390",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/805bf21bd79a46217cd219671c7af6a29ea31390"
+    },
+    {
+      "path": ".openai/hosting.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31171f86ff8d158defe359de14d08b6f2b729fdf",
+      "size": 95,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/31171f86ff8d158defe359de14d08b6f2b729fdf"
+    },
+    {
+      "path": "PRUEBAS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a2de1031c3b1b74108023a73f4a60334d76dcb2",
+      "size": 2606,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/8a2de1031c3b1b74108023a73f4a60334d76dcb2"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5991edd36e35384cef63471b870c36c100f121c5",
+      "size": 14066,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5991edd36e35384cef63471b870c36c100f121c5"
+    },
+    {
+      "path": "SUPABASE_SETUP.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0ff4cea81f38270b393ec42a29f9d3c06156c1d",
+      "size": 2012,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/c0ff4cea81f38270b393ec42a29f9d3c06156c1d"
+    },
+    {
+      "path": "dist",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "983933f548edbf70f330778bf983688d2717cfb5",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/983933f548edbf70f330778bf983688d2717cfb5"
+    },
+    {
+      "path": "dist/app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b7d8b62bf4d93ddd350bd7e4d5de44a827d77b3a",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/b7d8b62bf4d93ddd350bd7e4d5de44a827d77b3a"
+    },
+    {
+      "path": "dist/app/app.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59ef925dcf5732f0bb451dbef68a0de5a45cf37c",
+      "size": 5666,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/59ef925dcf5732f0bb451dbef68a0de5a45cf37c"
+    },
+    {
+      "path": "dist/app/app.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa4c57e7582c840c3fed17f220c929a450831448",
+      "size": 7733,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/aa4c57e7582c840c3fed17f220c929a450831448"
+    },
+    {
+      "path": "dist/app/catalog.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "860a6c13772b23488375b3867722e6152290fbb0",
+      "size": 2116,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/860a6c13772b23488375b3867722e6152290fbb0"
+    },
+    {
+      "path": "dist/app/icon-180.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "542f476d9c92c84e00f69cbb8e05da6fc1363aaa",
+      "size": 1980,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/542f476d9c92c84e00f69cbb8e05da6fc1363aaa"
+    },
+    {
+      "path": "dist/app/icon-192.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9da8196d65fb73c84cb8a8bb183269736b7bc384",
+      "size": 2098,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/9da8196d65fb73c84cb8a8bb183269736b7bc384"
+    },
+    {
+      "path": "dist/app/icon-512.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44984f87bfb21a54f2f2893cd6fd524a7f4ec081",
+      "size": 5889,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/44984f87bfb21a54f2f2893cd6fd524a7f4ec081"
+    },
+    {
+      "path": "dist/app/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fef6885d6794194463c30b9f54f0017155fb703d",
+      "size": 4456,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/fef6885d6794194463c30b9f54f0017155fb703d"
+    },
+    {
+      "path": "dist/app/manifest.webmanifest",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f5dde0d7796cb87fbeb2a858c8e7a44ce009169",
+      "size": 550,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/4f5dde0d7796cb87fbeb2a858c8e7a44ce009169"
+    },
+    {
+      "path": "dist/app/placeholder.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc885ba41e99572356c00396ae437df405b51c7",
+      "size": 244,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5fc885ba41e99572356c00396ae437df405b51c7"
+    },
+    {
+      "path": "dist/app/screenings.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b66a197c93f662619f76ac6eb86381cca385f40d",
+      "size": 2681,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/b66a197c93f662619f76ac6eb86381cca385f40d"
+    },
+    {
+      "path": "dist/app/startup.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f4a6345affcfea3f53e17ea23f595178120eb0c",
+      "size": 552,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5f4a6345affcfea3f53e17ea23f595178120eb0c"
+    },
+    {
+      "path": "dist/app/sw.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "786b982f7bb37646db2cf7fddb216b38546546cf",
+      "size": 1412,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/786b982f7bb37646db2cf7fddb216b38546546cf"
+    },
+    {
+      "path": "dist/app/util.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6d90a39d4ff8ec44d01b7266bf098162b35f280",
+      "size": 1560,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/e6d90a39d4ff8ec44d01b7266bf098162b35f280"
+    },
+    {
+      "path": "dist/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8f86c9a7f5c741ea67b3d067efa4e5c2951c2b4a",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/8f86c9a7f5c741ea67b3d067efa4e5c2951c2b4a"
+    },
+    {
+      "path": "dist/assets/agua.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d84f3e843db4aed498304141f9c5760341753e5",
+      "size": 958,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/4d84f3e843db4aed498304141f9c5760341753e5"
+    },
+    {
+      "path": "dist/assets/bosque.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd193fc9400cff5c55782eece7385cda408e5f34",
+      "size": 2835,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/cd193fc9400cff5c55782eece7385cda408e5f34"
+    },
+    {
+      "path": "dist/assets/cafe.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5cb191338463032a592d45010536fdffb21b1fb",
+      "size": 1006,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a5cb191338463032a592d45010536fdffb21b1fb"
+    },
+    {
+      "path": "dist/assets/chocolate.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0e9fd397d5b617812d3f4aacb2e41ad40e1e2ea",
+      "size": 2396,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a0e9fd397d5b617812d3f4aacb2e41ad40e1e2ea"
+    },
+    {
+      "path": "dist/assets/ecos.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9066d9d3e54aa2dc00b21b3adf42653efedadcde",
+      "size": 2692,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/9066d9d3e54aa2dc00b21b3adf42653efedadcde"
+    },
+    {
+      "path": "dist/assets/frankenstein.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76cc406b20695aa40fe9764565047d740762cad0",
+      "size": 1148,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/76cc406b20695aa40fe9764565047d740762cad0"
+    },
+    {
+      "path": "dist/assets/helado.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f882a5758f4f01e0d72746b07dbd0ea590bacc72",
+      "size": 1352,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/f882a5758f4f01e0d72746b07dbd0ea590bacc72"
+    },
+    {
+      "path": "dist/assets/irlandes.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9419d96457a5821917561195f49b4fbe0b536db9",
+      "size": 1058,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/9419d96457a5821917561195f49b4fbe0b536db9"
+    },
+    {
+      "path": "dist/assets/logo-cinema-ccu-horizontal.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0090ed42e393c4a261a4af904599aa22e1e42ef9",
+      "size": 55897,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/0090ed42e393c4a261a4af904599aa22e1e42ef9"
+    },
+    {
+      "path": "dist/assets/logo-cinema-ccu-icon.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50b06a0e1ab9c257f5d1bb810c67c37a7783c15f",
+      "size": 76318,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/50b06a0e1ab9c257f5d1bb810c67c37a7783c15f"
+    },
+    {
+      "path": "dist/assets/nubes.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23d1539ecd625ed882799812a57b125a97c5e42c",
+      "size": 1185,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/23d1539ecd625ed882799812a57b125a97c5e42c"
+    },
+    {
+      "path": "dist/assets/palomitas.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a726430eccd04bf0fcd76ae5ae3f3d139a55690d",
+      "size": 12334,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a726430eccd04bf0fcd76ae5ae3f3d139a55690d"
+    },
+    {
+      "path": "dist/assets/pinocho.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a970da0c2e9c90443fa7ef56f897a7b8a228407",
+      "size": 1116,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/0a970da0c2e9c90443fa7ef56f897a7b8a228407"
+    },
+    {
+      "path": "dist/assets/placeholder.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5fc885ba41e99572356c00396ae437df405b51c7",
+      "size": 244,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5fc885ba41e99572356c00396ae437df405b51c7"
+    },
+    {
+      "path": "dist/assets/refresco.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a4e38ee8ad4479ec766480fa1855ac6fad2ff89",
+      "size": 892,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/0a4e38ee8ad4479ec766480fa1855ac6fad2ff89"
+    },
+    {
+      "path": "dist/assets/roma.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21cbee8f3ba3c0d4b76f92475432fec88bc6fd4a",
+      "size": 8112,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/21cbee8f3ba3c0d4b76f92475432fec88bc6fd4a"
+    },
+    {
+      "path": "dist/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d716b77507f28b8e07c8ace1b2fddf6141edea23",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/d716b77507f28b8e07c8ace1b2fddf6141edea23"
+    },
+    {
+      "path": "dist/config/settings.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "248bedd12b091886ad34c33ef5246c1bf798ee21",
+      "size": 105,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/248bedd12b091886ad34c33ef5246c1bf798ee21"
+    },
+    {
+      "path": "dist/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "91f4ce6ba8912a048013e90feee15e6ed02f04a9",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/91f4ce6ba8912a048013e90feee15e6ed02f04a9"
+    },
+    {
+      "path": "dist/data/cartelera.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa8725ca1f606d71578975aad4e7f2fe908e1176",
+      "size": 20806,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/fa8725ca1f606d71578975aad4e7f2fe908e1176"
+    },
+    {
+      "path": "dist/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e345043e30ae97625cdeb0e860170af765cee195",
+      "size": 2336,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/e345043e30ae97625cdeb0e860170af765cee195"
+    },
+    {
+      "path": "dist/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ea563f328240ecc9d7de622dc2ff51e68f51e505",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/ea563f328240ecc9d7de622dc2ff51e68f51e505"
+    },
+    {
+      "path": "dist/scripts/event-youtube.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af7f6c7f7d4280ba006846d6a5c2d0041209ba82",
+      "size": 805,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/af7f6c7f7d4280ba006846d6a5c2d0041209ba82"
+    },
+    {
+      "path": "dist/scripts/id.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8bc0d0a63404c5790a4dc0050c2a21ffb30244f",
+      "size": 271,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/d8bc0d0a63404c5790a4dc0050c2a21ffb30244f"
+    },
+    {
+      "path": "dist/scripts/main.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fd32d9bd0f6df66dc3cc7406354695aea6f71f6",
+      "size": 6998,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/0fd32d9bd0f6df66dc3cc7406354695aea6f71f6"
+    },
+    {
+      "path": "dist/scripts/movie-form.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70eb15cdddd032e5d21a581cf961dbb2e54b2604",
+      "size": 2676,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/70eb15cdddd032e5d21a581cf961dbb2e54b2604"
+    },
+    {
+      "path": "dist/scripts/panel.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd5231690844f2fb26bd29514f514c4da39827ac",
+      "size": 20886,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/fd5231690844f2fb26bd29514f514c4da39827ac"
+    },
+    {
+      "path": "dist/scripts/poster.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1dda4ae06655eb2692918620b4c0b08b121f2b58",
+      "size": 1383,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/1dda4ae06655eb2692918620b4c0b08b121f2b58"
+    },
+    {
+      "path": "dist/scripts/presentation.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "194333f8628b2c5f396d7d4284c0d4e4fdb9374d",
+      "size": 4021,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/194333f8628b2c5f396d7d4284c0d4e4fdb9374d"
+    },
+    {
+      "path": "dist/scripts/published.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f42406e60ff02ffaefef6a8db1eabeeb66c4a4a4",
+      "size": 450,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/f42406e60ff02ffaefef6a8db1eabeeb66c4a4a4"
+    },
+    {
+      "path": "dist/scripts/screen-fit.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "823a582e3a685910e28fa6e3f54a0934b3929c6e",
+      "size": 1101,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/823a582e3a685910e28fa6e3f54a0934b3929c6e"
+    },
+    {
+      "path": "dist/scripts/screenings.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c3f51438a98244ffec5145a43a56ab7b49a7186",
+      "size": 2233,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/4c3f51438a98244ffec5145a43a56ab7b49a7186"
+    },
+    {
+      "path": "dist/scripts/seed.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a6717bdb59fe9d1bf58a68545a6f8a728f85778",
+      "size": 4692,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5a6717bdb59fe9d1bf58a68545a6f8a728f85778"
+    },
+    {
+      "path": "dist/scripts/shared-store.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "feeccaf936cf4fdae03b5247e895689ce3e270ff",
+      "size": 2923,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/feeccaf936cf4fdae03b5247e895689ce3e270ff"
+    },
+    {
+      "path": "dist/scripts/special-event.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "252dac65df5e04f913a0099a321f808655adc402",
+      "size": 1904,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/252dac65df5e04f913a0099a321f808655adc402"
+    },
+    {
+      "path": "dist/scripts/store.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3fe12e365f6f9c48f4e6ff2b72becf0f0dae804f",
+      "size": 5821,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/3fe12e365f6f9c48f4e6ff2b72becf0f0dae804f"
+    },
+    {
+      "path": "dist/scripts/text-scroll.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "819d1c19a75eba6c83f0f6283c35cd6d6bc9bfd3",
+      "size": 722,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/819d1c19a75eba6c83f0f6283c35cd6d6bc9bfd3"
+    },
+    {
+      "path": "dist/scripts/util.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb3848a47d60fcb0314ff0a3a5a47279a32d0671",
+      "size": 1787,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/eb3848a47d60fcb0314ff0a3a5a47279a32d0671"
+    },
+    {
+      "path": "dist/styles",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a066ef002cc876b89fec6628bfe86693bc1267f7",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/a066ef002cc876b89fec6628bfe86693bc1267f7"
+    },
+    {
+      "path": "dist/styles/display.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7cffb6844e066e6ce3393edad399f797cab461d",
+      "size": 13706,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a7cffb6844e066e6ce3393edad399f797cab461d"
+    },
+    {
+      "path": "drizzle",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "83fc756f83f073b9b80698dd176ac3cf60e7f218",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/83fc756f83f073b9b80698dd176ac3cf60e7f218"
+    },
+    {
+      "path": "drizzle/0000_shared.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b02103be33edf6e86f1bade4535cddfa411be89",
+      "size": 234,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/8b02103be33edf6e86f1bade4535cddfa411be89"
+    },
+    {
+      "path": "drizzle/0001_security_history.sql",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cd354815d752e954deb4eed290d30aacf804960",
+      "size": 1320,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/6cd354815d752e954deb4eed290d30aacf804960"
+    },
+    {
+      "path": "drizzle/meta",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e8c6515c1ae682d2a2bfa47eaf3e3259c66ec41a",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/e8c6515c1ae682d2a2bfa47eaf3e3259c66ec41a"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b914429eb63ea5a6ad55b2514968e4ee36e0e4c0",
+      "size": 248,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/b914429eb63ea5a6ad55b2514968e4ee36e0e4c0"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7328ea93b4cd3bd3b82f71b159851d5803416561",
+      "size": 194,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/7328ea93b4cd3bd3b82f71b159851d5803416561"
+    },
+    {
+      "path": "preview-1920x1080.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e942db6037b099da1cb1dff16dd95a070c472ac3",
+      "size": 596613,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/e942db6037b099da1cb1dff16dd95a070c472ac3"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6aa5657bdcf11ab0c4fe42df3bea86f8f5ac0aee",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/6aa5657bdcf11ab0c4fe42df3bea86f8f5ac0aee"
+    },
+    {
+      "path": "scripts/build-worker.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbd46b45db134c48255619743f892c8af08a93aa",
+      "size": 1995,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/cbd46b45db134c48255619743f892c8af08a93aa"
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93f994a2ae3bf5dbcb08c1741c5889249cd6199b",
+      "size": 1210,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/93f994a2ae3bf5dbcb08c1741c5889249cd6199b"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d315694f703fdb2b06d12d731404436c83bdc1aa",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/d315694f703fdb2b06d12d731404436c83bdc1aa"
+    },
+    {
+      "path": "tests/display.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93d4ca2ef336eb6e6b3119dc488135a360b653d4",
+      "size": 2555,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/93d4ca2ef336eb6e6b3119dc488135a360b653d4"
+    },
+    {
+      "path": "tests/event-youtube.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f40abee270ca2a333a1927f36f6c0440b1300d63",
+      "size": 1160,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/f40abee270ca2a333a1927f36f6c0440b1300d63"
+    },
+    {
+      "path": "tests/published.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95f4a0e91f0402732b3a7fb16e00eb053ef1c2c4",
+      "size": 933,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/95f4a0e91f0402732b3a7fb16e00eb053ef1c2c4"
+    },
+    {
+      "path": "tests/pwa.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a690b3bafe4f57f13f44136c1c0ad2f22393cc37",
+      "size": 9128,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a690b3bafe4f57f13f44136c1c0ad2f22393cc37"
+    },
+    {
+      "path": "tests/screenings.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2813cd9ea0e213d59d8fc6bbd8774b666bbf6fd2",
+      "size": 4884,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/2813cd9ea0e213d59d8fc6bbd8774b666bbf6fd2"
+    },
+    {
+      "path": "tests/security.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6898fef4945c86605d10be0f66fcdfdc1b458456",
+      "size": 9803,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/6898fef4945c86605d10be0f66fcdfdc1b458456"
+    },
+    {
+      "path": "tests/shared-api.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f55f7af4b3b18039425896acb843576200df23fb",
+      "size": 9502,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/f55f7af4b3b18039425896acb843576200df23fb"
+    },
+    {
+      "path": "tests/support.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0509d430a7a894a706422d1150a1e12b9841eb3",
+      "size": 997,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/c0509d430a7a894a706422d1150a1e12b9841eb3"
+    },
+    {
+      "path": "tests/users.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c13a8cdc71296dd8268283e6efcdcbe8cf3ba2",
+      "size": 4480,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/a2c13a8cdc71296dd8268283e6efcdcbe8cf3ba2"
+    },
+    {
+      "path": "worker",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "76db05316e4573a476f920f1211ef2bb3da4c040",
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/trees/76db05316e4573a476f920f1211ef2bb3da4c040"
+    },
+    {
+      "path": "worker/api.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b592b709b4118c6c3db5ddf2f43f6112141e3f27",
+      "size": 12231,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/b592b709b4118c6c3db5ddf2f43f6112141e3f27"
+    },
+    {
+      "path": "worker/headers.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "907e58f8d6e74374c3e03025e302a7f4a2ba7736",
+      "size": 1007,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/907e58f8d6e74374c3e03025e302a7f4a2ba7736"
+    },
+    {
+      "path": "worker/security.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d66bbfde6328ddd4c954860c7b4fd810251af96",
+      "size": 6482,
+      "url": "https://api.github.com/repos/elcacaroccu-cine/cinema-ccu-display/git/blobs/5d66bbfde6328ddd4c954860c7b4fd810251af96"
+    }
+  ],
+  "truncated": false
+}

@@ -1,0 +1,77 @@
+{
+  "method": "Local Node test runner; SQLite in memory and mocks; no live writes. GitHub snapshot verified against all 74 remote blob SHAs before execution.",
+  "results": [
+    {
+      "source": "sites",
+      "source_sha": "66096606b8cbcdd107422efe7b4d981834a11cad",
+      "runtime": "v24.24.0",
+      "started_at_utc": "2026-12-11T20:03:05.327974+00:00",
+      "command": "node --test tests/display.test.mjs tests/event-youtube.test.mjs tests/premieres.test.mjs tests/published.test.mjs tests/pwa.test.mjs tests/references.test.mjs tests/screenings.test.mjs tests/security.test.mjs tests/shared-api.test.mjs tests/users.test.mjs",
+      "exit_code": 0,
+      "summary": {
+        "tests": 68,
+        "pass": 68,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1267.515908
+      },
+      "log": "sites-node24.txt"
+    },
+    {
+      "source": "sites",
+      "source_sha": "66096606b8cbcdd107422efe7b4d981834a11cad",
+      "runtime": "v22.24.0",
+      "started_at_utc": "2026-12-11T20:03:11.065456+00:00",
+      "command": "npm exec --yes --package=node@22 -- node --test tests/display.test.mjs tests/event-youtube.test.mjs tests/premieres.test.mjs tests/published.test.mjs tests/pwa.test.mjs tests/references.test.mjs tests/screenings.test.mjs tests/security.test.mjs tests/shared-api.test.mjs tests/users.test.mjs",
+      "exit_code": 0,
+      "summary": {
+        "tests": 68,
+        "pass": 68,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 1061.610804
+      },
+      "log": "sites-node22.txt"
+    },
+    {
+      "source": "github",
+      "source_sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+      "runtime": "v24.24.0",
+      "started_at_utc": "2026-12-11T20:03:15.813726+00:00",
+      "command": "node --test tests/display.test.mjs tests/event-youtube.test.mjs tests/published.test.mjs tests/pwa.test.mjs tests/screenings.test.mjs tests/security.test.mjs tests/shared-api.test.mjs tests/users.test.mjs",
+      "exit_code": 0,
+      "summary": {
+        "tests": 57,
+        "pass": 57,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 998.76027
+      },
+      "log": "github-node24.txt"
+    },
+    {
+      "source": "github",
+      "source_sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+      "runtime": "v22.24.0",
+      "started_at_utc": "2026-12-11T20:03:20.333514+00:00",
+      "command": "npm exec --yes --package=node@22 -- node --test tests/display.test.mjs tests/event-youtube.test.mjs tests/published.test.mjs tests/pwa.test.mjs tests/screenings.test.mjs tests/security.test.mjs tests/shared-api.test.mjs tests/users.test.mjs",
+      "exit_code": 0,
+      "summary": {
+        "tests": 57,
+        "pass": 57,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0,
+        "duration_ms": 873.934459
+      },
+      "log": "github-node22.txt"
+    }
+  ]
+}
