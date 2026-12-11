@@ -1,0 +1,62 @@
+# Requisitos conservados y evolución multisede
+
+Fuente: instrucciones aprobadas del titular en el historial de Cinema CCU y revisión del repositorio al 2026-12-11. Ninguna omisión autoriza eliminar una función existente. Agregar IDs nuevos; no borrar requisitos para hacer pasar una entrega. Cambios de alcance deben quedar aprobados y registrados en CHANGELOG.md.
+
+## Referencias y significado de estados
+
+- **S**: fuente Sites examinada, commit `66096606b8cbcdd107422efe7b4d981834a11cad`.
+- **G**: GitHub main examinado, commit `bd40330566f3cd1aa742194c357d9d75d435eb88`.
+- **Presente**: se identificó implementación; no certifica todos los dispositivos ni servicios reales. Pruebas ejecutadas: [TESTS.md](TESTS.md).
+- **Pendiente**: solicitud conservada sin implementación completa comprobada.
+
+GitHub y Sites no son equivalentes. Los archivos indicados pueden existir solo en S; antes de modificar, localizar la versión correspondiente. Esta etapa no verifica una nueva publicación remota ni modifica el catálogo operativo.
+
+## Operación e identidad existentes
+
+| ID | Requisito y aceptación que debe preservarse | Estado / referencia |
+| --- | --- | --- |
+| HIS-01 | Una imagen por película, fecha y sala con todos los horarios; salas distintas separadas, etiqueta «Sala» visible | Presente S/G; `dist/scripts/screenings.js`, tests/screenings.test.mjs |
+| HIS-02 | Capturar de 1 a 5 funciones individuales con fecha/hora/sala, editar sin perder datos; entrada libre o precio | Presente S/G; movie-form.js, screenings.js |
+| HIS-03 | Cine estreno por periodo inclusivo, 1–5 horas, días de semana y excepciones; periodo independiente por sala; no capturar cada fecha | Presente S, no G; premiere-form.js, tests/premieres.test.mjs; límite actual 366 días |
+| HIS-04 | Buscar película/TMDB y conservar título, año, clasificación, sinopsis, premios, póster, tráiler y referencias; permitir corrección manual | Presente S/G; panel.js, store.js; integración real TMDB pendiente de esta revisión |
+| HIS-05 | Subir, sustituir y quitar póster local cuando falte en línea; optimizar sin deformar, conservar en respaldo y al editar | Presente S/G; poster.js, movie-form.js; JPEG/PNG/WebP hasta 10 MB de entrada |
+| HIS-06 | Lobby con hoy/mañana/tercer día, rotación, controles, dulcería/precios y avances con alternativa ante error | Presente S/G; main.js; reproducción externa no garantizada |
+| HIS-07 | Fondo claro, lectura a distancia, horarios y hora visibles, sin crecimiento de página por sinopsis larga | Presente S/G; display.css, screen-fit.js, text-scroll.js; TV física pendiente |
+| HIS-08 | Franja de cabecera entre «En pantalla» y «Agenda», tamaño fijo, imagen completa sin estirar; carga, reemplazo y botón quitar con publicación compartida | Presente S/G; presentation.js; medida actual de diseño TV 800 × 86 px, imagen recomendada 1600 × 172 px; sustituye recomendación histórica 1600 × 144. El escalado cambia los píxeles físicos |
+| HIS-09 | QR inferior derecho editable, imagen propia, enlace y texto libre editable; destino original Facebook Salas de Cine de Arte | Presente S/G; presentation.js; cambiar enlace no reescribe el destino codificado en la imagen QR |
+| HIS-10 | Evento especial imagen/video en loop hasta detener desde administración; URL YouTube en loop; volver al catálogo sin perderlo | Presente S/G; special-event.js, event-youtube.js, API/R2; permisos/autoplay/codecs dependen del navegador |
+| HIS-11 | Publicar desde computadoras autorizadas y reflejar cambios en lobby y PWA; detectar conflicto de revisión, no confirmar falsamente un guardado | Presente S/G; shared-store.js, published.js, catalog.js; consulta periódica 30 s y reanudación de app |
+| HIS-12 | Administración independiente del lobby, no requerir reiniciar para entrar; conservar enlace antiguo | Presente S, no G; `/admin/`, entry.js; `/?admin=1` redirige |
+| HIS-13 | Alta/edición/desactivación de usuarios y roles; validar en servidor; nunca permitir escritura anónima | Presente S/G; worker/api.js, security.js; no confundir PIN local legado con identidad del servicio compartido |
+| HIS-14 | Respaldos JSON, historial, restauración autorizada, protección de datos frente a conflictos | Presente S/G; drizzle, tests/security.test.mjs; usuarios y bytes de R2 no se restauran con JSON |
+| HIS-15 | PWA informativa instalable sin Administración/Pantalla completa, búsqueda, películas, horarios, salas, eventos y dulcería | Presente S/G; dist/app; instalación física iOS/Android pendiente |
+| HIS-16 | Arranque Safari/Chrome iPhone resistente a almacenamiento bloqueado; offline público con fecha/aviso y recuperación de red | Código presente S/G; startup.js, catalog.js, sw.js; corrección física iPhone no certificada |
+| HIS-17 | Identidad oficial Cinema CCU e iconos correctos; estética editorial inspirada en MUBI; imágenes sin deformar | Diseño e iconos recientes presentes S, no G; dist/app; icono instalado puede requerir renovación del acceso |
+| HIS-18 | Enlaces externos fiables a TMDB/IMDb para ampliar información, atribución y sin token privado en PWA | Referencias editoriales presentes S; references.js; no inventar información faltante |
+| HIS-19 | Compatibilidad con funciones individuales, datos antiguos y respaldos existentes | Presente S/G con diferencias de versión; no convertir ni eliminar fichas existentes automáticamente |
+
+## Solicitudes pendientes o parcialmente cubiertas
+
+| ID | Solicitud conservada | Criterio pendiente |
+| --- | --- | --- |
+| PEN-01 | Evitar suspensión durante operación de lobby | No se identificó uso de Wake Lock en scripts inspeccionados; evaluar soporte y ajustes de TV. No prometer controlar la suspensión del sistema desde la web |
+| PEN-02 | Ubicación en CCU, comercios, hospitales, gasolineras, restaurantes, hoteles, comida rápida y transporte por Cúmulo de Virgo/Atlixcáyotl | Diseño, fuentes verificables, rutas actuales, accesibilidad y privacidad; sin directorio local implementado. Geolocalización hoy está deshabilitada por Permissions-Policy |
+| PEN-03 | Distribución móvil | PWA es el alcance aprobado de implementación; aplicaciones nativas/tiendas no entregadas ni autorizadas automáticamente por este documento |
+| PEN-04 | Imagen arbitraria que llene una franja conservando todo su contenido y proporción | Se conserva completa con márgenes si la proporción difiere; llenar sin márgenes exige recorte o rediseño. No afirmar que cualquier imagen cumple los tres objetivos a la vez |
+| PEN-05 | Versión/idioma/subtítulos distintos por sala | Separación por sala existe; revisar necesidad de un campo explícito de versión/idioma sin perder descripciones actuales |
+| PEN-06 | Unificación GitHub/Sites y operación móvil/TV certificada | Conciliación y pruebas físicas de etapa separada; preservar correcciones recientes |
+
+## Objetivo multisede aprobado; criterios propuestos por validar
+
+El objetivo es una plataforma para Expansión Cinematográfica BUAP y cineclubes asociados. Estos criterios guían el diseño; no afirman implementación ni aprobación de una arquitectura concreta.
+
+| ID | Criterio de diseño propuesto |
+| --- | --- |
+| MUL-01 | Identificar sede y salas; catálogo cinematográfico reutilizable con programación y periodos independientes por sede |
+| MUL-02 | Definir acceso central y local; autorización del servidor y aislamiento de lecturas privadas, escrituras, medios, respaldos y auditoría entre sedes |
+| MUL-03 | Lobby, administración y consulta pública por sede; identidad institucional configurable sin duplicar aplicaciones |
+| MUL-04 | Migrar Cinema CCU sin pérdida de funciones, IDs, medios, horarios, usuarios autorizados o historial; reversión probada |
+| MUL-05 | Medir coste por sede, volumen, tráfico, almacenamiento, conflictos y tiempo de actualización antes de escalar |
+| MUL-06 | Accesibilidad y compatibilidad con iOS/Android/escritorio/TV; confirmar zona horaria y operación de cada sede |
+
+No implementar MUL-01 a MUL-06 durante la etapa documental. Toda etapa deberá citar los IDs afectados y su evidencia de aceptación.

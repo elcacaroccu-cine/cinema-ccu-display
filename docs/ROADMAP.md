@@ -1,0 +1,46 @@
+# Hoja de ruta — Cinema CCU
+
+Fecha de corte: 2026-12-11, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+
+## Etapas y puertas de salida
+
+| Etapa | Alcance | Entrega verificable | Estado |
+| --- | --- | --- | --- |
+| 0 · Gobierno del repositorio | Protocolo, inventario histórico, dependencias, riesgos y pruebas de referencia | Documentos en rama independiente y revisión sin publicación | Etapa actual; resultados en TESTS.md |
+| 1 · Conciliación y diagnóstico | Comparar GitHub, fuente Sites y despliegues; elegir fuente de verdad; revisar README y automatizaciones | Plan de conciliación sin pérdida de funciones, propuesta de protección de ramas y entorno de pruebas | Pendiente de autorización; no iniciado |
+| 2 · Diseño multisede | Sedes, salas, cineclubes, permisos centrales/locales, catálogo compartido y programación por sede | Modelo, contratos API, amenaza de acceso cruzado, migración, presupuesto y reversión propuestos | Pendiente; sin arquitectura definitiva |
+| 3 · Implementación aislada | Incrementos pequeños del modelo y permisos; preservar sede Cinema CCU | Pruebas de aislamiento entre dos sedes, regresión y migración/reversión en datos de prueba | Pendiente |
+| 4 · Piloto | Cinema CCU y una sede asociada autorizada | Validación de operadores, TV, iPhone/Safari/Chrome, Android, accesibilidad y costes observados | Pendiente |
+| 5 · Expansión gradual | Incorporación de sedes aprobadas | Manual operativo, respaldo independiente, monitoreo y aceptación por sede | Pendiente |
+
+Finalizar una etapa no autoriza la siguiente. No se promete calendario ni coste sin medir alcance, volumen y servicios. Las funciones históricas pendientes siguen registradas en [REQUIREMENTS.md](REQUIREMENTS.md); no se pierden ni se incorporan automáticamente a una entrega.
+
+## Dependencias y riesgos identificados antes de cambios
+
+Inspección de la fuente Sites `66096606b8cbcdd107422efe7b4d981834a11cad` y del árbol GitHub `bd40330566f3cd1aa742194c357d9d75d435eb88`.
+
+| Dependencia / situación | Riesgo | Tratamiento requerido |
+| --- | --- | --- |
+| GitHub y fuente Sites divergen | Una publicación desde GitHub puede perder funcionalidades recientes | Comparar archivos y despliegues; conciliar en etapa separada con regresión |
+| GitHub `main` reporta `protected: false`; Pages publica en push a main y permite ejecución manual | Fusión documental puede disparar despliegue; protocolo no impide técnicamente un push | No fusionar ni ejecutar workflow; proponer protección y separación CI/despliegue en etapa 1 |
+| README y PRUEBAS.md mezclan modo local, Supabase y servicio compartido | Un operador podría usar instrucciones obsoletas | Aplicar AGENTS.md; actualizar manuales con alcance explícito en etapa 1 |
+| JavaScript ESM y Node para tests/build, sin paquetes npm declarados | Compatibilidad con versiones de Node y navegadores; SQLite de Node experimental | Registrar versión exacta; CI declara Node 22, ejecución actual usa Node 24; validar ambos antes de cambiar CI |
+| Worker, D1 y R2; identidad proporcionada por Sites | Dependencia del proveedor, autenticación y almacenamiento; mover a estático no sustituye backend | Preservar contratos, autenticación y respaldos; probar en entorno aislado |
+| Un catálogo JSON y revisión global; membresías sin sede | Conflictos globales, crecimiento y falta de aislamiento multisede | Diseñar partición/permisos y migración antes de añadir sedes; no inventar un tenant solo en cliente |
+| Historial de 100 revisiones y 1000 operaciones en la misma D1 | No protege ante pérdida completa de la base; JSON no contiene bytes de videos | Diseñar respaldo independiente y recuperación de medios; no presentarlo como resuelto |
+| TMDB, imágenes remotas y YouTube | Disponibilidad, cuota, derechos, autoplay y codecs externos | Conservar alternativas locales, atribución, límites y mensajes de fallo; no prometer reproducción universal |
+| Service worker y almacenamiento del navegador | Código/iconos antiguos, caché bloqueada o borrada | Versionar caché, mantener recuperación de arranque y probar actualización/offline |
+| Copias de utilidades y programación en lobby/PWA; Worker generado | Divergencia de reglas si se edita solo una copia | Revisar pruebas de equivalencia; evaluar reutilización sin añadir dependencias por defecto |
+| URLs, CORS/CSP y zona de Puebla presentes en código | Cambiar dominio o sede puede bloquear recursos o alterar fechas | Inventariar configuraciones antes de parametrizarlas; conservar fechas civiles |
+| Pantallas físicas y aplicaciones móviles | Pruebas de Node no detectan reflejos, suspensión del televisor o fallos WebKit reales | Matriz física pendiente; no afirmar compatibilidad total |
+
+## Decisiones de esta etapa
+
+- Solo documentación y pruebas locales; sin cambios de aplicación, esquema, datos, dependencias, configuración o producción.
+- Mantener dos referencias de código explícitas. La rama documental de GitHub parte de su `main`; no incorpora código reciente de Sites. Los mismos documentos se conservan en una rama local sobre la fuente Sites.
+- No fijar todavía proveedor nuevo, framework, estructura multisede ni plan de pago.
+- Conservar el historial de requisitos y distinguir implementación inspeccionada de validación en dispositivos reales.
+
+## Reversión
+
+Si la revisión no se acepta, cerrar el PR sin fusionar: producción permanece intacta. Si posteriormente se integra, crear una rama desde el estado entonces vigente, aplicar `git revert <commit-documental>`, revisar y probar; no empujar directamente a main. Revertir documentación no requiere migración. Cualquier publicación posterior requiere autorización y revisión de los disparadores de Pages.
