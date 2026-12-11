@@ -24,6 +24,36 @@ Ejecutado el 2026-12-11 a las 12:22 CST (America/Mexico_City): `git diff --check
 
 Los registros de terminal se resumieron arriba con resultados y duración reales. La comprobación documental se repite después de registrar los resultados; no sustituye las pruebas funcionales ni modifica su alcance.
 
+## Etapa 01 — auditoría del 2026-12-11
+
+Rama `audit/etapa-01-2026-12-11`; base remota del protocolo `6c86790`. Fuentes funcionales S y G definidas arriba, sin modificaciones. Se reconstruyeron y verificaron por SHA los 74 blobs de G en directorio aislado; los tests no se atribuyen a una base distinta. Node 22 se ejecutó mediante paquete oficial `node@22` en caché temporal; no se añadió dependencia al proyecto. No se modificaron lockfiles, workflows ni configuración.
+
+Primera tanda ejecutada: S/24 68 pasan (1348,129385 ms), S/22 68 (1093,063886 ms), G/24 57 (1238,945408 ms), G/22 57 (1070,508281 ms), todas salida 0. Tras redactar la auditoría se repitieron las cuatro combinaciones para conservar logs verificables y comprobar el cierre documental:
+
+| Fuente | Runtime exacto | Comando | Resultado de cierre | Duración del runner | Registro |
+| --- | --- | --- | --- | ---: | --- |
+| S `6609660` + documentos | v24.24.0 | `node --test tests/*.test.mjs` | 68/68; 0 fallos/omitidas; salida 0 | 1267,515908 ms | [S/24](evidence/etapa-01/sites-node24.txt) |
+| S `6609660` + documentos | v22.24.0 | `npm exec --yes --package=node@22 -- node --test tests/*.test.mjs` | 68/68; 0 fallos/omitidas; salida 0 | 1061,610804 ms | [S/22](evidence/etapa-01/sites-node22.txt) |
+| G `bd40330` | v24.24.0 | `node --test tests/*.test.mjs` | 57/57; 0 fallos/omitidas; salida 0 | 998,760270 ms | [G/24](evidence/etapa-01/github-node24.txt) |
+| G `bd40330` | v22.24.0 | `npm exec --yes --package=node@22 -- node --test tests/*.test.mjs` | 57/57; 0 fallos/omitidas; salida 0 | 873,934459 ms | [G/22](evidence/etapa-01/github-node22.txt) |
+
+Hora de repetición: 14:03 Puebla. [JSON de ejecución](evidence/etapa-01/test-results.json) incluye horas UTC, comandos con glob expandido, salida y resúmenes. 250 ejecuciones por tanda no equivalen a 250 casos distintos. Los registros Node 24 usan reporter spec y los Node 22 TAP. SQLite experimental y aviso de configuración npm http-proxy no produjeron fallos. La repetición se justifica por conservación de evidencia y cierre; no aporta cobertura física adicional.
+
+| Comprobación adicional | Estado real / límite |
+| --- | --- |
+| Comparación de fuentes por SHA | Ejecutada: 91 rutas, 54 idénticas, 20 modificadas, 17 solo S; 74 blobs G comprobados |
+| HTTP público | Dos tandas de 24 GET anónimos; segunda conservada en [http-baseline.json](evidence/etapa-01/http-baseline.json). G/admin 404 esperado por ausencia de ruta; API admin-state/history 403 esperado sin sesión |
+| Correspondencia desplegada | G: 8 recursos 200 idénticos a fuente; S: 6 assets idénticos y 3 HTML con script Cloudflare añadido; metadatos en [deployment-summary.json](evidence/etapa-01/deployment-summary.json) |
+| PWA en navegador | Ejecutada: termina de cargar catálogo público, muestra título/sala/cuatro horarios; no es Safari/Chrome físico en iPhone |
+| LCP/INP/CLS | No obtenidos: Performance no disponible en interfaz de inspección; PageSpeed móvil devolvió HTTP 429 por cuota. No hay reporte ni score de Lighthouse |
+| Recursos Worker | Lectura de logs: 35 GET state en muestra de 100 eventos; CPU mediana 22 ms, pared 231 ms. Sin IP/headers sensibles en [resumen](evidence/etapa-01/worker-summary.json) |
+| Cierre remoto | Main sigue `bd40330`; Pages último run 47903948334; Sites versión 23 / deployment previo succeeded. No se lanzó publicación |
+| Pruebas de escritura productiva, usuarios reales, carga masiva, penetración o recuperación D1/R2 | No ejecutadas por alcance; riesgos y recomendaciones en AUDIT.md |
+
+El catálogo cambió externamente de revisión 136 a 141 entre tandas; tamaño y conteos observados permanecieron iguales. No se atribuye a la auditoría ni se supone que el contenido operativo esté congelado. Ningún POST de aplicación se utilizó para medir.
+
+Control documental de cierre ejecutado: 7 Markdown, 29 enlaces relativos válidos y 6 JSON parseados; diferencia funcional vacía frente a S, `git diff --check` salida 0. La entrega contiene 16 archivos exclusivamente bajo `docs/`, incluidos cuatro registros de pruebas `.txt`. Se repite el control después de registrar estos resultados y antes del commit. No se afirma que la ausencia de diferencia documental sea una prueba de rendimiento o de seguridad productiva.
+
 ## Matriz de regresión
 
 | Área | Archivos de pruebas | Alcance / límites |

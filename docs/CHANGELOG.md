@@ -11,6 +11,20 @@
 - Validación y resultados de esta ejecución: [TESTS.md](TESTS.md). Reversión: cerrar revisión sin fusionar; tras una integración autorizada, revertir el commit documental en nueva rama, con revisión. Sin migración de datos.
 - Pendientes: incorporar protocolo a main mediante entrega autorizada, protección técnica de ramas, conciliación de fuentes, actualización de manuales y pruebas físicas. No se ejecutan automáticamente.
 
+## 2026-12-11 — Etapa 01: auditoría integral
+
+- Se entrega [AUDIT.md](AUDIT.md): comparación por archivo/funcionalidad entre G, S y dos despliegues, arquitectura, seguridad, almacenamiento/respaldos, operación administrativa, rendimiento, costes hipotéticos y obstáculos multisede.
+- Se conservan la agenda 00–20 y su correspondencia con seis macroetapas en ROADMAP; se añade trazabilidad de HIS/PEN/MUL sin suprimir requisitos.
+- Evidencias nuevas en `docs/evidence/etapa-01/`: árbol y SHA, matriz de 91 archivos, 24 sondeos HTTP de cierre, metadatos de despliegue, resumen anonimizado de CPU/tiempo del Worker y logs de las cuatro suites. No se incorporan catálogo, usuarios, tokens ni logs privados crudos.
+- Dependencias y riesgos revisados antes de cambios: diferencias entre fuentes, push a main activa Pages, identidad dependiente de Sites y respaldo no independiente. Medida aplicada: documentación sobre rama del protocolo, sin reconciliar código ni modificar infraestructura.
+- Resultado: 68/68 tests de S y 57/57 de G pasan en Node 22.24.0 y 24.24.0; detalle real en TESTS. LCP/INP/CLS no medidos, PageSpeed devolvió 429. TV/iOS, recuperación real y facturación permanecen pendientes.
+- Hallazgos prioritarios: divergencia funcional, main sin protección, imágenes incrustadas en catálogo de 3,08 MB descargado cada 30 s, falta de respaldo independiente acreditado y límites D1 por confirmar. No se declara incidente o explotación comprobada.
+- Decisión propuesta: GitHub será fuente de código revisado después de conciliación autorizada; hoy S conserva funciones adicionales y D1/R2 de Sites son los datos/medios operativos. No se aplica esa conciliación en esta entrega.
+- Rama `audit/etapa-01-2026-12-11`, sobre protocolo remoto `6c86790`; revisión en borrador apilada sobre `docs/protocolo-multisede-2026-12-11`. Copia local documental sobre S; no confundir su commit con la base funcional remota.
+- Archivos: AUDIT, ROADMAP, REQUIREMENTS, CHANGELOG, TESTS y evidencia adjunta. AGENTS heredado intacto. Cero cambios funcionales, dependencias, esquema, datos, workflows o publicaciones.
+- Reversión: cerrar PR sin fusionar; tras futura integración autorizada, revertir únicamente este commit documental mediante nueva rama y revisión. Producción no necesita restauración por esta entrega.
+- Etapa 01 cerrada para revisión. Etapa 02 no iniciada; no avance automático.
+
 ## Referencias históricas conservadas
 
 No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican código disponible para comparación.

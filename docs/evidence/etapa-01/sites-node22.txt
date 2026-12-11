@@ -1,0 +1,449 @@
+TAP version 13
+# (node:151) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Simulacro y calendario de Puebla
+ok 1 - Simulacro y calendario de Puebla
+  ---
+  duration_ms: 19.521307
+  type: 'test'
+  ...
+# Subtest: Formatos y marcas de YouTube
+ok 2 - Formatos y marcas de YouTube
+  ---
+  duration_ms: 0.58273
+  type: 'test'
+  ...
+# Subtest: Cinco usuarios, edición, altas atómicas, PIN, roles y último administrador
+ok 3 - Cinco usuarios, edición, altas atómicas, PIN, roles y último administrador
+  ---
+  duration_ms: 310.613352
+  type: 'test'
+  ...
+# (node:152) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: accept video links and reject malformed or non-YouTube destinations
+ok 4 - accept video links and reject malformed or non-YouTube destinations
+  ---
+  duration_ms: 3.239217
+  type: 'test'
+  ...
+# Subtest: loop repeats same video from beginning and autoplays muted
+ok 5 - loop repeats same video from beginning and autoplays muted
+  ---
+  duration_ms: 0.595991
+  type: 'test'
+  ...
+# (node:153) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:153) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: 15-day premiere includes both endpoints and all daily times, identical on lobby and phone
+ok 6 - 15-day premiere includes both endpoints and all daily times, identical on lobby and phone
+  ---
+  duration_ms: 3.543847
+  type: 'test'
+  ...
+# Subtest: Independent room runs, weekdays and exceptions produce only scheduled screenings
+ok 7 - Independent room runs, weekdays and exceptions produce only scheduled screenings
+  ---
+  duration_ms: 10.563888
+  type: 'test'
+  ...
+# Subtest: Single-day and leap-day runs are valid; malformed or empty periods are rejected
+ok 8 - Single-day and leap-day runs are valid; malformed or empty periods are rejected
+  ---
+  duration_ms: 2.019183
+  type: 'test'
+  ...
+# Subtest: Premiere form round-trips an edited period and parses exclusions without losing metadata
+ok 9 - Premiere form round-trips an edited period and parses exclusions without losing metadata
+  ---
+  duration_ms: 1.076878
+  type: 'test'
+  ...
+# Subtest: Shared premiere publish, edit, stale update, delete and backup restore stay atomic and reach the public catalog
+ok 10 - Shared premiere publish, edit, stale update, delete and backup restore stay atomic and reach the public catalog
+  ---
+  duration_ms: 24.564089
+  type: 'test'
+  ...
+# Subtest: Programming role can publish premieres; candy and anonymous roles cannot
+ok 11 - Programming role can publish premieres; candy and anonymous roles cannot
+  ---
+  duration_ms: 7.719659
+  type: 'test'
+  ...
+# Subtest: Administrator entry is independent of lobby playback, and old links redirect
+ok 12 - Administrator entry is independent of lobby playback, and old links redirect
+  ---
+  duration_ms: 0.588079
+  type: 'test'
+  ...
+# (node:159) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: lobby fetches the published catalog without using browser drafts
+ok 13 - lobby fetches the published catalog without using browser drafts
+  ---
+  duration_ms: 5.686995
+  type: 'test'
+  ...
+# Subtest: failed publication fetch rejects instead of displaying unrelated local data
+ok 14 - failed publication fetch rejects instead of displaying unrelated local data
+  ---
+  duration_ms: 0.645015
+  type: 'test'
+  ...
+# (node:165) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: PWA manifest installs under Site and GitHub subdirectory with real square icons
+ok 15 - PWA manifest installs under Site and GitHub subdirectory with real square icons
+  ---
+  duration_ms: 1.851348
+  type: 'test'
+  ...
+# Subtest: PWA downloads only public state without credentials and persists its exact timestamp
+ok 16 - PWA downloads only public state without credentials and persists its exact timestamp
+  ---
+  duration_ms: 3.88381
+  type: 'test'
+  ...
+# Subtest: PWA rejects invalid server data without replacing the last public snapshot
+ok 17 - PWA rejects invalid server data without replacing the last public snapshot
+  ---
+  duration_ms: 1.586248
+  type: 'test'
+  ...
+# Subtest: PWA first offline visit fails honestly; cache quota failure preserves online access
+ok 18 - PWA first offline visit fails honestly; cache quota failure preserves online access
+  ---
+  duration_ms: 1.242608
+  type: 'test'
+  ...
+# Subtest: PWA newest publication replaces previous offline copy
+ok 19 - PWA newest publication replaces previous offline copy
+  ---
+  duration_ms: 2.204251
+  type: 'test'
+  ...
+# Subtest: Upcoming view groups multiple dates and times on one poster per movie and room
+ok 20 - Upcoming view groups multiple dates and times on one poster per movie and room
+  ---
+  duration_ms: 7.429129
+  type: 'test'
+  ...
+# Subtest: Service worker allowlist excludes APIs, administration, queries, POST, media and third parties
+ok 21 - Service worker allowlist excludes APIs, administration, queries, POST, media and third parties
+  ---
+  duration_ms: 3.401922
+  type: 'test'
+  ...
+# Subtest: Non-settling cache open or put cannot block an online catalog
+ok 22 - Non-settling cache open or put cannot block an online catalog
+  ---
+  duration_ms: 13.391371
+  type: 'test'
+  ...
+# (node:224) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Blocked cache reads do not leave an offline request waiting indefinitely
+ok 23 - Blocked cache reads do not leave an offline request waiting indefinitely
+  ---
+  duration_ms: 4.830041
+  type: 'test'
+  ...
+# Subtest: Initial service worker activation does not reload or cancel the first catalog request
+ok 24 - Initial service worker activation does not reload or cancel the first catalog request
+  ---
+  duration_ms: 1.575482
+  type: 'test'
+  ...
+# Subtest: Synchronous failure of service worker registration cannot stop the catalog
+ok 25 - Synchronous failure of service worker registration cannot stop the catalog
+  ---
+  duration_ms: 0.640919
+  type: 'test'
+  ...
+# Subtest: Service worker cache rejection falls back to the network
+ok 26 - Service worker cache rejection falls back to the network
+  ---
+  duration_ms: 0.963176
+  type: 'test'
+  ...
+# Subtest: Public PWA has no admin controls or imports and escapes user-provided text
+ok 27 - Public PWA has no admin controls or imports and escapes user-provided text
+  ---
+  duration_ms: 0.391762
+  type: 'test'
+  ...
+# Subtest: Built Worker serves PWA directory, redirect, manifest MIME, scripts and icons securely
+ok 28 - Built Worker serves PWA directory, redirect, manifest MIME, scripts and icons securely
+  ---
+  duration_ms: 294.124312
+  type: 'test'
+  ...
+# (node:166) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: TMDB numeric IDs link to the exact movie without exposing authentication
+ok 29 - TMDB numeric IDs link to the exact movie without exposing authentication
+  ---
+  duration_ms: 2.727623
+  type: 'test'
+  ...
+# Subtest: Existing IMDb references keep the correct source and never become TMDB IDs
+ok 30 - Existing IMDb references keep the correct source and never become TMDB IDs
+  ---
+  duration_ms: 0.275287
+  type: 'test'
+  ...
+# Subtest: Missing or malicious references lead only to a clearly labeled encoded TMDB search
+ok 31 - Missing or malicious references lead only to a clearly labeled encoded TMDB search
+  ---
+  duration_ms: 0.65455
+  type: 'test'
+  ...
+# Subtest: Anchors keep separate rooms and encode quote characters in user-controlled identifiers
+ok 32 - Anchors keep separate rooms and encode quote characters in user-controlled identifiers
+  ---
+  duration_ms: 0.319874
+  type: 'test'
+  ...
+# (node:180) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Legacy function and five dated functions retain independent schedules
+ok 33 - Legacy function and five dated functions retain independent schedules
+  ---
+  duration_ms: 2.122047
+  type: 'test'
+  ...
+# Subtest: Multiple screenings and uploaded poster survive edit and JSON restore
+ok 34 - Multiple screenings and uploaded poster survive edit and JSON restore
+  ---
+  duration_ms: 54.354143
+  type: 'test'
+  ...
+# Subtest: Reject invalid and oversized poster uploads and non-raster data URLs
+ok 35 - Reject invalid and oversized poster uploads and non-raster data URLs
+  ---
+  duration_ms: 0.524373
+  type: 'test'
+  ...
+# Subtest: Storage exhaustion preserves previous catalog
+ok 36 - Storage exhaustion preserves previous catalog
+  ---
+  duration_ms: 2.805421
+  type: 'test'
+  ...
+# Subtest: One card holds all five daily times, while different rooms and days stay separate
+ok 37 - One card holds all five daily times, while different rooms and days stay separate
+  ---
+  duration_ms: 3.494431
+  type: 'test'
+  ...
+# (node:183) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# CCU API error Error
+# (node:183) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: history archives exact pre-change state; restore is authorized, audited, reversible and conflict-safe
+ok 38 - history archives exact pre-change state; restore is authorized, audited, reversible and conflict-safe
+  ---
+  duration_ms: 45.453945
+  type: 'test'
+  ...
+# Subtest: JSON backup restore validates before writing and does not replace members
+ok 39 - JSON backup restore validates before writing and does not replace members
+  ---
+  duration_ms: 12.367705
+  type: 'test'
+  ...
+# Subtest: private catalog, history and membership are inaccessible anonymously; inactive content is absent publicly
+ok 40 - private catalog, history and membership are inaccessible anonymously; inactive content is absent publicly
+  ---
+  duration_ms: 3.275932
+  type: 'test'
+  ...
+# Subtest: server rejects malformed dates, arbitrary fields, bad types, duplicate screenings and unsafe URLs
+ok 41 - server rejects malformed dates, arbitrary fields, bad types, duplicate screenings and unsafe URLs
+  ---
+  duration_ms: 1.023197
+  type: 'test'
+  ...
+# Subtest: forged media type and encoded fake image rejected without storing or changing catalog
+ok 42 - forged media type and encoded fake image rejected without storing or changing catalog
+  ---
+  duration_ms: 3.461763
+  type: 'test'
+  ...
+# Subtest: body byte limit applies even without Content-Length
+ok 43 - body byte limit applies even without Content-Length
+  ---
+  duration_ms: 1.19081
+  type: 'test'
+  ...
+# Subtest: unpublished event file is denied publicly; currently published file is served
+ok 44 - unpublished event file is denied publicly; currently published file is served
+  ---
+  duration_ms: 1.99168
+  type: 'test'
+  ...
+# Subtest: security headers prohibit framing, inline scripts and objects without blocking supported media
+ok 45 - security headers prohibit framing, inline scripts and objects without blocking supported media
+  ---
+  duration_ms: 0.665586
+  type: 'test'
+  ...
+# Subtest: public interface omits admin and fullscreen; panel loads only via explicit admin URL
+ok 46 - public interface omits admin and fullscreen; panel loads only via explicit admin URL
+  ---
+  duration_ms: 0.824646
+  type: 'test'
+  ...
+# Subtest: history retention and audit pruning keep bounded recoverable versions
+ok 47 - history retention and audit pruning keep bounded recoverable versions
+  ---
+  duration_ms: 87.597236
+  type: 'test'
+  ...
+# Subtest: catalog update and history snapshot are atomic if archival storage fails
+ok 48 - catalog update and history snapshot are atomic if archival storage fails
+  ---
+  duration_ms: 3.074116
+  type: 'test'
+  ...
+# Subtest: legacy IMDb references and Vimeo trailers remain editable without unsafe destinations
+ok 49 - legacy IMDb references and Vimeo trailers remain editable without unsafe destinations
+  ---
+  duration_ms: 0.988214
+  type: 'test'
+  ...
+# Subtest: D1 trigger-inclusive change counts report successful saves and concurrent lost writes correctly
+ok 50 - D1 trigger-inclusive change counts report successful saves and concurrent lost writes correctly
+  ---
+  duration_ms: 4.298427
+  type: 'test'
+  ...
+# (node:223) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:223) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: shared catalog: edit from authorized computer is visible to another anonymous screen; stale writes rejected
+ok 51 - shared catalog: edit from authorized computer is visible to another anonymous screen; stale writes rejected
+  ---
+  duration_ms: 14.821213
+  type: 'test'
+  ...
+# Subtest: server protects writes, roles, origin, members and revocation
+ok 52 - server protects writes, roles, origin, members and revocation
+  ---
+  duration_ms: 9.256182
+  type: 'test'
+  ...
+# Subtest: shared banner and QR survive movie edits; permission, validation and concurrent writes enforced
+ok 53 - shared banner and QR survive movie edits; permission, validation and concurrent writes enforced
+  ---
+  duration_ms: 10.02987
+  type: 'test'
+  ...
+# Subtest: remove uploaded banner stays empty after reload and a replacement is shared without changing QR or films
+ok 54 - remove uploaded banner stays empty after reload and a replacement is shared without changing QR or films
+  ---
+  duration_ms: 5.4515
+  type: 'test'
+  ...
+# Subtest: special event persists across screens, survives edits and stops without losing catalog
+ok 55 - special event persists across screens, survives edits and stops without losing catalog
+  ---
+  duration_ms: 7.982276
+  type: 'test'
+  ...
+# Subtest: YouTube event is shared, validates URLs, preserves catalog and stops
+ok 56 - YouTube event is shared, validates URLs, preserves catalog and stops
+  ---
+  duration_ms: 4.641586
+  type: 'test'
+  ...
+# (node:230) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Reject blank names, invalid roles and invalid PINs without partial users
+ok 57 - Reject blank names, invalid roles and invalid PINs without partial users
+  ---
+  duration_ms: 21.664276
+  type: 'test'
+  ...
+# Subtest: Duplicate names ignore case and surrounding spaces, batch failure is atomic
+ok 58 - Duplicate names ignore case and surrounding spaces, batch failure is atomic
+  ---
+  duration_ms: 59.918848
+  type: 'test'
+  ...
+# Subtest: Stored credentials are salted hashes; editing without PIN retains access
+ok 59 - Stored credentials are salted hashes; editing without PIN retains access
+  ---
+  duration_ms: 50.582202
+  type: 'test'
+  ...
+# Subtest: Wrong PIN, unknown user, inactive and deleted users cannot log in
+ok 60 - Wrong PIN, unknown user, inactive and deleted users cannot log in
+  ---
+  duration_ms: 109.242562
+  type: 'test'
+  ...
+# Subtest: Last active administrator cannot be removed, disabled or demoted
+ok 61 - Last active administrator cannot be removed, disabled or demoted
+  ---
+  duration_ms: 20.24445
+  type: 'test'
+  ...
+# Subtest: Second administrator permits removing the first; self-removal ends privileges
+ok 62 - Second administrator permits removing the first; self-removal ends privileges
+  ---
+  duration_ms: 53.760531
+  type: 'test'
+  ...
+# Subtest: Logout and reload retain users but not an authenticated session
+ok 63 - Logout and reload retain users but not an authenticated session
+  ---
+  duration_ms: 52.608319
+  type: 'test'
+  ...
+# Subtest: Invalid PIN change preserves original credential
+ok 64 - Invalid PIN change preserves original credential
+  ---
+  duration_ms: 133.336943
+  type: 'test'
+  ...
+# Subtest: Unknown edit IDs never create users
+ok 65 - Unknown edit IDs never create users
+  ---
+  duration_ms: 16.345257
+  type: 'test'
+  ...
+# Subtest: Concurrent account additions never silently overwrite another addition
+ok 66 - Concurrent account additions never silently overwrite another addition
+  ---
+  duration_ms: 39.712747
+  type: 'test'
+  ...
+# Subtest: Storage failure preserves all prior users
+ok 67 - Storage failure preserves all prior users
+  ---
+  duration_ms: 37.230841
+  type: 'test'
+  ...
+# Subtest: Every non-admin role and anonymous session is denied user management and restore
+ok 68 - Every non-admin role and anonymous session is denied user management and restore
+  ---
+  duration_ms: 217.99839
+  type: 'test'
+  ...
+1..68
+# tests 68
+# suites 0
+# pass 68
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1061.610804
+
+STDERR:
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+(node:144) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)

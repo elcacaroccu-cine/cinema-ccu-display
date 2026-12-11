@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "method": "Read-only provider metadata; only selected operational fields retained. Personal access lists, credentials and signed URLs excluded.",
+  "github": {
+    "main": {
+      "sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+      "protected": false
+    },
+    "rulesets": [],
+    "workflow": {
+      "id": 409946109,
+      "path": ".github/workflows/pages.yml",
+      "state": "active"
+    },
+    "latest_run": {
+      "id": 47903948334,
+      "head_sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-07T19:49:48Z"
+    }
+  },
+  "sites": {
+    "id": "appgprj_6aea909810388191839f4e87752c8d80",
+    "status": "active",
+    "version": 23,
+    "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site",
+    "automations_count": 0,
+    "source_sha": "66096606b8cbcdd107422efe7b4d981834a11cad",
+    "archive_bytes": 9328640,
+    "archive_files": 68,
+    "deployment_id": "appgdep_6b1c2c757d4881918f6d3fa95a631494",
+    "deployment_status": "succeeded",
+    "deployment_updated_at": "2026-12-11T17:01:47.846268+00:00",
+    "env_revision": 1
+  }
+}

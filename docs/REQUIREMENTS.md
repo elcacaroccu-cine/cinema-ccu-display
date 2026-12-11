@@ -9,7 +9,7 @@ Fuente: instrucciones aprobadas del titular en el historial de Cinema CCU y revi
 - **Presente**: se identificó implementación; no certifica todos los dispositivos ni servicios reales. Pruebas ejecutadas: [TESTS.md](TESTS.md).
 - **Pendiente**: solicitud conservada sin implementación completa comprobada.
 
-GitHub y Sites no son equivalentes. Los archivos indicados pueden existir solo en S; antes de modificar, localizar la versión correspondiente. Esta etapa no verifica una nueva publicación remota ni modifica el catálogo operativo.
+GitHub y Sites no son equivalentes. Los archivos indicados pueden existir solo en S; antes de modificar, localizar la versión correspondiente. La etapa 01 verifica por muestreo las versiones ya publicadas, sin publicar ni modificar el catálogo operativo. Véase [AUDIT.md](AUDIT.md) para diferencias por archivo, limitaciones y trazabilidad de pruebas. Ningún estado «Presente» se eleva a certificación física por esta auditoría.
 
 ## Operación e identidad existentes
 
@@ -60,3 +60,15 @@ El objetivo es una plataforma para Expansión Cinematográfica BUAP y cineclubes
 | MUL-06 | Accesibilidad y compatibilidad con iOS/Android/escritorio/TV; confirmar zona horaria y operación de cada sede |
 
 No implementar MUL-01 a MUL-06 durante la etapa documental. Toda etapa deberá citar los IDs afectados y su evidencia de aceptación.
+
+## Trazabilidad de auditoría 01
+
+| Requisitos conservados | Hallazgos de AUDIT.md | Validación o pendiente |
+| --- | --- | --- |
+| HIS-01–05, HIS-12, HIS-17–19 | A01, A10, A11 | Diferencias G/S y suites separadas; conciliación sin pérdida pendiente |
+| HIS-06–11, HIS-15–16; PEN-01, PEN-04 | A04, A09, A12, A13 | Lectura pública y caché inspeccionadas; TV/iPhone y Core Web Vitals no certificados |
+| HIS-13–14 | A02, A03, A05, A06, A08 | Autorización local y 403 anónimo verificados; altas/respaldos reales no alterados |
+| PEN-02–03, PEN-05–06 | A01, A07, A12 | Solicitudes pendientes conservadas, sin contratación o ampliación automática |
+| MUL-01–06 | A07 y sección 7 | Obstáculos identificados; modelo/migración/aislamiento aún no implementados |
+
+No se añaden servicios ni se eliminan requisitos históricos como resultado de la etapa 01. Los criterios propuestos de mejora requieren aprobación en su etapa correspondiente.

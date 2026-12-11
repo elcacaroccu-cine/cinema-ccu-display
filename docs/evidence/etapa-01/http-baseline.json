@@ -1,0 +1,547 @@
+{
+  "measured_at_utc": "2026-12-11T19:58:13.278388+00:00",
+  "method": "24 anonymous GET requests, curl --compressed -L --max-time 25, maximum concurrency 3; transfer bytes exclude headers; no cache warm/cold control; not browser load or Core Web Vitals. API bodies and private headers not retained.",
+  "samples": [
+    {
+      "name": "sites0",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/",
+      "http_code": 200,
+      "transfer_body_bytes": 1604,
+      "decoded_bytes": 3450,
+      "ttfb_seconds": 4.296581,
+      "total_seconds": 4.296913,
+      "sha256": "0ad2b242ab584dbe0bc4a90d857f98f627c0c3080483b44d496eeb135e1bea79",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/index.html",
+      "matches_source_bytes": false
+    },
+    {
+      "name": "sites1",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/app/",
+      "http_code": 200,
+      "transfer_body_bytes": 3275,
+      "decoded_bytes": 8151,
+      "ttfb_seconds": 4.296369,
+      "total_seconds": 4.296758,
+      "sha256": "cec3bf4624979b192e796d0d8acfa7c485ae5b562969ae4fdb7ec778fb682b03",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/index.html",
+      "matches_source_bytes": false
+    },
+    {
+      "name": "sites2",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/app/app.js",
+      "http_code": 200,
+      "transfer_body_bytes": 4255,
+      "decoded_bytes": 11009,
+      "ttfb_seconds": 4.29426,
+      "total_seconds": 4.294639,
+      "sha256": "a0f9fcd857ac5abf060e98134aadcbea07f35ee146c947771a5b9d45cb9a12f6",
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/app.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "sites3",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/app/sw.js",
+      "http_code": 200,
+      "transfer_body_bytes": 760,
+      "decoded_bytes": 1573,
+      "ttfb_seconds": 3.529706,
+      "total_seconds": 3.53003,
+      "sha256": "0b7af4d40ce50e5218d2453cb8c2028e8b02e679ec8ea72fdedba6901f679cf2",
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/sw.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "sites4",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/app/manifest.webmanifest",
+      "http_code": 200,
+      "transfer_body_bytes": 352,
+      "decoded_bytes": 684,
+      "ttfb_seconds": 3.515372,
+      "total_seconds": 3.515777,
+      "sha256": "0a60d6c0934815c98b695c4ef5d352daa1319d110d0de7eb135b190f745322b3",
+      "headers": {
+        "content-type": "application/manifest+json",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/manifest.webmanifest",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "sites5",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/admin/",
+      "http_code": 200,
+      "transfer_body_bytes": 1121,
+      "decoded_bytes": 2273,
+      "ttfb_seconds": 3.509922,
+      "total_seconds": 3.510343,
+      "sha256": "cb4048749f022ef36e13744d995f562eed2cc2633b3ea1036db3409b12ea623c",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/admin/index.html",
+      "matches_source_bytes": false
+    },
+    {
+      "name": "sites6",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/scripts/main.js",
+      "http_code": 200,
+      "transfer_body_bytes": 2969,
+      "decoded_bytes": 6907,
+      "ttfb_seconds": 3.376091,
+      "total_seconds": 3.376407,
+      "sha256": "c1995dbcd7e303b73d4673b4c0c6c9b5c39ce45f6b4fc2a95e69768c10e6ce9a",
+      "headers": {
+        "content-type": "text/javascript; charset=utf-8",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/scripts/main.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "sites7",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/styles/display.css",
+      "http_code": 200,
+      "transfer_body_bytes": 4153,
+      "decoded_bytes": 13706,
+      "ttfb_seconds": 2.980885,
+      "total_seconds": 2.981409,
+      "sha256": "926175d6a8c2d66b4b4b222bba0c5b547ec2150b49f4097f69c610014e5bca37",
+      "headers": {
+        "content-type": "text/css",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/styles/display.css",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "sites8",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/app/icon-192.png",
+      "http_code": 200,
+      "transfer_body_bytes": 5740,
+      "decoded_bytes": 5740,
+      "ttfb_seconds": 2.962746,
+      "total_seconds": 2.96296,
+      "sha256": "ade1336210cc0ac871fb559b8e57b742387948eb777b1d634845b381f357e0da",
+      "headers": {
+        "content-type": "image/png",
+        "cache-control": "no-cache",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      },
+      "source_path": "dist/app/icon-192.png",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github0",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/",
+      "http_code": 200,
+      "transfer_body_bytes": 1096,
+      "decoded_bytes": 2336,
+      "ttfb_seconds": 3.249975,
+      "total_seconds": 3.250193,
+      "sha256": "9f2c65ad57d51f9a74365493e33679331659b32358ecd08bf81f58f1aeeba7fe",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-920\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/index.html",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github1",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/app/",
+      "http_code": 200,
+      "transfer_body_bytes": 1840,
+      "decoded_bytes": 4456,
+      "ttfb_seconds": 3.265357,
+      "total_seconds": 3.265641,
+      "sha256": "dca0070d737ed720750f7da357e5f8f91e03966c816a70f3fda7fd1cc62d5567",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-1168\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/index.html",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github2",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/app/app.js",
+      "http_code": 200,
+      "transfer_body_bytes": 3269,
+      "decoded_bytes": 7733,
+      "ttfb_seconds": 2.841256,
+      "total_seconds": 2.84157,
+      "sha256": "77d73a859549a1744958f174f61f2cefa52680702c3e523cad0218029c058da6",
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-1e35\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/app.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github3",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/app/sw.js",
+      "http_code": 200,
+      "transfer_body_bytes": 710,
+      "decoded_bytes": 1412,
+      "ttfb_seconds": 3.299124,
+      "total_seconds": 3.299361,
+      "sha256": "202d15c72bf384ee49510ef6b189dc39adefccf0275708ff262bff789056aac7",
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-584\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/sw.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github4",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/app/manifest.webmanifest",
+      "http_code": 200,
+      "transfer_body_bytes": 335,
+      "decoded_bytes": 550,
+      "ttfb_seconds": 3.292897,
+      "total_seconds": 3.293169,
+      "sha256": "4cbfb7dd0d4956c314f896949cb07e8037b37bdfe7a100641fa9044ea737883a",
+      "headers": {
+        "content-type": "application/manifest+json; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-226\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/app/manifest.webmanifest",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github5",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/admin/",
+      "http_code": 404,
+      "transfer_body_bytes": 5254,
+      "decoded_bytes": 9379,
+      "ttfb_seconds": 3.302563,
+      "total_seconds": 3.303031,
+      "sha256": "b620507312c5e97566a3c6cfaf99144fefc18a0da7d941401dfa0f5f58fb0368",
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b19a055-24a3\"",
+        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'",
+        "content-encoding": "gzip"
+      },
+      "source_path": null
+    },
+    {
+      "name": "github6",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/scripts/main.js",
+      "http_code": 200,
+      "transfer_body_bytes": 3007,
+      "decoded_bytes": 6998,
+      "ttfb_seconds": 3.813698,
+      "total_seconds": 3.813972,
+      "sha256": "b5b19afe89251d62525f0af1171111ccc3b40ae7cecb5a6c1c10e947303d71ad",
+      "headers": {
+        "content-type": "application/javascript; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-1b56\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/scripts/main.js",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github7",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/styles/display.css",
+      "http_code": 200,
+      "transfer_body_bytes": 4168,
+      "decoded_bytes": 13706,
+      "ttfb_seconds": 3.789566,
+      "total_seconds": 3.810548,
+      "sha256": "926175d6a8c2d66b4b4b222bba0c5b547ec2150b49f4097f69c610014e5bca37",
+      "headers": {
+        "content-type": "text/css; charset=utf-8",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "W/\"6b170ded-358a\"",
+        "cache-control": "max-age=600",
+        "content-encoding": "gzip"
+      },
+      "source_path": "dist/styles/display.css",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "github8",
+      "url": "https://elcacaroccu-cine.github.io/cinema-ccu-display/app/icon-192.png",
+      "http_code": 200,
+      "transfer_body_bytes": 2098,
+      "decoded_bytes": 2098,
+      "ttfb_seconds": 3.800681,
+      "total_seconds": 3.800968,
+      "sha256": "c2c4405f6ea6154d8858ffe739cd52d04600534d31d525b6bd6ce802c6743f78",
+      "headers": {
+        "content-type": "image/png",
+        "last-modified": "Mon, 07 Dec 2026 19:50:05 GMT",
+        "access-control-allow-origin": "*",
+        "strict-transport-security": "max-age=31556952",
+        "etag": "\"6b170ded-832\"",
+        "cache-control": "max-age=600"
+      },
+      "source_path": "dist/app/icon-192.png",
+      "matches_source_bytes": true
+    },
+    {
+      "name": "api0",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/state",
+      "http_code": 200,
+      "transfer_body_bytes": 2281093,
+      "decoded_bytes": 3075909,
+      "ttfb_seconds": 3.326916,
+      "total_seconds": 3.471152,
+      "sha256": "d32a3f386f7bde1f0adfa9505f7015e17933dbb092e5f53f15a9268843ea725b",
+      "headers": {
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "catalog": {
+        "revision": 141,
+        "image_data_count": 14,
+        "unique_image_data_count": 14,
+        "image_data_string_bytes": 3041049,
+        "counts": {
+          "movies": 38,
+          "candy": 13,
+          "upcoming": 3
+        },
+        "period_movies": 0
+      }
+    },
+    {
+      "name": "api1",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/state",
+      "http_code": 200,
+      "transfer_body_bytes": 2281129,
+      "decoded_bytes": 3075909,
+      "ttfb_seconds": 3.176064,
+      "total_seconds": 3.485214,
+      "sha256": "d32a3f386f7bde1f0adfa9505f7015e17933dbb092e5f53f15a9268843ea725b",
+      "headers": {
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "catalog": {
+        "revision": 141,
+        "image_data_count": 14,
+        "unique_image_data_count": 14,
+        "image_data_string_bytes": 3041049,
+        "counts": {
+          "movies": 38,
+          "candy": 13,
+          "upcoming": 3
+        },
+        "period_movies": 0
+      }
+    },
+    {
+      "name": "api2",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/state",
+      "http_code": 200,
+      "transfer_body_bytes": 2281093,
+      "decoded_bytes": 3075909,
+      "ttfb_seconds": 3.44185,
+      "total_seconds": 3.594432,
+      "sha256": "d32a3f386f7bde1f0adfa9505f7015e17933dbb092e5f53f15a9268843ea725b",
+      "headers": {
+        "content-type": "application/json",
+        "access-control-allow-origin": "*",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      },
+      "catalog": {
+        "revision": 141,
+        "image_data_count": 14,
+        "unique_image_data_count": 14,
+        "image_data_string_bytes": 3041049,
+        "counts": {
+          "movies": 38,
+          "candy": 13,
+          "upcoming": 3
+        },
+        "period_movies": 0
+      }
+    },
+    {
+      "name": "anonymous-admin",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/admin-state",
+      "http_code": 403,
+      "transfer_body_bytes": 73,
+      "decoded_bytes": 53,
+      "ttfb_seconds": 3.18312,
+      "total_seconds": 3.183548,
+      "sha256": "27ab1b57b4c7ceee7ac124193e77d6f00218a7a46d08126ebc46722de100d6ad",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      }
+    },
+    {
+      "name": "anonymous-history",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/history",
+      "http_code": 403,
+      "transfer_body_bytes": 73,
+      "decoded_bytes": 53,
+      "ttfb_seconds": 3.26451,
+      "total_seconds": 3.264705,
+      "sha256": "27ab1b57b4c7ceee7ac124193e77d6f00218a7a46d08126ebc46722de100d6ad",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "content-encoding": "gzip"
+      }
+    },
+    {
+      "name": "anonymous-me",
+      "url": "https://cinema-ccu-display.diosdelcine.chatgpt.site/api/me",
+      "http_code": 200,
+      "transfer_body_bytes": 26,
+      "decoded_bytes": 26,
+      "ttfb_seconds": 3.053006,
+      "total_seconds": 3.053335,
+      "sha256": "8fe7c653e886a9efb653f57d07887a450fa86a18a42c8e7ee61cc32c5e8a83f9",
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "no-store",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; media-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site blob:; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site https://api.themoviedb.org; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "permissions-policy": "camera=(), microphone=(), geolocation=()",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY"
+      }
+    }
+  ]
+}
