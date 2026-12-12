@@ -1,0 +1,467 @@
+{
+  "purpose": "Non-deploying source backup; not a reconciliation or release",
+  "sourceSitesCommit": "66096606b8cbcdd107422efe7b4d981834a11cad",
+  "sitesVersion": 23,
+  "date": "2026-12-12",
+  "githubBase": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+  "files": [
+    {
+      "path": ".github/workflows/pages.yml",
+      "gitBlobSha": "2a23ac0d23bd925b062cf5acffee1925c72298b5",
+      "bytes": 676
+    },
+    {
+      "path": ".gitignore",
+      "gitBlobSha": "1bcdbdcb19ab0d1eddb23e78ed9398c5de97d8e1",
+      "bytes": 36
+    },
+    {
+      "path": ".openai/hosting.json",
+      "gitBlobSha": "31171f86ff8d158defe359de14d08b6f2b729fdf",
+      "bytes": 95
+    },
+    {
+      "path": "PRUEBAS.md",
+      "gitBlobSha": "8a2de1031c3b1b74108023a73f4a60334d76dcb2",
+      "bytes": 2606
+    },
+    {
+      "path": "README.md",
+      "gitBlobSha": "f329342ada31169e1f6e5583e654c7957f6c2891",
+      "bytes": 17184
+    },
+    {
+      "path": "SUPABASE_SETUP.sql",
+      "gitBlobSha": "c0ff4cea81f38270b393ec42a29f9d3c06156c1d",
+      "bytes": 2012
+    },
+    {
+      "path": "dist/admin/admin.css",
+      "gitBlobSha": "1a1c94d6a48dd343cb2629d3a59e081eb6d65952",
+      "bytes": 1616
+    },
+    {
+      "path": "dist/admin/admin.js",
+      "gitBlobSha": "a9d24b83b7840bf2960b4bcd0540b33e065a5909",
+      "bytes": 93
+    },
+    {
+      "path": "dist/admin/index.html",
+      "gitBlobSha": "109380c6e50939a249b6548436808ffba419e04e",
+      "bytes": 1159
+    },
+    {
+      "path": "dist/app/app.css",
+      "gitBlobSha": "cca1ace6cd0767b15542dc429262bf5d925aeb6c",
+      "bytes": 13488
+    },
+    {
+      "path": "dist/app/app.js",
+      "gitBlobSha": "da0bd1947131c1c6df9b2e21c3e78c0ff2fa528c",
+      "bytes": 11009
+    },
+    {
+      "path": "dist/app/brand-original.png",
+      "gitBlobSha": "87ab4428b14a576558d1d39dc87c7c87fa17d413",
+      "bytes": 62722
+    },
+    {
+      "path": "dist/app/brand-symbol-original.png",
+      "gitBlobSha": "10b63ccadb7b4297ccdb2c57738f6e4ca73ef326",
+      "bytes": 140167
+    },
+    {
+      "path": "dist/app/catalog.js",
+      "gitBlobSha": "860a6c13772b23488375b3867722e6152290fbb0",
+      "bytes": 2116
+    },
+    {
+      "path": "dist/app/cinema-icon-180.png",
+      "gitBlobSha": "67fbf3ca08e0f28042d23bc6dcc26616949d1cd4",
+      "bytes": 5291
+    },
+    {
+      "path": "dist/app/cinema-icon-192.png",
+      "gitBlobSha": "b0855d7b7a36cab8ee64eace4757b70789bc63a4",
+      "bytes": 5740
+    },
+    {
+      "path": "dist/app/cinema-icon-512.png",
+      "gitBlobSha": "e2a69851ee9c8d997ef1a54c444144094bcfae62",
+      "bytes": 16659
+    },
+    {
+      "path": "dist/app/icon-180.png",
+      "gitBlobSha": "67fbf3ca08e0f28042d23bc6dcc26616949d1cd4",
+      "bytes": 5291
+    },
+    {
+      "path": "dist/app/icon-192.png",
+      "gitBlobSha": "b0855d7b7a36cab8ee64eace4757b70789bc63a4",
+      "bytes": 5740
+    },
+    {
+      "path": "dist/app/icon-512.png",
+      "gitBlobSha": "e2a69851ee9c8d997ef1a54c444144094bcfae62",
+      "bytes": 16659
+    },
+    {
+      "path": "dist/app/index.html",
+      "gitBlobSha": "b853f7039c46ca2269151dd86e21ec6eaa276273",
+      "bytes": 7037
+    },
+    {
+      "path": "dist/app/manifest.webmanifest",
+      "gitBlobSha": "fa51db898da55816ed5e76e9c10748ec8049cf52",
+      "bytes": 684
+    },
+    {
+      "path": "dist/app/placeholder.svg",
+      "gitBlobSha": "5fc885ba41e99572356c00396ae437df405b51c7",
+      "bytes": 244
+    },
+    {
+      "path": "dist/app/references.js",
+      "gitBlobSha": "a971d1693b4bca63aef895079f110ccc023d44d2",
+      "bytes": 942
+    },
+    {
+      "path": "dist/app/screenings.js",
+      "gitBlobSha": "395b6cd282fe0e355803a5539b7bd4c2e0692795",
+      "bytes": 5815
+    },
+    {
+      "path": "dist/app/startup.js",
+      "gitBlobSha": "5f4a6345affcfea3f53e17ea23f595178120eb0c",
+      "bytes": 552
+    },
+    {
+      "path": "dist/app/sw.js",
+      "gitBlobSha": "815dc948b7f62f51c161b39f3106831ffe18468e",
+      "bytes": 1573
+    },
+    {
+      "path": "dist/app/tmdb-logo.svg",
+      "gitBlobSha": "4b21ded3294d633847bfa873193a6929e3146ec6",
+      "bytes": 2065
+    },
+    {
+      "path": "dist/app/util.js",
+      "gitBlobSha": "e6d90a39d4ff8ec44d01b7266bf098162b35f280",
+      "bytes": 1560
+    },
+    {
+      "path": "dist/assets/agua.svg",
+      "gitBlobSha": "4d84f3e843db4aed498304141f9c5760341753e5",
+      "bytes": 958
+    },
+    {
+      "path": "dist/assets/bosque.svg",
+      "gitBlobSha": "cd193fc9400cff5c55782eece7385cda408e5f34",
+      "bytes": 2835
+    },
+    {
+      "path": "dist/assets/cafe.svg",
+      "gitBlobSha": "a5cb191338463032a592d45010536fdffb21b1fb",
+      "bytes": 1006
+    },
+    {
+      "path": "dist/assets/chocolate.svg",
+      "gitBlobSha": "a0e9fd397d5b617812d3f4aacb2e41ad40e1e2ea",
+      "bytes": 2396
+    },
+    {
+      "path": "dist/assets/ciclo-cuerpos.png",
+      "gitBlobSha": "d8d83486c50fcbdafb672cda8cbdd58e73aaaef7",
+      "bytes": 3368263
+    },
+    {
+      "path": "dist/assets/ecos.svg",
+      "gitBlobSha": "9066d9d3e54aa2dc00b21b3adf42653efedadcde",
+      "bytes": 2692
+    },
+    {
+      "path": "dist/assets/facebook-qr.png",
+      "gitBlobSha": "6d22c801f8aaddd63745b12692fade4af05ae3be",
+      "bytes": 811
+    },
+    {
+      "path": "dist/assets/frankenstein.svg",
+      "gitBlobSha": "76cc406b20695aa40fe9764565047d740762cad0",
+      "bytes": 1148
+    },
+    {
+      "path": "dist/assets/helado.svg",
+      "gitBlobSha": "f882a5758f4f01e0d72746b07dbd0ea590bacc72",
+      "bytes": 1352
+    },
+    {
+      "path": "dist/assets/irlandes.svg",
+      "gitBlobSha": "9419d96457a5821917561195f49b4fbe0b536db9",
+      "bytes": 1058
+    },
+    {
+      "path": "dist/assets/logo-cinema-ccu-horizontal.png",
+      "gitBlobSha": "0090ed42e393c4a261a4af904599aa22e1e42ef9",
+      "bytes": 55897
+    },
+    {
+      "path": "dist/assets/logo-cinema-ccu-icon.png",
+      "gitBlobSha": "50b06a0e1ab9c257f5d1bb810c67c37a7783c15f",
+      "bytes": 76318
+    },
+    {
+      "path": "dist/assets/nubes.svg",
+      "gitBlobSha": "23d1539ecd625ed882799812a57b125a97c5e42c",
+      "bytes": 1185
+    },
+    {
+      "path": "dist/assets/palomitas.svg",
+      "gitBlobSha": "a726430eccd04bf0fcd76ae5ae3f3d139a55690d",
+      "bytes": 12334
+    },
+    {
+      "path": "dist/assets/pinocho.svg",
+      "gitBlobSha": "0a970da0c2e9c90443fa7ef56f897a7b8a228407",
+      "bytes": 1116
+    },
+    {
+      "path": "dist/assets/placeholder.svg",
+      "gitBlobSha": "5fc885ba41e99572356c00396ae437df405b51c7",
+      "bytes": 244
+    },
+    {
+      "path": "dist/assets/refresco.svg",
+      "gitBlobSha": "0a4e38ee8ad4479ec766480fa1855ac6fad2ff89",
+      "bytes": 892
+    },
+    {
+      "path": "dist/assets/roma.svg",
+      "gitBlobSha": "21cbee8f3ba3c0d4b76f92475432fec88bc6fd4a",
+      "bytes": 8112
+    },
+    {
+      "path": "dist/config/settings.js",
+      "gitBlobSha": "248bedd12b091886ad34c33ef5246c1bf798ee21",
+      "bytes": 105
+    },
+    {
+      "path": "dist/data/cartelera.json",
+      "gitBlobSha": "fa8725ca1f606d71578975aad4e7f2fe908e1176",
+      "bytes": 20806
+    },
+    {
+      "path": "dist/index.html",
+      "gitBlobSha": "be10552f2928e8248f7e927c10fdd46d1e9e4b58",
+      "bytes": 2336
+    },
+    {
+      "path": "dist/scripts/entry.js",
+      "gitBlobSha": "5e338841a5995298a2384f1d5b97b42093b8db58",
+      "bytes": 154
+    },
+    {
+      "path": "dist/scripts/event-youtube.js",
+      "gitBlobSha": "af7f6c7f7d4280ba006846d6a5c2d0041209ba82",
+      "bytes": 805
+    },
+    {
+      "path": "dist/scripts/id.js",
+      "gitBlobSha": "d8bc0d0a63404c5790a4dc0050c2a21ffb30244f",
+      "bytes": 271
+    },
+    {
+      "path": "dist/scripts/main.js",
+      "gitBlobSha": "356d8d92b11e99a110e8d68daca1e8c1875daa70",
+      "bytes": 6907
+    },
+    {
+      "path": "dist/scripts/movie-form.js",
+      "gitBlobSha": "6e5714f4614b89b533160b771c3b7122c51fff0f",
+      "bytes": 2709
+    },
+    {
+      "path": "dist/scripts/panel.js",
+      "gitBlobSha": "f4d6d82f2138fed19a976e12820f96ce28ec2ed0",
+      "bytes": 22075
+    },
+    {
+      "path": "dist/scripts/poster.js",
+      "gitBlobSha": "1dda4ae06655eb2692918620b4c0b08b121f2b58",
+      "bytes": 1383
+    },
+    {
+      "path": "dist/scripts/premiere-form.js",
+      "gitBlobSha": "8cc519990f7473a576682ed0122b083801628b9f",
+      "bytes": 3211
+    },
+    {
+      "path": "dist/scripts/presentation.js",
+      "gitBlobSha": "194333f8628b2c5f396d7d4284c0d4e4fdb9374d",
+      "bytes": 4021
+    },
+    {
+      "path": "dist/scripts/published.js",
+      "gitBlobSha": "f42406e60ff02ffaefef6a8db1eabeeb66c4a4a4",
+      "bytes": 450
+    },
+    {
+      "path": "dist/scripts/screen-fit.js",
+      "gitBlobSha": "823a582e3a685910e28fa6e3f54a0934b3929c6e",
+      "bytes": 1101
+    },
+    {
+      "path": "dist/scripts/screenings.js",
+      "gitBlobSha": "893d39c2c461cc1da227be175979a834e559013c",
+      "bytes": 4782
+    },
+    {
+      "path": "dist/scripts/seed.js",
+      "gitBlobSha": "5a6717bdb59fe9d1bf58a68545a6f8a728f85778",
+      "bytes": 4692
+    },
+    {
+      "path": "dist/scripts/shared-store.js",
+      "gitBlobSha": "6ee5ca4f8be3d927038d1c043af81bd164fefeeb",
+      "bytes": 2919
+    },
+    {
+      "path": "dist/scripts/special-event.js",
+      "gitBlobSha": "252dac65df5e04f913a0099a321f808655adc402",
+      "bytes": 1904
+    },
+    {
+      "path": "dist/scripts/store.js",
+      "gitBlobSha": "3fe12e365f6f9c48f4e6ff2b72becf0f0dae804f",
+      "bytes": 5821
+    },
+    {
+      "path": "dist/scripts/text-scroll.js",
+      "gitBlobSha": "819d1c19a75eba6c83f0f6283c35cd6d6bc9bfd3",
+      "bytes": 722
+    },
+    {
+      "path": "dist/scripts/util.js",
+      "gitBlobSha": "eb3848a47d60fcb0314ff0a3a5a47279a32d0671",
+      "bytes": 1787
+    },
+    {
+      "path": "dist/styles/display.css",
+      "gitBlobSha": "a7cffb6844e066e6ce3393edad399f797cab461d",
+      "bytes": 13706
+    },
+    {
+      "path": "drizzle/0000_shared.sql",
+      "gitBlobSha": "8b02103be33edf6e86f1bade4535cddfa411be89",
+      "bytes": 234
+    },
+    {
+      "path": "drizzle/0001_security_history.sql",
+      "gitBlobSha": "6cd354815d752e954deb4eed290d30aacf804960",
+      "bytes": 1320
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "gitBlobSha": "b914429eb63ea5a6ad55b2514968e4ee36e0e4c0",
+      "bytes": 248
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha": "7328ea93b4cd3bd3b82f71b159851d5803416561",
+      "bytes": 194
+    },
+    {
+      "path": "preview-1920x1080.png",
+      "gitBlobSha": "e942db6037b099da1cb1dff16dd95a070c472ac3",
+      "bytes": 596613
+    },
+    {
+      "path": "scripts/build-worker.mjs",
+      "gitBlobSha": "4d0092abc8ce30ca24e6c2a0880535c608f43292",
+      "bytes": 2104
+    },
+    {
+      "path": "scripts/dev.mjs",
+      "gitBlobSha": "93f994a2ae3bf5dbcb08c1741c5889249cd6199b",
+      "bytes": 1210
+    },
+    {
+      "path": "tests/display.test.mjs",
+      "gitBlobSha": "93d4ca2ef336eb6e6b3119dc488135a360b653d4",
+      "bytes": 2555
+    },
+    {
+      "path": "tests/event-youtube.test.mjs",
+      "gitBlobSha": "f40abee270ca2a333a1927f36f6c0440b1300d63",
+      "bytes": 1160
+    },
+    {
+      "path": "tests/premieres.test.mjs",
+      "gitBlobSha": "e51e8a909cc0ac511eb8a339d60824eac6eadc9b",
+      "bytes": 6593
+    },
+    {
+      "path": "tests/published.test.mjs",
+      "gitBlobSha": "95f4a0e91f0402732b3a7fb16e00eb053ef1c2c4",
+      "bytes": 933
+    },
+    {
+      "path": "tests/pwa.test.mjs",
+      "gitBlobSha": "5c70b8bf45ad0687b9cb30ef5d7e2bf70293f8ba",
+      "bytes": 9238
+    },
+    {
+      "path": "tests/references.test.mjs",
+      "gitBlobSha": "a9a82486c845c6ab1f9cb7d8cdb62e9c3522467b",
+      "bytes": 1508
+    },
+    {
+      "path": "tests/screenings.test.mjs",
+      "gitBlobSha": "2813cd9ea0e213d59d8fc6bbd8774b666bbf6fd2",
+      "bytes": 4884
+    },
+    {
+      "path": "tests/security.test.mjs",
+      "gitBlobSha": "3b28df3f29804040df234f214877eab62b7ab493",
+      "bytes": 9871
+    },
+    {
+      "path": "tests/shared-api.test.mjs",
+      "gitBlobSha": "f55f7af4b3b18039425896acb843576200df23fb",
+      "bytes": 9502
+    },
+    {
+      "path": "tests/support.mjs",
+      "gitBlobSha": "c0509d430a7a894a706422d1150a1e12b9841eb3",
+      "bytes": 997
+    },
+    {
+      "path": "tests/users.test.mjs",
+      "gitBlobSha": "a2c13a8cdc71296dd8268283e6efcdcbe8cf3ba2",
+      "bytes": 4480
+    },
+    {
+      "path": "worker/api.js",
+      "gitBlobSha": "b592b709b4118c6c3db5ddf2f43f6112141e3f27",
+      "bytes": 12231
+    },
+    {
+      "path": "worker/headers.js",
+      "gitBlobSha": "907e58f8d6e74374c3e03025e302a7f4a2ba7736",
+      "bytes": 1007
+    },
+    {
+      "path": "worker/security.js",
+      "gitBlobSha": "06fb33d4eb7e97d1a04ae03104f1721677b6dac1",
+      "bytes": 6786
+    }
+  ],
+  "generatedFileExcluded": {
+    "path": "dist/server/index.js",
+    "bytes": 5316830,
+    "sha256": "a4f0a58f0acf26f1950a2ac2633ed95bdf66cfc913b83a44aaefdf2a6d2554b1",
+    "rebuildCommand": "node scripts/build-worker.mjs"
+  },
+  "runtimeData": "Not included. D1, members, R2 bytes and secrets require independent private backups.",
+  "warning": "Do not merge or deploy this archive branch. Stage 02 only."
+}

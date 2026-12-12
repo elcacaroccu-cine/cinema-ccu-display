@@ -4,7 +4,7 @@ const assets={};
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){if(['server','.openai'].includes(e.name))continue;const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else assets['/'+p.slice(5)]={b:fs.readFileSync(p).toString('base64'),type:({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'})[path.extname(p)]||'application/octet-stream'}}}
 walk('dist');
 const seed=fs.readFileSync('dist/data/cartelera.json','utf8');
-const api=['dist/scripts/event-youtube.js','worker/security.js','worker/headers.js','worker/api.js'].map(p=>fs.readFileSync(p,'utf8').replace(/^import .*;\n/gm,'').replace(/^export \{.*\} from .*;\n/gm,'').replaceAll('export ','')).join('\n');
+const api=['dist/scripts/screenings.js','dist/scripts/event-youtube.js','worker/security.js','worker/headers.js','worker/api.js'].map(p=>fs.readFileSync(p,'utf8').replace(/^import .*;\n/gm,'').replace(/^export \{.*\} from .*;\n/gm,'').replaceAll('export ','')).join('\n');
 const code=api+'\nconst assets='+JSON.stringify(assets)+';\nconst seed='+seed+';\n'+`
 export default {async fetch(req,env){
  const url=new URL(req.url);
@@ -14,6 +14,7 @@ export default {async fetch(req,env){
   if(req.method==='GET'&&url.pathname==='/api/state')response.headers.set('Access-Control-Allow-Origin','*');
   return secureResponse(response);
  }
+ if(url.pathname==='/admin')return Response.redirect(url.origin+'/admin/',308);
  if(url.pathname==='/app')return Response.redirect(url.origin+'/app/',308);
  const item=assets[url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname];
  if(!item)return secureResponse(new Response('No encontrado',{status:404}));

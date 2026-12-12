@@ -80,7 +80,7 @@ test('security headers prohibit framing, inline scripts and objects without bloc
 });
 test('public interface omits admin and fullscreen; panel loads only via explicit admin URL',()=>{
  const html=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');assert.doesNotMatch(html,/id="(?:admin|fullscreen)"/);
- const main=readFileSync(new URL('../dist/scripts/main.js',import.meta.url),'utf8');assert.match(main,/get\('admin'\)===\s*'1'/);assert.doesNotMatch(main,/import \{admin\} from/);
+ const main=readFileSync(new URL('../dist/scripts/main.js',import.meta.url),'utf8'),entry=readFileSync(new URL('../dist/scripts/entry.js',import.meta.url),'utf8');assert.match(entry,/get\('admin'\)===\s*'1'/);assert.doesNotMatch(main,/panel\.js/);
  const event=readFileSync(new URL('../dist/scripts/special-event.js',import.meta.url),'utf8');assert.doesNotMatch(event,/Administrar|eventAdmin/);
 });
 test('history retention and audit pruning keep bounded recoverable versions',async()=>{
