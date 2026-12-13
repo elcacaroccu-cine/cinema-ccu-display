@@ -1,0 +1,8 @@
+{
+  "backupCommit": "fd688828e6222b0fb2edcb8bf5cefbc462e11ddd",
+  "filesRestored": 90,
+  "allGitBlobHashesMatched": true,
+  "generatedWorkerBytes": 5316830,
+  "generatedWorkerSha256": "a4f0a58f0acf26f1950a2ac2633ed95bdf66cfc913b83a44aaefdf2a6d2554b1",
+  "method": "Reconstruction from local Git objects whose exact SHA was verified in the remote backup tree; independent clean directory; deterministic build. Not a separate full remote binary download."
+}

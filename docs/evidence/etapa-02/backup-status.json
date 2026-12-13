@@ -1,0 +1,53 @@
+{
+  "status": "partial-not-stage-closed",
+  "capturedPublicRevision": 145,
+  "publicCounts": {
+    "movies": 38,
+    "candy": 13,
+    "upcoming": 3
+  },
+  "zip": {
+    "filename": "Cinema_CCU_respaldo_PARCIAL_2026-12-12.zip",
+    "bytes": 2296858,
+    "sha256": "9aa284324e2302a9ec424fb61c18e988021bea3b09f78a0df28a20972a5b80b0",
+    "integrity": "zip-testzip-ok"
+  },
+  "restore": {
+    "format": "cinema-ccu-local-restore-v1",
+    "completedAt": "2026-12-12T18:52:23.436Z",
+    "complete": false,
+    "scope": {
+      "catalog": "public-only",
+      "members": "complete",
+      "catalog_history": "not-exported",
+      "audit_log": "complete",
+      "r2": "not-inventoried"
+    },
+    "counts": {
+      "catalog": 1,
+      "members": 2,
+      "catalog_history": 0,
+      "audit_log": 33
+    },
+    "media": 0,
+    "integrity": "ok",
+    "network": "none",
+    "source": {
+      "kind": "partial-production-readonly",
+      "site": "https://cinema-ccu-display.diosdelcine.chatgpt.site",
+      "siteVersion": 23,
+      "sitesSource": "66096606b8cbcdd107422efe7b4d981834a11cad",
+      "githubMain": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+      "publicRevision": 145,
+      "catalogMethod": "Anonymous GET /api/state, filtered public representation",
+      "membersAndAuditMethod": "Complete paginated connector reads, not atomic with catalog"
+    }
+  },
+  "limitations": [
+    "Public filtered catalog only, not original private row",
+    "No complete catalog_history payloads",
+    "R2 not inventoried or exported; zero files is not evidence of an empty bucket",
+    "Non-atomic cross-table reads",
+    "Provider secrets and external media excluded"
+  ]
+}

@@ -72,3 +72,13 @@ No implementar MUL-01 a MUL-06 durante la etapa documental. Toda etapa deberá c
 | MUL-01–06 | A07 y sección 7 | Obstáculos identificados; modelo/migración/aislamiento aún no implementados |
 
 No se añaden servicios ni se eliminan requisitos históricos como resultado de la etapa 01. Los criterios propuestos de mejora requieren aprobación en su etapa correspondiente.
+
+## Trazabilidad de etapa 02
+
+| Requisitos conservados | Entrega | Límite / aceptación pendiente |
+| --- | --- | --- |
+| HIS-10–16, HIS-19; MUL-04 | Copias separadas de G/S, manifiestos, verificación, restauración local; 10 casos nuevos | No cambia funciones de lobby, administrador o PWA; copia productiva parcial |
+| HIS-13–14; MUL-02 | Datos privados fuera de Git; preview sin identidad ni escrituras; rechazo de corrupción y rutas inseguras | No se prueba OAuth real ni aislamiento multisede; exportación completa D1/R2 pendiente |
+| PEN-06; MUL-04–06 | Fuentes conservadas sin conciliación; pruebas G/S en Node 22/24 | Staging autenticado, TV/iOS/Android y migración multisede siguen pendientes |
+
+Criterios de cierre 02: preservar código y esquema; exportar D1 y R2 íntegros con evidencia de consistencia; verificar recuperación local/aislada de todas las filas y medios; disponer de entorno de pruebas que no escriba en producción; documentar custodia, frecuencia y reversión. [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md) identifica lo cumplido y las brechas. Ningún requisito histórico se elimina ni se declara resuelto por el simulacro ficticio.

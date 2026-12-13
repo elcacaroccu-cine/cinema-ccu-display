@@ -25,6 +25,17 @@
 - Reversión: cerrar PR sin fusionar; tras futura integración autorizada, revertir únicamente este commit documental mediante nueva rama y revisión. Producción no necesita restauración por esta entrega.
 - Etapa 01 cerrada para revisión. Etapa 02 no iniciada; no avance automático.
 
+## 2026-12-12 — Etapa 02: respaldo y entorno local, entrega parcial
+
+- Se crean tres herramientas locales (`scripts/ops/recovery.mjs`, `fixture.mjs`, `sandbox.mjs`) y diez pruebas (`tests/recovery.test.mjs`). Reutilizan migraciones, API y adaptador existentes. Sin paquetes nuevos ni cambios de aplicación, esquema, workflow o datos remotos.
+- Se conservan G en `backup/github-main-2026-12-12` y S en `backup/sites-source-2026-12-12` (`fd68882`). Noventa fuentes de S verificadas por SHA contra GitHub; Worker reconstruido idéntico. Estas ramas de archivo no se fusionan.
+- Se guarda de forma privada un respaldo **parcial**: catálogo público revisión 145, dos miembros y 33 operaciones. Restauración local verificada; catálogo privado completo, historial y R2 pendientes. No se publican datos personales.
+- Herramientas rechazan corrupción, archivos no inventariados, esquemas distintos y destinos existentes. Restauración parcial requiere opción explícita; preview loopback de solo lectura con servicios externos bloqueados. No sustituye staging autenticado.
+- Regresión: Sites 78/78 y GitHub 67/67 pasan en Node 22.24.0 y 24.24.0; reconstrucción limpia S 68/68 en Node 24.24.0. Un error inicial en el método de prueba Host fue corregido y documentado. Véase [TESTS.md](TESTS.md).
+- Documentación actualizada: ROADMAP, REQUIREMENTS, CHANGELOG, TESTS; nuevo [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md) y evidencias de etapa 02. Se preserva agenda 00–20.
+- Rama `ops/etapa-02-respaldo-2026-12-12`, revisión en borrador sobre `audit/etapa-01-2026-12-11`, heredando protocolo sin fusionarlo a main. La copia local mantiene base S; el PR mantiene base G y no transfiere funciones entre ellas.
+- Reversión: detener servidor local y cerrar PR; conservar backups. No hay restauración productiva que deshacer. Puerta de salida 02 abierta por respaldo integral y staging pendientes. No se inicia 03.
+
 ## Referencias históricas conservadas
 
 No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican código disponible para comparación.
