@@ -54,6 +54,40 @@ El catálogo cambió externamente de revisión 136 a 141 entre tandas; tamaño y
 
 Control documental de cierre ejecutado: 7 Markdown, 29 enlaces relativos válidos y 6 JSON parseados; diferencia funcional vacía frente a S, `git diff --check` salida 0. La entrega contiene 16 archivos exclusivamente bajo `docs/`, incluidos cuatro registros de pruebas `.txt`. Se repite el control después de registrar estos resultados y antes del commit. No se afirma que la ausencia de diferencia documental sea una prueba de rendimiento o de seguridad productiva.
 
+## Etapa 02 — respaldo y entorno local, 2026-12-12 (Puebla)
+
+Tres herramientas locales nuevas y diez casos, sin modificar los tests preexistentes ni código funcional. Bases: S `6609660` + documentación/herencia local + herramientas; G `bd40330` + protocolo/auditoría + las mismas herramientas; copia reconstruida S sin herramientas. Las pruebas Node 22 usan el paquete oficial `node@22` mediante npm exec, sin añadir dependencias al repositorio.
+
+Comandos: `node --test --test-reporter=tap tests/*.test.mjs` y `npm exec --yes --package=node@22 -- node --test --test-reporter=tap tests/*.test.mjs`. Ejecución entre 19:01 y 19:03 Puebla; los registros usan UTC del 13 de diciembre.
+
+| Base | Runtime | Resultado | Duración runner | Evidencia |
+| --- | --- | --- | ---: | --- |
+| sites | v24.24.0 | 78/78; fallos 0, omitidas 0; salida 0 | 4823.444787 ms | [sites/24](evidence/etapa-02/sites-node24.txt) |
+| sites | v22.24.0 | 78/78; fallos 0, omitidas 0; salida 0 | 4858.939074 ms | [sites/22](evidence/etapa-02/sites-node22.txt) |
+| github | v24.24.0 | 67/67; fallos 0, omitidas 0; salida 0 | 5423.437732 ms | [github/24](evidence/etapa-02/github-node24.txt) |
+| github | v22.24.0 | 67/67; fallos 0, omitidas 0; salida 0 | 4751.717173 ms | [github/22](evidence/etapa-02/github-node22.txt) |
+| source-restored | v24.24.0 | 68/68; fallos 0, omitidas 0; salida 0 | 5046.773246 ms | [source-restored/24](evidence/etapa-02/source-restored-node24.txt) |
+
+[Comandos, horas y resúmenes](evidence/etapa-02/test-results.json). Son 358 ejecuciones en cinco combinaciones, no 358 casos distintos. Advertencias experimentales SQLite/npm no equivalen a errores; todos los comandos de esta tanda terminaron con salida 0.
+
+Pruebas dirigidas durante implementación: primera ejecución 9 pasan / 1 falla (414,57411 ms). El cliente `fetch` no conservó Host falsificado; la prueba esperaba 403 y observó 200, sin demostrar fallo de la guarda del servidor. Se sustituyó esa solicitud por `node:http.request`, que sí envía la cabecera; repetición 10/10 (484,433804 ms). Tras ajustar el fixture para mostrar una fecha actual de Puebla y evento inactivo: 10/10 (559,301993 ms). Estos primeros resultados se conservan como registro narrativo; los logs completos adjuntos corresponden a la tanda final.
+
+| Comprobación ejecutada | Resultado y alcance |
+| --- | --- |
+| Fixture, pack, verify y restore-local por CLI | Cuatro comandos salida 0; 1 catálogo, 2 miembros, 1 revisión histórica, 1 operación, 1 medio ficticio; igualdad de filas y bytes, integridad SQLite. [Evidencia](evidence/etapa-02/rehearsal.json) |
+| Recuperación del subconjunto real | `--allow-partial`: 1 catálogo público, 2 miembros, 0 historial y 33 operaciones; `complete:false`, SQLite ok. [Resumen sin datos personales](evidence/etapa-02/backup-status.json) |
+| Corrupción, truncamiento, esquemas, rutas y sobrescritura | Rechazo probado; no crea destino al fallar validación previa; no sobrescribe destinos existentes |
+| Fallo transaccional | Claves duplicadas provocan rollback; catálogo queda sin filas, sin informe de éxito |
+| Preview local | GET público 200; escritura 405; API privada y origen/Host ajenos 403; autenticación recibida ignorada; servidor fuente no expuesto; CSP bloquea conexiones externas; revisión inalterada |
+| Copia de fuente Sites | 90 blobs contrastados con árbol remoto; reconstrucción limpia y SHA-256 del Worker idéntico, 68 tests pasan. [Resultado](evidence/etapa-02/source-restore-result.json) |
+| Archivo privado | ZIP comprobado con testzip; SHA-256 y tamaño conservados. No contiene historial ni bytes R2 |
+
+No ejecutado: restauración D1/R2 remota completa, ensayo de autenticación real en staging, verificación física TV/iOS/Android, prueba visual nueva, cifrado, retención automática o recuperación de secretos. Sin RPO/RTO productivos acreditados. El servidor de consulta no prueba administración ni reproduce medios externos. La descarga administrativa no produjo archivo verificable; DOM alternativo no produjo JSON válido y fue descartado, sin atribuir corrupción al API.
+
+Reversión: cerrar PR sin fusionar y detener proceso local; conservar copias. En una integración futura, revertir solo el commit de herramientas/documentación en rama nueva y repetir suite. No hay cambios remotos de datos ni infraestructura que revertir. La etapa 02 permanece parcial, conforme a [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md).
+
+Control de entrega: 19 archivos limitados a `docs/`, `scripts/ops/` y `tests/recovery.test.mjs`; diferencias vacías en aplicación, migraciones, workflows, manifiestos de paquetes y AGENTS. Verificados 6 Markdown, 41 enlaces relativos y 11 JSON. `git diff --check` sin errores. Lectura final: main conserva `bd40330` sin protección, Pages último run 47903948334 y Sites versión 23/source `6609660`; no se modifican automatizaciones. El PR será un borrador apilado sobre etapa 01; los respaldos de código permanecen separados.
+
 ## Matriz de regresión
 
 | Área | Archivos de pruebas | Alcance / límites |
@@ -89,7 +123,7 @@ git diff --check
 git status --short
 ```
 
-Para cambios de Worker se puede ejecutar `node scripts/build-worker.mjs`; revisar el resultado antes de incluirlo. Para UI, `npm run dev -- --port 4173` ofrece vista previa pública, sin identidad administrativa simulada. No introducir rutas de prueba ni bypass de autenticación en entregas.
+Para cambios de Worker se puede ejecutar `node scripts/build-worker.mjs`; revisar el resultado antes de incluirlo. El comando histórico `npm run dev -- --port 4173` ofrece vista previa pública, pero puede llamar producción: no usarlo para ensayos aislados. Desde etapa 02, usar el procedimiento de `scripts/ops/sandbox.mjs` descrito en BACKUP_AND_RECOVERY.md. No introducir rutas de prueba ni bypass de autenticación en entregas.
 
 ## Reversión y comprobación posterior
 

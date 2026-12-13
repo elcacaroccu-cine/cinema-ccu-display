@@ -1,0 +1,59 @@
+{
+  "kind": "synthetic-rehearsal",
+  "runtime": "v24.24.0",
+  "runs": [
+    {
+      "command": "node scripts/ops/fixture.mjs <workspace>/stage02-rehearsal/input",
+      "exitCode": 0,
+      "wallSeconds": 0.7428,
+      "stdout": "{\"fixture\":true,\"catalogRevision\":9}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/ops/recovery.mjs pack <workspace>/stage02-rehearsal/input <workspace>/stage02-rehearsal/backup",
+      "exitCode": 0,
+      "wallSeconds": 0.4626,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"catalog\": 1,\n    \"members\": 2,\n    \"catalog_history\": 1,\n    \"audit_log\": 1\n  },\n  \"media\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/ops/recovery.mjs verify <workspace>/stage02-rehearsal/backup",
+      "exitCode": 0,
+      "wallSeconds": 0.355,
+      "stdout": "{\n  \"complete\": true,\n  \"counts\": {\n    \"catalog\": 1,\n    \"members\": 2,\n    \"catalog_history\": 1,\n    \"audit_log\": 1\n  },\n  \"media\": 1\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": "node scripts/ops/recovery.mjs restore-local <workspace>/stage02-rehearsal/backup <workspace>/stage02-rehearsal/restored",
+      "exitCode": 0,
+      "wallSeconds": 0.47,
+      "stdout": "{\n  \"format\": \"cinema-ccu-local-restore-v1\",\n  \"completedAt\": \"2026-12-13T01:02:32.732Z\",\n  \"complete\": true,\n  \"scope\": {\n    \"catalog\": \"complete\",\n    \"members\": \"complete\",\n    \"catalog_history\": \"complete\",\n    \"audit_log\": \"complete\",\n    \"r2\": \"complete\"\n  },\n  \"counts\": {\n    \"catalog\": 1,\n    \"members\": 2,\n    \"catalog_history\": 1,\n    \"audit_log\": 1\n  },\n  \"media\": 1,\n  \"integrity\": \"ok\",\n  \"network\": \"none\",\n  \"source\": {\n    \"kind\": \"synthetic-fixture\",\n    \"description\": \"Solo datos ficticios; no acredita una exportaci\u00f3n productiva\"\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "restore": {
+    "format": "cinema-ccu-local-restore-v1",
+    "completedAt": "2026-12-13T01:02:32.732Z",
+    "complete": true,
+    "scope": {
+      "catalog": "complete",
+      "members": "complete",
+      "catalog_history": "complete",
+      "audit_log": "complete",
+      "r2": "complete"
+    },
+    "counts": {
+      "catalog": 1,
+      "members": 2,
+      "catalog_history": 1,
+      "audit_log": 1
+    },
+    "media": 1,
+    "integrity": "ok",
+    "network": "none",
+    "source": {
+      "kind": "synthetic-fixture",
+      "description": "Solo datos ficticios; no acredita una exportaci\u00f3n productiva"
+    }
+  }
+}

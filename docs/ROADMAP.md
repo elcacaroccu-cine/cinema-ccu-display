@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-11, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-12, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -25,7 +25,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Pendiente, no iniciada |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Parcial: código respaldado, recuperación local y consulta aislada probadas; exportación D1/R2 completa y staging autenticado pendientes. [Detalle](BACKUP_AND_RECOVERY.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Pendiente |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Pendiente |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | Pendiente |
@@ -45,7 +45,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 19 | Prueba piloto — validación | 4 Piloto | Pendiente |
 | 20 | Producción y documentación — liberación | 5 Expansión gradual | Pendiente; requiere autorización de publicación |
 
-La etapa 01 incluye únicamente diagnóstico de rendimiento, seguridad, operación y PWA. No adelanta las implementaciones de 03–07 ni la arquitectura definitiva de 08. La propuesta de fuente de verdad y la conciliación están documentadas, no ejecutadas. La siguiente puerta de decisión es 02: respaldos independientes y entorno aislado, previa autorización.
+La etapa 01 incluye únicamente diagnóstico de rendimiento, seguridad, operación y PWA. No adelanta las implementaciones de 03–07 ni la arquitectura definitiva de 08. La propuesta de fuente de verdad y la conciliación están documentadas, no ejecutadas. La etapa 02 fue autorizada el 12 de diciembre. Su puerta de salida permanece abierta por la exportación íntegra D1/R2 y el staging autenticado pendientes; no se inicia 03.
 
 ## Dependencias y riesgos identificados antes de cambios
 
@@ -66,7 +66,7 @@ Inspección de la fuente Sites `66096606b8cbcdd107422efe7b4d981834a11cad` y del 
 | URLs, CORS/CSP y zona de Puebla presentes en código | Cambiar dominio o sede puede bloquear recursos o alterar fechas | Inventariar configuraciones antes de parametrizarlas; conservar fechas civiles |
 | Pantallas físicas y aplicaciones móviles | Pruebas de Node no detectan reflejos, suspensión del televisor o fallos WebKit reales | Matriz física pendiente; no afirmar compatibilidad total |
 
-## Decisiones de esta etapa
+## Decisiones históricas de etapas 00–01
 
 - Solo documentación y pruebas locales; sin cambios de aplicación, esquema, datos, dependencias, configuración o producción.
 - Mantener dos referencias de código explícitas. La rama documental de GitHub parte de su `main`; no incorpora código reciente de Sites. Los mismos documentos se conservan en una rama local sobre la fuente Sites.
@@ -76,3 +76,10 @@ Inspección de la fuente Sites `66096606b8cbcdd107422efe7b4d981834a11cad` y del 
 ## Reversión
 
 Si la revisión no se acepta, cerrar el PR sin fusionar: producción permanece intacta. Si posteriormente se integra, crear una rama desde el estado entonces vigente, aplicar `git revert <commit-documental>`, revisar y probar; no empujar directamente a main. Revertir documentación no requiere migración. Cualquier publicación posterior requiere autorización y revisión de los disparadores de Pages.
+
+## Decisiones de etapa 02 — entrega parcial
+
+- Ramas de respaldo G y S separadas; no conciliación ni cambios funcionales publicados.
+- Herramientas locales fuera de dist, sin dependencias nuevas, con validación de alcance e integridad; consulta anónima aislada y tests de escritura ficticios.
+- Datos personales preservados fuera de Git. Recuperación del subconjunto disponible comprobada y marcada parcial; D1/R2 completos pendientes.
+- Rama de revisión `ops/etapa-02-respaldo-2026-12-12` sobre PR #2. Reversión, dependencias y límites en [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md). No se autoriza etapa 03 ni una publicación.
