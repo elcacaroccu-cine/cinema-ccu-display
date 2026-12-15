@@ -30,7 +30,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |
 | 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02 en revisión](PWA_AUDIT.md) · validación física pendiente, publicación bloqueada |
-| 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | Pendiente; evaluación preliminar en 01 no la sustituye |
+| 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Probada en aislamiento](SECURITY.md) · en revisión, sin publicación |
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | Pendiente |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | Pendiente |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | Pendiente |
@@ -105,3 +105,9 @@ Cierre de ejecución 03 (2026-12-14): candidata con UX-03 y conciliación de 37 
 ## Etapa 06 · 15 de diciembre de 2026
 
 [Auditoría de la PWA](PWA_AUDIT.md) sobre el PR #6. Renta, Facebook, acceso sin conexión, arranque y actualización probados en aislamiento. Pendientes los teléfonos físicos y las mediciones de campo. La etapa 02 sigue abierta por respaldo integral D1/R2, restauración verificada, protección efectiva de ramas y staging autenticado. La excepción de UX-03 en Sites se limitó a los tres paneles. Publicación bloqueada. La etapa 07 sigue pendiente.
+
+## Etapa 07 · 15 de diciembre de 2026
+
+**Sin publicar.** [Protección de datos](SECURITY.md) sobre el PR #7. Validación local de roles, membresías, exposición pública, archivos y controles del Worker. El resultado no modifica la aplicación que ve el público. En particular, renta y los nuevos accesos a Facebook de 06 permanecen en revisión. La excepción de 03 solo cubría los paneles de Sites.
+
+Continúan pendientes el respaldo integral D1/R2, la restauración verificada, la protección efectiva de ramas y el staging autenticado de 02. Se requiere autorización de publicación independiente. La agenda 00–20 sigue vigente y 08 queda pendiente.

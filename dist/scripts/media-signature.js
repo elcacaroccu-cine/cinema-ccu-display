@@ -1,5 +1,5 @@
 export function mediaSignature(bytes,type){
- const b=new Uint8Array(bytes),ascii=(start,end)=>String.fromCharCode(...b.slice(start,end));
+ const b=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes),ascii=(start,end)=>String.fromCharCode(...b.slice(start,end));
  if(type==='image/png')return b.length>=33&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n)&&ascii(12,16)==='IHDR';
  if(type==='image/jpeg')return b.length>=12&&b[0]===255&&b[1]===216&&b[2]===255&&b[b.length-2]===255&&b[b.length-1]===217;
  if(type==='image/webp')return b.length>=20&&ascii(0,4)==='RIFF'&&ascii(8,12)==='WEBP'&&['VP8 ','VP8L','VP8X'].includes(ascii(12,16));

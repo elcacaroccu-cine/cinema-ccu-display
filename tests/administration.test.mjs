@@ -22,7 +22,7 @@ function setup(t){
  const call=(path,body,user=owner,site=origin,type='application/json')=>api(new Request(origin+path,{
   method:body?'POST':'GET',headers:{Origin:site,'Content-Type':type,...(user?{'oai-authenticated-user-id':'test','oai-authenticated-user-email':user}:{})},
   body:body&&type==='application/json'?JSON.stringify(body):body
- }),env,catalog);
+ }),env,catalog,origin);
  const upload=async(kind,user=owner)=>{
   const res=await call('/api/image-upload/'+kind,png,user,origin,'image/png');
   assert.equal(res.status,200);return (await res.json()).ref;

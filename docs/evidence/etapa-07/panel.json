@@ -1,0 +1,42 @@
+[
+  {
+    "name": "WebKit",
+    "version": "26.5",
+    "actions": [
+      "alta",
+      "duplicado",
+      "editar y desactivar",
+      "retirar",
+      "edición rezagada"
+    ],
+    "statuses": [
+      200,
+      409,
+      200,
+      200,
+      409
+    ],
+    "afterReopening": 0,
+    "errors": []
+  },
+  {
+    "name": "Chromium",
+    "version": "141.0.7390.0",
+    "actions": [
+      "alta",
+      "duplicado",
+      "editar y desactivar",
+      "retirar",
+      "edición rezagada"
+    ],
+    "statuses": [
+      200,
+      409,
+      200,
+      200,
+      409
+    ],
+    "afterReopening": 0,
+    "errors": []
+  }
+]
