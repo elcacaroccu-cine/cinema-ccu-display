@@ -130,3 +130,43 @@ Para cambios de Worker se puede ejecutar `node scripts/build-worker.mjs`; revisa
 Entrega documental: cerrar PR sin fusionar mantiene producción intacta. Si ya se integró con autorización, crear rama de reversión, ejecutar `git revert <SHA-del-commit-documental>`, revisar que solo cambian documentos y repetir controles pertinentes. La fusión puede disparar Pages: no realizarla automáticamente.
 
 Futura entrega funcional: registrar previamente revisión de código, esquema, revisión de catálogo y ubicación del respaldo independiente; comprobar compatibilidad hacia atrás y recuperación en un entorno aislado. Revertir código no restaura D1 ni R2. Conservar el estado reemplazado y comprobar lectura pública, permisos, horarios y actualización desde otro cliente. No ejecutar restauración real como parte de esta etapa.
+
+## 2026-12-14 — Etapa 03, candidata aislada sobre PR #3 `5b372a0`
+
+Rama `reconcile/etapa-03-2026-12-12`. Entorno Linux, SQLite local y R2 en memoria; sin D1/R2 ni catálogo productivos. Cronología real de bloques coherentes:
+
+| Ejecución | Resultado real | Evidencia |
+| --- | --- | --- |
+| Incorporación de S, Node 24, antes de UX-03 | 78/78; exit 0; TAP 4 855,391 ms | `evidence/etapa-03/import-node24.txt` |
+| Ampliación de sandbox: suite recovery | 10/10; exit 0; TAP 1 017,170 ms | `sandbox-first-node24.txt` |
+| Recovery + reconciliation, primera ejecución | 15/16; exit 1 | `targeted-node24.txt` |
+| Misma suite tras corregir expectativa del test | 16/16; exit 0; TAP 1 022,942 ms | `targeted-fixed-node24.txt` |
+| Regresión completa, Node **24.24.0** | **84/84**, sin omitidas/canceladas; exit 0; TAP **1 638,411 ms** | `final-node24.txt` |
+| Regresión completa, Node **22.24.0** | **84/84**, sin omitidas/canceladas; exit 0; TAP **2 200,101 ms** | `final-node22.txt` |
+| Build Worker, dos veces por runtime | **4/4 idénticos**, 5 317 562 bytes | `build-results.json` |
+| HTTP local con fixture nuevo | 40/40 GET 200; 10 por ruta | `http-local.json` |
+
+Los nombres abreviados de evidencia corresponden a `docs/evidence/etapa-03/`. [Resumen de regresión](evidence/etapa-03/test-results.json). El fallo inicial comparaba la imagen deshabilitada pública con cadena vacía; la proyección pública la omite (`undefined`) correctamente. Se corrigió la expectativa, no el API. Node 22 advierte que SQLite es experimental; npm advierte sobre una opción de proxy del entorno. No fueron fallos de pruebas.
+
+Comandos de regresión (desde raíz; shell expande los archivos):
+
+```sh
+node --test --test-reporter=tap tests/*.test.mjs
+npm exec --yes --package=node@22 -- node --test --test-reporter=tap tests/*.test.mjs
+node scripts/build-worker.mjs
+npm exec --yes --package=node@22 -- node scripts/build-worker.mjs
+```
+
+Se ejecutó cada build dos veces secuenciales y se calculó SHA-256 del resultado tras cada ejecución: `0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5`. La prueba PWA también construye y carga el Worker. No se versiona el artefacto; `.gitignore` excluye `/dist/server/`. Las últimas modificaciones posteriores a regresión fueron documentación/evidencias, no código funcional.
+
+Los seis casos nuevos de `tests/reconciliation.test.mjs` comprueban estructura UX-03, compatibilidad de reglas lobby/PWA, iconos oficiales/gate, separación fixture/restauración, sincronización HTTP entre clientes con revisión 409/origen 403 y eventos de imagen/YouTube en memoria sin perder catálogo. No se añadieron dependencias. Las suites existentes incluyen periodos, edición, permisos, historial, recuperación, caché PWA y datos anteriores; véase matriz HIS en [RECONCILIATION.md](RECONCILIATION.md).
+
+### Navegador y medición
+
+Chrome remoto: lobby en iframe CSS 1280×720 y 1920×1080; PWA 320×568 y 375×667; administrador 768×1024. Lectura DOM y captura visual: columnas independientes sin desbordamiento, identidad original, hora, cabecera, QR y texto largo. Precio ficticio editado visualmente de 25 a 31; mensaje de éxito y `$31` en otra pestaña del lobby. No se midió el retraso de polling ni se verificó instalación física. [Observaciones detalladas](evidence/etapa-03/browser-observations.json).
+
+Límites/errores de instrumentación: selector de rol de día sin coincidencia; acceso al `contentDocument` del iframe no soportado. Se continuó con estado visible y locator dentro del iframe. Un primer sondeo Python al puerto de preview en otra sesión recibió conexión rechazada; las 40 mediciones válidas se realizaron con `startSandbox({fixture:true,fixtureAdmin:true})` dentro del mismo proceso Node y se cerró el servidor al terminar. La medición usa `fetch` secuencial, `performance.now()` y bytes de `arrayBuffer()`; no hace peticiones productivas. Gzip se calculó por archivo con Python `gzip.compress(..., mtime=0)` y nivel predeterminado 9; excluye `dist/server/` del inventario estático.
+
+**No ejecutado:** Safari/WebKit/iPhone, Android/TV físicos, OAuth/altas reales, R2/D1 remotos, reproducción YouTube/TMDB externa, instalación/offline manual del navegador, HAR, LCP/INP/CLS, CPU/RAM o rollback desplegado. Los tests de caché/instalación son simulados o estructurales. Bloquear servicios externos es parte deliberada del ensayo.
+
+Reversión: cerrar PR y detener preview, sin modificar datos reales; si se integra en el futuro, revertir commit de 03 en nueva rama y repetir suite. Etapa 02 continúa abierta. No se ejecutó etapa 04.

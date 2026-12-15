@@ -17,7 +17,7 @@ export async function data(){
 export async function write(table,row,remove=false){const r=await api('/api/record',{table,row,remove,revision});revision=r.revision;}
 export async function userWrite(rows,remove=false){if(rows.length!==1)throw Error('Agrega un correo a la vez.');await api('/api/members',{...rows[0],remove});await data();}
 export function init(){throw Error('Usa Iniciar sesión con ChatGPT.')}
-export function login(){location.href='/signin-with-chatgpt?return_to=%2F%3Fadmin%3D1'}
+export function login(){location.href='/signin-with-chatgpt?return_to=%2Fadmin%2F'}
 export function pinChange(){throw Error('Tu acceso se administra en tu cuenta de ChatGPT.')}
 export async function restore(data){const r=await api('/api/restore',{data,revision});revision=r.revision;}
 export const history=()=>api('/api/history');

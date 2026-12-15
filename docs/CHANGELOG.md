@@ -57,3 +57,15 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Comandos y resultados reales enlazados a TESTS.md; errores y pendientes explícitos.
 - Reversión comprobada o pendiente; estado de revisión y publicación.
 - Cierre de etapa, sin asumir autorización para continuar.
+
+## 2026-12-14 — Etapa 03: conciliación candidata y UX-03, sin publicación
+
+- Base exacta PR #3 `5b372a01612e41a43768b030491e3108bc503608`; rama independiente `reconcile/etapa-03-2026-12-12`. Se preservan protocolo y agenda 00–20; no se modifica main ni Sites.
+- Conciliadas 37 diferencias G/S: 36 fuentes incorporadas desde respaldo S, con tres ajustes explícitos, y Worker regenerado fuera de Git. Se conservan periodos independientes, administrador separado, identidad oficial, PWA, sincronización y datos anteriores (HIS-01–19).
+- UX-03 implementado con tres contenedores semánticos y un estilo compartido en lobby; distribución/lienzo/controles conservados. +548 bytes crudos, +144 gzip respecto a S; ninguna petición o dependencia nueva para UX-03.
+- Solo herramientas de ensayo ampliadas: preview con fixtures en memoria y servicios externos bloqueados; identidad sintética no incluida en Worker. Restauración privada mantiene loopback/solo lectura. Orden del builder determinista.
+- Publicación de candidata bloqueada explícitamente en `pages.yml`, con pendientes en `RELEASE_GATE.json`. Esto no altera ni protege la configuración remota vigente de main. Etapa 02 permanece abierta por respaldo integral D1/R2, recuperación, protección de ramas y staging autenticado.
+- UX-01/02 registrados en 06 y ADM-01–07 en 05; no implementados. Alcance multisede preparado en requisitos, sin migraciones.
+- Validación real: 84/84 Node 22.24.0 y 84/84 Node 24.24.0; cuatro builds idénticos; 40 HTTP locales 200; Chrome adaptable y edición ficticia comprobados. Un fallo inicial de expectativa corregido; límites explícitos en [TESTS.md](TESTS.md).
+- [RECONCILIATION.md](RECONCILIATION.md) contiene decisiones, matriz, riesgos y reversión; AUDIT.md y evidencias 01/02 se mantienen intactos. [Inventario de archivos](evidence/etapa-03/changed-files.json).
+- Reversión: detener preview y cerrar PR sin fusionar; eventual integración se revierte mediante nuevo commit en rama con pruebas. Sin datos productivos que deshacer. Etapa 03 entregada para revisión; no se inicia 04.

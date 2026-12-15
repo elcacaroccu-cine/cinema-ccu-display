@@ -1,0 +1,33 @@
+{
+  "builds": [
+    {
+      "runtime": "v24.24.0",
+      "attempt": 1,
+      "bytes": 5317562,
+      "gzipBytes": 3872027,
+      "sha256": "0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5"
+    },
+    {
+      "runtime": "v24.24.0",
+      "attempt": 2,
+      "bytes": 5317562,
+      "gzipBytes": 3872027,
+      "sha256": "0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5"
+    },
+    {
+      "runtime": "v22.24.0",
+      "attempt": 1,
+      "bytes": 5317562,
+      "gzipBytes": 3872027,
+      "sha256": "0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5"
+    },
+    {
+      "runtime": "v22.24.0",
+      "attempt": 2,
+      "bytes": 5317562,
+      "gzipBytes": 3872027,
+      "sha256": "0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5"
+    }
+  ],
+  "allIdentical": true
+}

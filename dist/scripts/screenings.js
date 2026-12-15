@@ -1,5 +1,6 @@
 // Existing records without a screenings array remain valid.
 export function screeningsFor(movie) {
+  if (movie.exhibition) return exhibitionScreenings(movie.exhibition);
   return movie.screenings ?? [{ date: movie.date, time: movie.time, room: movie.room }];
 }
 
@@ -50,4 +51,32 @@ export function groupScreenings(movies, date) {
     }
     return [...rooms.values()].map(card => ({ ...card, times: card.times.sort() }));
   }).sort((a, b) => a.times[0].localeCompare(b.times[0]));
+}
+
+// A premiere is stored once, with an inclusive run and repeated daily times.
+export function screeningDate(value) {
+ return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  Number.isFinite(Date.parse(value+'T12:00:00Z')) && new Date(value+'T12:00:00Z').toISOString().slice(0,10)===value;
+}
+export function validateExhibition(run) {
+ if(!run || typeof run!=='object' || Array.isArray(run) || Object.keys(run).some(k=>!['start','end','room','times','weekdays','excludedDates'].includes(k))) throw Error('Periodo de exhibición inválido.');
+ if(!screeningDate(run.start)||!screeningDate(run.end)||run.end<run.start) throw Error('Indica un periodo válido: la fecha final debe ser igual o posterior a la inicial.');
+ if((Date.parse(run.end)-Date.parse(run.start))/86400000>365) throw Error('El periodo puede abarcar hasta 366 días.');
+ if(typeof run.room!=='string'||!run.room.trim()||run.room.length>100) throw Error('Indica la sala del estreno.');
+ if(!Array.isArray(run.times)||run.times.length<1||run.times.length>5||run.times.some(t=>typeof t!=='string'||!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))||new Set(run.times).size!==run.times.length) throw Error('Indica de 1 a 5 horarios distintos por día.');
+ if(!Array.isArray(run.weekdays)||!run.weekdays.length||run.weekdays.length>7||run.weekdays.some(d=>!Number.isInteger(d)||d<0||d>6)||new Set(run.weekdays).size!==run.weekdays.length) throw Error('Selecciona los días de exhibición de la semana.');
+ if(!Array.isArray(run.excludedDates)||run.excludedDates.length>366||run.excludedDates.some(d=>!screeningDate(d)||d<run.start||d>run.end)||new Set(run.excludedDates).size!==run.excludedDates.length) throw Error('Las fechas excluidas deben ser distintas y estar dentro del periodo.');
+ if(!exhibitionDates(run).length) throw Error('El periodo no contiene funciones con los días y exclusiones elegidos.');
+}
+export function exhibitionDates(run) {
+ if(!screeningDate(run.start)||!screeningDate(run.end))return [];
+ const dates=[],start=Date.parse(run.start+'T12:00:00Z'),end=Date.parse(run.end+'T12:00:00Z');
+ for(let time=start,n=0;time<=end&&n<366;time+=86400000,n++){
+  const day=new Date(time),date=day.toISOString().slice(0,10);
+  if(run.weekdays?.includes(day.getUTCDay())&&!run.excludedDates?.includes(date))dates.push(date);
+ }
+ return dates;
+}
+export function exhibitionScreenings(run) {
+ return exhibitionDates(run).flatMap(date=>(run.times||[]).slice(0,5).map(time=>({date,time,room:run.room})));
 }

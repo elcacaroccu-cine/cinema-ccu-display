@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-14",
+  "method": "Node fetch, loopback in-process sandbox, fresh fixtures, ten sequential requests per route; no production",
+  "rows": [
+    {
+      "path": "/",
+      "requests": 10,
+      "status": 200,
+      "bodyBytes": 2772,
+      "milliseconds": [
+        42.648,
+        8.321,
+        2.452,
+        2.441,
+        4.159,
+        2.504,
+        2.127,
+        2.317,
+        3.09,
+        5.878
+      ],
+      "medianMs": 2.797,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/admin/",
+      "requests": 10,
+      "status": 200,
+      "bodyBytes": 1446,
+      "milliseconds": [
+        1.586,
+        0.906,
+        0.908,
+        0.829,
+        0.716,
+        0.738,
+        0.738,
+        0.803,
+        0.939,
+        0.789
+      ],
+      "medianMs": 0.816,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/app/",
+      "requests": 10,
+      "status": 200,
+      "bodyBytes": 7266,
+      "milliseconds": [
+        1.42,
+        0.963,
+        0.948,
+        1.066,
+        1.664,
+        0.8,
+        1.01,
+        0.748,
+        1.023,
+        0.839
+      ],
+      "medianMs": 0.986,
+      "cacheControl": "no-store"
+    },
+    {
+      "path": "/api/state",
+      "requests": 10,
+      "status": 200,
+      "bodyBytes": 7841,
+      "milliseconds": [
+        4.477,
+        1.1,
+        1.839,
+        1.356,
+        1.052,
+        2.628,
+        1.306,
+        1.013,
+        1.291,
+        1.08
+      ],
+      "medianMs": 1.298,
+      "cacheControl": "no-store"
+    }
+  ]
+}

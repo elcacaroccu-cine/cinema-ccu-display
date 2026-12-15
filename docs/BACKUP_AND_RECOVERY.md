@@ -87,3 +87,11 @@ La implementación v1 copia bytes y tipo de medios usados por la aplicación; no
 ## Reversión de esta entrega
 
 Detener el servidor con Ctrl+C y cerrar el PR sin fusionarlo. No se necesita revertir D1, R2, main o un despliegue: no fueron modificados. Conservar las ramas de respaldo y el archivo privado; no eliminarlos para revertir herramientas. Si se autorizara una integración futura, revertir el commit de etapa 02 en una rama nueva y ejecutar la suite; no modificar main directamente. El ensayo de fallo por claves duplicadas comprobó rollback de la transacción SQLite y ausencia de informe de éxito; no es un rollback remoto.
+
+## Aclaración posterior — etapa 03, 2026-12-14
+
+La autorización posterior permite conciliar y probar etapa 03 **solo con fixtures**, manteniendo 02 abierta. Las advertencias anteriores sobre `npm run dev` describen la base de etapa 02: en la candidata 03 ese comando fue reemplazado por preview ficticia aislada. La restauración mediante `node scripts/ops/sandbox.mjs <restaurado>` sigue siendo loopback/solo lectura, no transmite identidad recibida ni permite administración.
+
+El modo nuevo `fixture:true` crea otra base en memoria; `fixtureAdmin:true` solo funciona acompañado de ese modo. Combinarlo con `restoredDirectory`, o exponer un respaldo en todas las interfaces, es rechazado y probado. No se añaden rutas de identidad sintética al Worker ni acceso a servicios reales. El preview gestionado puede exponer exclusivamente fixtures desechables para probar navegador. Este modo no es staging autenticado.
+
+No se repitieron exportaciones fallidas ni se alteraron/copiaron datos reales en etapa 03. Siguen pendientes **exportación integral D1/R2, restauración integral verificada, protección efectiva de ramas y staging autenticado**. El gate en workflow de la candidata no resuelve las protecciones remotas de main. Véanse [RECONCILIATION.md](RECONCILIATION.md) y [TESTS.md](TESTS.md).

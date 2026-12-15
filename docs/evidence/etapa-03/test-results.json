@@ -1,0 +1,69 @@
+[
+  {
+    "runtime": "v24.24.0",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/display.test.mjs",
+      "tests/event-youtube.test.mjs",
+      "tests/premieres.test.mjs",
+      "tests/published.test.mjs",
+      "tests/pwa.test.mjs",
+      "tests/reconciliation.test.mjs",
+      "tests/recovery.test.mjs",
+      "tests/references.test.mjs",
+      "tests/screenings.test.mjs",
+      "tests/security.test.mjs",
+      "tests/shared-api.test.mjs",
+      "tests/users.test.mjs"
+    ],
+    "startedAt": "2026-12-14T19:28:08.401485+00:00",
+    "exitCode": 0,
+    "wallSeconds": 1.72,
+    "summary": {
+      "tests": "84",
+      "pass": "84",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "duration_ms": "1638.410932"
+    }
+  },
+  {
+    "runtime": "v22.24.0",
+    "command": [
+      "npm",
+      "exec",
+      "--yes",
+      "--package=node@22",
+      "--",
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/display.test.mjs",
+      "tests/event-youtube.test.mjs",
+      "tests/premieres.test.mjs",
+      "tests/published.test.mjs",
+      "tests/pwa.test.mjs",
+      "tests/reconciliation.test.mjs",
+      "tests/recovery.test.mjs",
+      "tests/references.test.mjs",
+      "tests/screenings.test.mjs",
+      "tests/security.test.mjs",
+      "tests/shared-api.test.mjs",
+      "tests/users.test.mjs"
+    ],
+    "startedAt": "2026-12-14T19:28:35.485550+00:00",
+    "exitCode": 0,
+    "wallSeconds": 5.016,
+    "summary": {
+      "tests": "84",
+      "pass": "84",
+      "fail": "0",
+      "cancelled": "0",
+      "skipped": "0",
+      "duration_ms": "2200.101308"
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "method": "File bytes and sum of gzip level 9 per file, mtime=0. Not browser transfer totals.",
+  "assets": {
+    "G": {
+      "files": 49,
+      "bytes": 302106,
+      "sumGzipBytes": 192861
+    },
+    "S": {
+      "files": 63,
+      "bytes": 3949506,
+      "sumGzipBytes": 3790640
+    },
+    "candidate": {
+      "files": 63,
+      "bytes": 3950054,
+      "sumGzipBytes": 3790784
+    }
+  },
+  "ux03": [
+    {
+      "path": "dist/index.html",
+      "sitesBytes": 2336,
+      "candidateBytes": 2570,
+      "deltaBytes": 234,
+      "sitesGzip": 1105,
+      "candidateGzip": 1148
+    },
+    {
+      "path": "dist/styles/display.css",
+      "sitesBytes": 13706,
+      "candidateBytes": 14020,
+      "deltaBytes": 314,
+      "sitesGzip": 4146,
+      "candidateGzip": 4247
+    }
+  ],
+  "limitations": [
+    "No production probes; fixture payload is not comparable to production catalogue size",
+    "No HAR, LCP, INP or CLS measurement",
+    "HTTP 40 explicit requests; not automatic browser request count",
+    "UX-03 adds no resource or script; same CSS file",
+    "Polling remains 30 seconds; no stage 04 optimization"
+  ]
+}
