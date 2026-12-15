@@ -1,0 +1,28 @@
+{
+  "node": "v22.24.0",
+  "workerSha256": "9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c",
+  "workerBytes": 5383342,
+  "workerGzipBytes": 3874070,
+  "shellRequests": 20,
+  "shellBytes": 297494,
+  "stable": {
+    "requests": 31,
+    "full": 1,
+    "empty": 30,
+    "bodyBytes": 7841,
+    "cachePuts": 1,
+    "publicCatalogSelects": 31,
+    "medianWorkerMs": 0.1275,
+    "p95WorkerMs": 0.7018
+  },
+  "oneEdit": {
+    "requests": 31,
+    "full": 2,
+    "empty": 29,
+    "bodyBytes": 15682,
+    "cachePuts": 2,
+    "publicCatalogSelects": 31,
+    "medianWorkerMs": 0.1136,
+    "p95WorkerMs": 0.4446
+  }
+}

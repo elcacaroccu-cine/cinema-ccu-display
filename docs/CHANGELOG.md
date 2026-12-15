@@ -99,3 +99,11 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Validación y límites por operación. Los medios de eventos se consultan por selección y tipo, con comprobación de lectura parcial, metadatos y visibilidad.
 - Las pruebas y el medidor usan datos ficticios. [Resultados](TESTS.md) y [riesgos, límites y reversión](SECURITY.md).
 - El protocolo exige comunicar desde el inicio qué está publicado, qué se ha probado y qué sigue en revisión. No cambia los permisos de publicación.
+
+## 2026-12-15 — Etapa 08 · Arquitectura multisede
+
+**Sin publicar.** Propuesta de diseño en `feat/etapa-08-2026-12-15` sobre el PR #8, `bad4c96`. Sin cambios en aplicación, API operativa, base de datos, workflows, proveedores o datos del público.
+
+- Se describen catálogo editorial reutilizable, responsabilidades locales y centrales, salas, programas, funciones, revisiones, medios, permisos y condiciones de distribución.
+- Se proponen contratos versionados, continuidad de las rutas de Cinema CCU, integración futura con NEXUS, capacidad, riesgos y transición reversible.
+- Se agregó un ejemplo sintético y nueve pruebas aisladas. La base central, los nuevos endpoints y el piloto quedan pendientes. [Informe](MULTISITE_ARCHITECTURE.md) y [evidencias](TESTS.md).
