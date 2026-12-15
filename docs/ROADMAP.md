@@ -10,7 +10,7 @@ Estas seis macroetapas agrupan la agenda original 00–20; no la sustituyen ni a
 | --- | --- | --- | --- |
 | 0 · Gobierno del repositorio | Protocolo, inventario histórico, dependencias, riesgos y pruebas de referencia | Documentos en rama independiente y revisión sin publicación | Etapa 00 entregada en PR #1, pendiente de integración autorizada |
 | 1 · Conciliación y diagnóstico | Comparar GitHub, fuente Sites y despliegues; elegir fuente de verdad; revisar README y automatizaciones | Plan de conciliación sin pérdida de funciones, propuesta de protección de ramas y entorno de pruebas | Auditoría 01 conservada; conciliación candidata de etapa 03 en revisión, sin publicar |
-| 2 · Diseño multisede | Sedes, salas, cineclubes, permisos centrales/locales, catálogo compartido y programación por sede | Modelo, contratos API, amenaza de acceso cruzado, migración, presupuesto y reversión propuestos | Pendiente; sin arquitectura definitiva |
+| 2 · Diseño multisede | Sedes, salas, cineclubes, permisos centrales/locales, catálogo compartido y programación por sede | Modelo, contratos API, amenaza de acceso cruzado, migración, presupuesto y reversión propuestos | [Propuesta de 08](MULTISITE_ARCHITECTURE.md) con ensayos de referencia. Decisiones físicas pendientes |
 | 3 · Implementación aislada | Incrementos pequeños del modelo y permisos; preservar sede Cinema CCU | Pruebas de aislamiento entre dos sedes, regresión y migración/reversión en datos de prueba | Pendiente |
 | 4 · Piloto | Cinema CCU y una sede asociada autorizada | Validación de operadores, TV, iPhone/Safari/Chrome, Android, accesibilidad y costes observados | Pendiente |
 | 5 · Expansión gradual | Incorporación de sedes aprobadas | Manual operativo, respaldo independiente, monitoreo y aceptación por sede | Pendiente |
@@ -31,7 +31,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |
 | 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02 en revisión](PWA_AUDIT.md) · validación física pendiente, publicación bloqueada |
 | 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Probada en aislamiento](SECURITY.md) · en revisión, sin publicación |
-| 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | Pendiente |
+| 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | [Diseño y nueve ensayos aislados](MULTISITE_ARCHITECTURE.md) · sin publicación |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | Pendiente |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | Pendiente |
 | 11 | Gestor de sedes — crear cineclubes | 3 Implementación | Pendiente |
@@ -111,3 +111,9 @@ Cierre de ejecución 03 (2026-12-14): candidata con UX-03 y conciliación de 37 
 **Sin publicar.** [Protección de datos](SECURITY.md) sobre el PR #7. Validación local de roles, membresías, exposición pública, archivos y controles del Worker. El resultado no modifica la aplicación que ve el público. En particular, renta y los nuevos accesos a Facebook de 06 permanecen en revisión. La excepción de 03 solo cubría los paneles de Sites.
 
 Continúan pendientes el respaldo integral D1/R2, la restauración verificada, la protección efectiva de ramas y el staging autenticado de 02. Se requiere autorización de publicación independiente. La agenda 00–20 sigue vigente y 08 queda pendiente.
+
+## Etapa 08 · 15 de diciembre de 2026
+
+**Sin publicación.** [Arquitectura propuesta](MULTISITE_ARCHITECTURE.md) y [ejemplo de dos sedes](examples/multisite.json) sobre la base del PR #8. Las pruebas de contrato reutilizan dos contextos independientes de la aplicación actual. El resultado no habilita sedes reales, una base central, nuevos permisos ni una interfaz nueva.
+
+La etapa 02 sigue abierta por respaldo D1/R2 integral, restauración verificada, protección efectiva y staging autenticado. La etapa 09 queda pendiente de autorización. Mantener la agenda 00–20, la separación de vistas y la compatibilidad de Cinema CCU.

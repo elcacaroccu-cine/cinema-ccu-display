@@ -137,3 +137,18 @@ Verificar UX-01 y UX-02, apertura y navegación en pantallas estrechas, permisos
 ### Evidencia de 07 en la rama de revisión
 
 Sin publicación. La matriz de roles y las restricciones de lectura y escritura están en [SECURITY.md](SECURITY.md). Se ejecutaron 123 pruebas por runtime y el flujo de accesos con ventanas simultáneas en dos motores. La autenticación del proveedor, R2 y D1 reales y el aislamiento entre sedes siguen pendientes. Las funciones de la etapa 06 se conservan en esta rama.
+
+## Etapa 08 · Criterios del diseño en revisión
+
+MUL-01–06 guían el contrato de arquitectura y la comprobación con datos ficticios. La propuesta preserva HIS-01–19 y las decisiones de UX-01–03 y ADM-01–07. Ningún requisito se considera operativo por aparecer en el diseño. [Alcance y reversión](MULTISITE_ARCHITECTURE.md).
+
+| Criterio | Evidencia limitada a 08 | Pendiente de implementación o validación |
+| --- | --- | --- |
+| MUL-01 | Una ficha editorial fijada, tres programas, dos sedes y diez funciones. Dos salas con el mismo nombre en sedes distintas | Identidad editorial central, versiones de exhibición y salas persistentes |
+| MUL-02 | Roles, cambios de revisión, bitácora y medios en contextos separados. Recuperación en destino vacío | Consultas y restricciones dentro de una misma base, gestor de permisos y restauración vinculada al destino |
+| MUL-03 | Vistas actuales agrupadas con funciones existentes, nombre local en QR de ensayo y caché por ruta | Selector, configuración por cineclub y rutas reales. Mantener identidad del CCU |
+| MUL-04 | Reensamblaje de muestra antigua sin pérdida y recuperación local de un archivo y cuatro tablas sintéticas | Exportación y recuperación integral de operación, migración y retroceso con escrituras posteriores |
+| MUL-05 | Medición en un contexto, 31 consultas estables y proyección para 1, 10 y 25 sedes | Coste efectivo, memoria y tiempo entre guardado y pantalla en carga real |
+| MUL-06 | Dos fechas locales para el mismo instante. Criterios de foco, identificación y compatibilidad | Validación física, lector de pantalla, configuración local y cambio de sede en red intermitente |
+
+Un programa compartirá la referencia de la obra y conservará precio, sala, horarios y vigencia locales. El contrato de futuras funciones para CINEMA NEXUS requiere IDs estables, cambios versionados, cancelaciones y recuperación por cursor. No hay integración ni venta habilitada.

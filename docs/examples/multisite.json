@@ -1,0 +1,26 @@
+{
+  "example": "stage-08-synthetic",
+  "films": [
+    {"filmId":"film-01","filmRevision":1,"title":"El río de papel","year":2026}
+  ],
+  "venues": [
+    {
+      "venueId":"demo-a","name":"Cine A · ensayo","timeZone":"America/Mexico_City",
+      "rooms":[{"roomId":"r1","name":"Sala 1"},{"roomId":"r2","name":"Sala 2"}],
+      "programs":[
+        {"programId":"p1","filmId":"film-01","filmRevision":1,"roomId":"r1","version":"Subtitulada","priceMxnCents":5000,
+         "period":{"start":"2027-01-17","end":"2027-01-19","times":["17:00","19:30"],"weekdays":[0,1,2,3,4,5,6],"excludedDates":[]}},
+        {"programId":"p2","filmId":"film-01","filmRevision":1,"roomId":"r2","version":"Doblada","priceMxnCents":0,
+         "period":{"start":"2027-01-18","end":"2027-01-20","times":["16:00"],"weekdays":[0,1,2,3,4,5,6],"excludedDates":["2027-01-19"]}}
+      ]
+    },
+    {
+      "venueId":"demo-b","name":"Cineclub B · ensayo","timeZone":"America/Hermosillo",
+      "rooms":[{"roomId":"r1","name":"Sala 1"}],
+      "programs":[
+        {"programId":"p1","filmId":"film-01","filmRevision":1,"roomId":"r1","version":"Subtitulada","priceMxnCents":2500,
+         "individual":[{"date":"2027-01-18","time":"18:00"},{"date":"2027-01-18","time":"20:00"}]}
+      ]
+    }
+  ]
+}

@@ -294,3 +294,34 @@ Se usó Playwright externo al proyecto con WebKit 26.5 y Chromium 141.0.7390.0, 
 4. En una tercera ventana verificar que la cuenta continúa ausente. Ambos motores completaron la secuencia sin errores JavaScript. Cerrar las vistas y detener el servidor local.
 
 Los resultados solo validan el contrato local. No se validaron autenticación del proveedor, protección de ramas, respaldo D1/R2 integral, recuperación del servicio, operación de producción, dispositivos físicos o límites reales de memoria. Véase [SECURITY.md](SECURITY.md).
+
+## 2026-12-15 · Etapa 08 · Arquitectura multisede
+
+**Sin publicar.** Rama `feat/etapa-08-2026-12-15` sobre el PR #8, `bad4c9669b06fe70ce4a40dc6f5337da59ddfa6f`. Linux, SQLite en memoria, objetos y cuentas ficticios y archivos en directorios temporales. Se reutilizaron la API, la recuperación local, la proyección de cartelera y las funciones de agrupación del repositorio. No se hizo tráfico de prueba hacia producción.
+
+| Ejecución | Resultado local |
+| --- | --- |
+| Base con `node --test --test-reporter=tap tests/*.test.mjs` | 123/123 tanto en Node 22.24.0 como en Node 24.24.0 |
+| `node --test --test-reporter=tap tests/multisite.test.mjs` | 8/8 inicialmente. 9/9 al incorporar el ejemplo reversible de datos anteriores en Node 24 |
+| Regresión final con el comando de la base | [132/132 en Node 22](evidence/etapa-08/node22.txt) en 1349 ms y [132/132 en Node 24](evidence/etapa-08/node24.txt) en 1193 ms. Cero omitidas y cero fallidas |
+| `node scripts/build-worker.mjs` y `sha256sum dist/server/index.js` | Tras cada suite y al regenerar se obtuvieron cuatro resultados iguales a la base, SHA-256 `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `node scripts/ops/measure-performance.mjs` | En una sede simulada, 31 consultas estables con 1 cuerpo de 7 841 B y 30 respuestas 204. Con una edición, 2 cuerpos y 29 respuestas 204. [Node 22](evidence/etapa-08/performance22.json) y [Node 24](evidence/etapa-08/performance24.json) |
+| Parche inverso del ejemplo y pruebas en una copia temporal, compilación y suite Node 24 | 123/123 en 1162 ms, recuperado el hash de origen. Sin tocar la copia de trabajo ni datos remotos |
+
+### Casos de aceptación ejecutados
+
+1. La [muestra](examples/multisite.json) agrupa 6, 2 y 2 funciones en tres programas de una obra. Lobby y PWA coinciden el día común y se respeta la exclusión de una fecha.
+2. Una obra del mismo nombre o una revisión posterior no altera el programa fijado. Se rechazan referencias ambiguas, ausentes y salas que faltan en la sede.
+3. La cuenta administradora en A carece de acceso implícito al panel, historial, cambios de usuarios, restauración por API y evento de B. Se comparó el estado de B.
+4. Una misma persona tiene Programación en A y Dulcería en B. Se probaron ediciones válidas y denegadas, revisión vencida, respuesta 204, historial y restauración de A sin alterar B.
+5. Se leyeron objetos de prueba con la misma clave en dos almacenes separados. Detener el evento de A mantiene el de B visible. Los bytes de control de esta prueba no ensayan un reproductor.
+6. Dos rutas de aplicación con idéntica revisión recuperaron su propia copia pública desde un doble de Cache Storage. Una tercera ruta sin copia rechazó la lectura sin conexión.
+7. Se comprobó con Intl el cambio de fecha entre Puebla y Hermosillo. El cálculo de fechas de producción sigue configurado para Puebla.
+8. El archivo sintético de A se restauró en un destino nuevo con una fila de catálogo, una membresía, una versión anterior, dos asientos y una imagen con los mismos bytes. Se verificó que B siguió igual.
+9. Una separación y reconstrucción de muestra conservó cuatro registros, incluidos homónimos, periodos, funciones individuales y una ficha con dos salas, sin modificar el original.
+
+### Límites y reversión
+
+Los ensayos simulan dos contextos preseleccionados. No existe todavía un resolvedor multisede en el servidor público. No se probó aislamiento sobre una sola base física, API v1 real, derechos reales, carga simultánea de la red, cambio de sede en dispositivos, D1/R2 remotos ni migración productiva. Ninguna de estas pruebas cierra 02.
+
+Para retirar la entrega, cerrar el borrador sin fusionar. Si se integra en el futuro, usar una rama nueva y `git revert <commit-de-08>`, regenerar el Worker y repetir la suite anterior. El [procedimiento para una futura migración](MULTISITE_ARCHITECTURE.md) exige controles independientes de recuperación y aprobación.
