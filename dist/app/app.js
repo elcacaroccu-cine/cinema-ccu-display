@@ -5,7 +5,7 @@ import {agendaCards,screeningsFor} from './screenings.js';
 import {loadCatalog} from './catalog.js';
 import {filmReference,filmAnchor} from './references.js';
 const $=s=>document.querySelector(s);
-let db,selected='all',snapshot,renderedDay,busy=false,installPrompt,registration;
+let db,selected='all',snapshot,renderedDay,busy=false,registration;
 const image=(src,cls='',alt='')=>'<img loading="lazy" class="'+cls+'" src="'+(safeImage(src)||'./placeholder.svg')+'" alt="'+esc(alt)+'">';
 document.addEventListener('error',event=>{const img=event.target;if(img.tagName==='IMG'&&!img.src.endsWith('/placeholder.svg'))img.src='./placeholder.svg'},true);
 const trailer=url=>{const video=yt(url);return video?'<p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+video.id+'">Ver avance en YouTube</a></p>':''};
@@ -50,36 +50,75 @@ function renderExtras(){
  $('#social').hidden=p.qrEnabled===false||!href;
  $('#social').innerHTML=$('#social').hidden?'':'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+(p.qrImage?image(p.qrImage,'','Código QR'):'')+'<span>'+esc(p.qrLabel||'Consulta más información')+'</span></a>';
 }
+function started(){
+ document.documentElement.setAttribute('data-app-ready','true');
+ document.dispatchEvent(new Event('ccu-ready'));
+}
+function showCatalog(result,preview=false){
+ const today=dates()[0];
+ db=result.data;
+ if(db!==snapshot?.data||today!==renderedDay){
+  renderFeatured();renderFilms();renderExtras();renderedDay=today;
+ }
+ snapshot=result;
+ document.body.classList.toggle('offline',result.offline);
+ const stamp=new Intl.DateTimeFormat('es-MX',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',timeZone:'America/Mexico_City'}).format(result.offline?result.savedAt:result.checkedAt);
+ const message=result.offline?
+  (preview?'Comprobando horarios en línea':'Sin conexión con la cartelera')+' · Copia del '+stamp+' (Puebla). Los horarios pueden haber cambiado.':
+  'Actualizada: '+stamp+' · Puebla'+(result.saved?'':' · No se pudo guardar la copia sin conexión.');
+ if($('#status').textContent!==message)$('#status').textContent=message;
+ started();
+}
+let retryOnReturn=false;
 async function refresh(){
- if(busy)return;busy=true;$('#refresh').disabled=true;
+ if(busy)return;
+ busy=true;$('#refresh').disabled=true;
  try{
-  const result=await loadCatalog({previous:snapshot}),today=dates()[0];
-  db=result.data;
-  if(db!==snapshot?.data||today!==renderedDay){
-   renderFeatured();renderFilms();renderExtras();renderedDay=today;
+  const result=await loadCatalog({previous:snapshot,onPreview:copy=>showCatalog(copy,true)});
+  showCatalog(result);
+ }catch{
+  document.body.classList.add('offline');
+  $('#status').textContent='No se pudo actualizar. '+(snapshot?'Los datos visibles pueden haber cambiado.':'Conéctate a internet y pulsa Actualizar para descargar la cartelera.');
+  if(!snapshot){
+   $('#films').innerHTML='<p class="empty">La cartelera aún no está disponible en este dispositivo.</p>';
+   $('#events').innerHTML='';$('#candy').innerHTML='';
   }
-  snapshot=result;
-  document.documentElement.setAttribute('data-app-ready','true');document.dispatchEvent(new Event('ccu-ready'));
-  document.body.classList.toggle('offline',result.offline);
-  const stamp=new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short',timeZone:'America/Mexico_City'}).format(result.offline?result.savedAt:result.checkedAt);
-  $('#status').textContent=result.offline?'Sin conexión con la cartelera · Copia del '+stamp+' (Puebla). Los horarios pueden haber cambiado.':'Actualizada: '+stamp+' · Puebla'+(result.saved?'':' · No se pudo guardar la copia sin conexión.');
- }catch{document.body.classList.add('offline');$('#status').textContent='No se pudo actualizar. '+(db?'Los datos visibles pueden haber cambiado.':'Conéctate a internet y pulsa Actualizar para descargar la cartelera.');if(!db){$('#films').innerHTML='<p class="empty">La cartelera aún no está disponible en este dispositivo.</p>';$('#events').innerHTML='';$('#candy').innerHTML=''}}finally{busy=false;$('#refresh').disabled=false}
+  started();
+ }finally{
+  busy=false;$('#refresh').disabled=false;
+  if(retryOnReturn&&!document.hidden){
+   retryOnReturn=false;
+   if(!snapshot||snapshot.offline)refresh();
+  }
+ }
 }
 $('#featured').addEventListener('click',event=>{const link=event.target.closest('[data-feature-film]');if(link&&db){selected='all';$('#search').value='';renderFilms()}});
 const navLinks=[...document.querySelectorAll('.sections a')];
 function activeSection(id){for(const link of navLinks){if(link.hash==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}}
 for(const link of navLinks)link.addEventListener('click',()=>activeSection(link.hash.slice(1)));
-if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)activeSection(entry.target.id)},{rootMargin:'-12% 0px -65% 0px'});for(const link of navLinks){const section=$(link.hash);if(section)observer.observe(section)}}
-$('#days').addEventListener('click',event=>{const button=event.target.closest('[data-date]');if(button){selected=button.dataset.date;renderFilms()}});
+// Section highlighting is optional. It must never block the catalog.
+try{
+ if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+   for(const entry of entries)if(entry.isIntersecting)activeSection(entry.target.id);
+  },{rootMargin:'-12% 0px -65% 0px'});
+  for(const link of navLinks){const section=$(link.hash);if(section)observer.observe(section)}
+ }
+}catch{/* Anchor navigation still works. */}
+$('#days').addEventListener('click',event=>{const button=event.target.closest('[data-date]');if(button){selected=button.dataset.date;renderFilms();$('#days [aria-pressed=true]')?.focus({preventScroll:true})}});
 $('#search').addEventListener('input',()=>{if(db)renderFilms()});$('#refresh').addEventListener('click',refresh);
-addEventListener('online',refresh);addEventListener('offline',refresh);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();registration?.update().catch(()=>{})}});
+function resume(){
+ if(document.hidden)return;
+ if(busy)retryOnReturn=true;else refresh();
+}
+addEventListener('online',resume);addEventListener('offline',refresh);
+addEventListener('pageshow',event=>{if(event.persisted)resume()});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;
+ resume();
+ try{registration?.update().catch(()=>{})}catch{/* Updates are optional. */}
+});
 setInterval(()=>{if(!document.hidden)refresh()},30000);
-function installed(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}
-$('#install').hidden=installed();
-addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('#install').hidden=false});
-addEventListener('appinstalled',()=>{installPrompt=null;$('#install').hidden=true});
-$('#install').addEventListener('click',async()=>{if(installPrompt){const prompt=installPrompt;installPrompt=null;await prompt.prompt();await prompt.userChoice}else {const help=$('#installHelp');if(typeof help.showModal==='function')help.showModal();else help.setAttribute('open','')}});
 refresh();
 try{if('serviceWorker' in navigator){
  const hadController=!!navigator.serviceWorker.controller;

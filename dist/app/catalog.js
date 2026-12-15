@@ -32,6 +32,41 @@ export async function publicSnapshot({fetcher=fetch,previous,networkTimeout=3000
 export async function bounded(operation,ms=600){
  let timer;try{return await Promise.race([Promise.resolve().then(operation),new Promise(resolve=>{timer=setTimeout(()=>resolve(undefined),ms)})])}catch{return undefined}finally{clearTimeout(timer)}
 }
+// Store only the public snapshot. A separate key per app root keeps subpaths apart.
+function publicStore(options,key,timeout,value){
+ return new Promise(resolve=>{
+  let db,tx,done=false;
+  function finish(result){
+   if(done)return;
+   done=true;clearTimeout(timer);db?.close();resolve(result);
+  }
+  const timer=setTimeout(()=>{
+   try{tx?.abort()}catch{/* Already closed. */}
+   finish();
+  },timeout);
+  try{
+   const factory='indexed' in options?options.indexed:globalThis.indexedDB;
+   if(!factory){finish();return}
+   const request=factory.open('cinema-ccu-public',1);
+   request.onerror=request.onblocked=()=>finish();
+   request.onupgradeneeded=()=>{
+    if(done)request.transaction.abort();
+    else request.result.createObjectStore('catalog');
+   };
+   request.onsuccess=()=>{
+    db=request.result;
+    if(done){db.close();return}
+    try{
+     tx=db.transaction('catalog',value?'readwrite':'readonly');
+     const store=tx.objectStore('catalog');
+     const op=value?store.put(value,key):store.get(key);
+     tx.oncomplete=()=>finish(value?true:op.result);
+     tx.onabort=tx.onerror=()=>finish();
+    }catch{finish()}
+   };
+  }catch{finish()}
+ });
+}
 export async function loadCatalog(options={}){
  const {previous,base=globalThis.location?.href,now=()=>Date.now(),cacheTimeout=600}=options;
  const key=new URL('./offline-catalog.json',base).href;
@@ -40,20 +75,41 @@ export async function loadCatalog(options={}){
   const storage='storage' in options?options.storage:globalThis.caches;
   return storage?.open('cinema-ccu-public-catalog-v1');
  },cacheTimeout);
- let current;
+ // A slow response must not keep a previous visitor on an empty screen.
+ // Never send a disk-only revision to the API or overwrite a newer response.
+ async function readCopy(){
+  const copies=await Promise.all([
+   publicStore(options,key,cacheTimeout),
+   bounded(async()=>{const cache=await openCache();const cached=await cache?.match(key);return cached?.json()},cacheTimeout)
+  ]);
+  const copy=copies.filter(c=>validCatalog(c?.data)&&Number.isFinite(c.savedAt)&&Math.abs(c.savedAt)<=8640000000000000)
+   .sort((a,b)=>b.savedAt-a.savedAt)[0];
+  if(copy)return {data:copy.data,revision:copy.revision,savedAt:copy.savedAt,offline:true,saved:true};
+ }
+ let current,reading,previewTimer,pending=true;
+ if(!previous&&options.onPreview){
+  previewTimer=setTimeout(async()=>{
+   reading=readCopy();
+   const copy=await reading;
+   if(copy&&pending){
+    try{options.onPreview(copy)}catch{/* A bad cached record cannot block the live request. */}
+   }
+  },options.previewDelay??750);
+ }
  try{current=await publicSnapshot(options)}
  catch(error){
+  pending=false;clearTimeout(previewTimer);
   if(validCatalog(previous?.data))return {...previous,offline:true};
-  const cache=await openCache();
-  const snapshot=await bounded(async()=>{const cached=await cache?.match(key);return cached?.json()},cacheTimeout);
-  if(snapshot&&validCatalog(snapshot.data)&&Number.isFinite(snapshot.savedAt))return {...snapshot,offline:true,saved:true};
+  const copy=await (reading||readCopy());
+  if(copy)return copy;
   throw error;
- }
+ }finally{pending=false;clearTimeout(previewTimer)}
  const checkedAt=now();
  if(current===previous&&previous.saved)return {...previous,checkedAt};
  const snapshot={data:current.data,revision:current.revision,savedAt:checkedAt};
- const cache=await openCache();
- const saved=!!cache&&await bounded(async()=>{
+ const saved=await publicStore(options,key,cacheTimeout,snapshot)||await bounded(async()=>{
+  const cache=await openCache();
+  if(!cache)return false;
   await cache.put(key,new Response(JSON.stringify(snapshot),{headers:{'Content-Type':'application/json'}}));
   return true;
  },cacheTimeout)===true;

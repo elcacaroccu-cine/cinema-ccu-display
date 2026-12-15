@@ -29,7 +29,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en candidata aislada; entrega para revisión, publicación bloqueada por 02 |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |
-| 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | Pendiente; incluye UX-01/02; inspección preliminar en 01 no la sustituye |
+| 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02 en revisión](PWA_AUDIT.md) · validación física pendiente, publicación bloqueada |
 | 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | Pendiente; evaluación preliminar en 01 no la sustituye |
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | Pendiente |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | Pendiente |
@@ -101,3 +101,7 @@ Cierre de ejecución 03 (2026-12-14): candidata con UX-03 y conciliación de 37 
 ## Etapa 05 · 15 de diciembre de 2026
 
 [Guía de operación y comparativa](ADMINISTRATION.md). Gestores, medios, vigencia y reducción de solicitudes en la rama de etapa 05. Agenda 00–20 conservada. La etapa 02 permanece abierta por respaldo integral D1/R2, restauración verificada, protección efectiva de ramas y staging autenticado. Publicación bloqueada. La etapa 06 queda pendiente.
+
+## Etapa 06 · 15 de diciembre de 2026
+
+[Auditoría de la PWA](PWA_AUDIT.md) sobre el PR #6. Renta, Facebook, acceso sin conexión, arranque y actualización probados en aislamiento. Pendientes los teléfonos físicos y las mediciones de campo. La etapa 02 sigue abierta por respaldo integral D1/R2, restauración verificada, protección efectiva de ramas y staging autenticado. La excepción de UX-03 en Sites se limitó a los tres paneles. Publicación bloqueada. La etapa 07 sigue pendiente.

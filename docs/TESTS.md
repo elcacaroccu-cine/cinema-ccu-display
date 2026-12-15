@@ -242,3 +242,28 @@ Chromium 141 sin interfaz gráfica, Playwright 1.62.1 externo al proyecto. Servi
 **Incidencias corregidas en el ensayo.** Una prueba inicial de imagen heredada preparó el catálogo sin incrementar revisión, provocando una colisión de historial y respuesta 500. Al avanzar la revisión del dato ficticio pasó el caso. La primera comprobación de la guía de evento buscó el texto dentro del formulario. Al incluir el párrafo de ayuda contiguo se verificaron formatos, peso y proporción. Las corridas finales no detectaron excepciones JavaScript.
 
 **Límites.** Sin pruebas físicas de TV, iPhone o Android, sin Safari, OAuth, D1 o R2 reales. GIF, BMP y AVIF quedaron sujetos al decodificador, sin ensayo específico. Sin despliegue, fusión ni avance a 06.
+
+## 2026-12-15 · Etapa 06 · PWA
+
+Linux, rama `feat/etapa-06-2026-12-15`, base `7a9592fc0d6f8f4cc3e20d72266bf4b86dc079a7` del PR #6. Datos ficticios, SQLite en memoria y servidor de prueba en loopback. Sin consultas al catálogo operativo. [Informe, límites, procedimiento de reversión y mediciones](PWA_AUDIT.md).
+
+| Ejecución | Resultado observado |
+| --- | --- |
+| Base con `node --test --test-reporter=tap tests/*.test.mjs` | 104/104 en Node 22.24.0 y 24.24.0 en 2078 y 2239 ms |
+| Cambios de interfaz, arranque y caché | 24/24 en `node --test tests/{pwa,performance}.test.mjs`. Con administración 34/34. Repetición de las 24 tras los ajustes de almacenamiento y fragmentos |
+| `node --test tests/pwa-mobile.test.mjs` | 8/8 con Node 24. Controles, teclado, ayuda alternativa, almacenamiento, lectura provisional, anclas y renovación |
+| Regresión final con el comando de la base | [112/112 en Node 22](evidence/etapa-06/node22.txt) en 1707 ms y [112/112 en Node 24](evidence/etapa-06/node24.txt) en 1686 ms. Cero omitidas |
+| `node scripts/build-worker.mjs` y `sha256sum dist/server/index.js` | Tras cada suite y al regenerar, cuatro hashes iguales a `dc7ecb5a3377f43d3cfa70bc0760370812441ab14df49dfc05c2cae5f888acbf` |
+| `node scripts/ops/measure-performance.mjs` | Dos ejecuciones, una por runtime. Escenarios estable y con edición en memoria. Resultados JSON en [evidencias](evidence/etapa-06/) |
+| Parche inverso en copia temporal con `git apply --reverse`, compilación y suite | 104/104 en Node 24 en 1611 ms y hash de la base recuperado |
+
+### Ensayos de navegador ejecutados
+
+Playwright 1.62.1 externo al repositorio, WebKit 26.5 WPE en Linux con perfil iPhone 13 y Chromium 141.0.7390.0 con perfil Pixel 5. Se utilizó WPE ante la ausencia de dependencias gráficas GTK. La franja de datos ficticios se conserva en la página de ensayo. Sin nuevas dependencias del producto.
+
+1. Desde la raíz, iniciar una instancia temporal con `node --input-type=module -e "import {startSandbox} from './scripts/ops/sandbox.mjs'; const s=await startSandbox({fixture:true}); console.log(s.url+'/app/')"`. Usar cada vez un contexto limpio. Repetir en la base y en la rama. Los ensayos automatizados usaron la misma función y cerraron el servidor al terminar.
+2. Para el diagnóstico con registro de service worker bloqueado, probar apertura normal, impedir acceso a caches, retirar replaceChildren, lanzar excepción al crear IntersectionObserver y rechazar fetch de estado. Leer la cantidad de fichas y el estado a los 550 ms de DOMContentLoaded. Para la sexta prueba, guardar primero en línea, recargar con fetch de estado pendiente y leer a los 1900 ms. El caso llamado no-storage en los JSON de diagnóstico bloquea solo Cache Storage. El ensayo móvil aparte deniega tanto IndexedDB como Cache Storage.
+3. Con el registro habilitado, esperar control y tres fichas. Revisar en 320×568, 375×667, 390×844, 412×915, 844×390 y 768×1024. Las columnas de sizes son ancho disponible, ancho del documento, ancho y alto del enlace superior, alto de Instalar y separación entre botones. En las 12 combinaciones no hubo desplazamiento horizontal de página. Los controles medidos alcanzaron 44 px. Se probaron el cierre de ayuda y retorno de foco, renta con Escape, dos enlaces de Facebook, búsqueda, filtro Hoy, actualización 204 y ausencia de solicitudes administrativas. El QR de ejemplo también lleva a Facebook y se excluyó del conteo de los dos accesos fijos. Contrastes calculados para los estilos nuevos de renta y enlace sobre blanco de 7.57 y 14.98 a 1.
+4. La desconexión simulada con setOffline devolvió error interno de WebKit. Se sustituyó por apagar el servidor y reabrirlo en el mismo puerto. La primera recarga desde una sección falló en WebKit. Tras corregir el fragmento se comprobó recarga en #cartelera, apertura desde index.html y raíz, navegación directa a #acerca, lectura de tres fichas y renta sin servidor, recuperación con evento online y retorno simulado con pageshow.persisted. En modo instalado simulado se ocultó el botón. Sin errores JavaScript en las ejecuciones finales de navegación.
+5. En una copia temporal de la base, instalar v6 y abrir otra vez bajo su control. Sustituir únicamente dist/app en esa copia, solicitar update, esperar el aviso y aceptar. En ambos motores hubo una sola recarga, v7 activa y caché pública v1 conservada. La primera lectura inmediata del aviso en WebKit fue prematura. Se repitió tras esperar 850 ms desde el estado de espera de la nueva versión.
+6. La medición de renderizado se hizo en cinco contextos limpios por versión. Métodos y series en [PWA_AUDIT.md](PWA_AUDIT.md). Los escenarios de Playwright se ejecutaron fuera de la suite Node. No se instalaron apps en teléfonos físicos ni se verificaron servicios externos, métricas de campo o despliegues.

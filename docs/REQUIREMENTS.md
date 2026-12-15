@@ -87,8 +87,8 @@ Criterios de cierre 02: preservar código y esquema; exportar D1 y R2 íntegros 
 
 | ID | Requisito conservado y aceptación prevista | Etapa / estado |
 | --- | --- | --- |
-| UX-01 | Botón «Renta de salas de cine» en PWA; Asesor de Espacios, extensiones **2617, 2645 y 2514**. No inventar teléfono base | 06 · registrado, no implementado |
-| UX-02 | Icono oficial Facebook junto a «Sigue conversando en Facebook» y acceso adicional visible; reutilizar URL existente | 06 · registrado, no implementado |
+| UX-01 | Botón «Renta de salas de cine» en PWA; Asesor de Espacios, extensiones **2617, 2645 y 2514**. No inventar teléfono base | 06 · implementado y probado en candidata aislada |
+| UX-02 | Icono oficial Facebook junto a «Sigue conversando en Facebook» y acceso adicional visible; reutilizar URL existente | 06 · implementado y probado en candidata aislada |
 | UX-03 | Contenedores independientes para cartelera, dulcería y tráiler; mantener estética, identidad, proporciones, distribución, legibilidad y uso de pantalla; sin bordes excesivos ni desbordamientos | 03 · implementado en candidata aislada, pendiente de revisión |
 | ADM-01 | Cargar imágenes locales de dulcería JPEG, PNG, WebP y otros rasterizados compatibles; conservar URL, validar tipo/firma y convertir de forma segura los formatos admitidos | 05 · implementado en candidata aislada |
 | ADM-02 | Fondos prediseñados: Navidad, Año Nuevo, Reyes, Amor y Amistad, Día de las Madres, Fiestas Patrias y Día de Muertos | 05 · implementado en candidata aislada |
@@ -117,3 +117,13 @@ Comprobar ADM-01–07 según [el plan de administración](ADMINISTRATION.md), in
 
 - ADM-01 y ADM-04 se verificaron en Dulcería, formularios de imagen y API. ADM-02 y ADM-03 se probaron en el selector y el lobby. ADM-05 y ADM-06 se comprobaron en vistas públicas y administración. ADM-07 se probó con fechas inclusivas, expiración, orden y revalidación por día de Puebla.
 - [Alcance, restricciones y medidas](ADMINISTRATION.md) · [Resultados y pendientes](TESTS.md). Sin activación en producción. El modelo opcional sigue limitado al catálogo de Cinema CCU.
+
+## Etapa 06 · Criterios de revisión
+
+Verificar UX-01 y UX-02, apertura y navegación en pantallas estrechas, permisos públicos, manifiesto, instalación, renovación, retorno a primer plano, fallas de red y almacenamiento. Preservar HIS-15–19. Separar las pruebas de navegador de la validación física pendiente en PEN-06 y MUL-06. [Plan](PWA_AUDIT.md).
+
+### Resultado en la candidata de 06
+
+- **UX-01.** En «Cinema CCU», «Renta de salas de cine» despliega información del Asesor de Espacios y las extensiones 2617, 2645 y 2514. Se conserva el texto si falta JavaScript. Sin marcación automática ni teléfono base supuesto.
+- **UX-02.** El icono de Facebook aparece en la cabecera y junto a «Sigue conversando en Facebook». Los dos enlaces conservan la dirección aprobada. Se respetan el QR editable, los enlaces configurables de ADM-05 y el identificador de instalación.
+- **HIS-01–19, PEN-03/06, MUL-06.** Regresión local, controles públicos y renovación comprobados según [evidencia](PWA_AUDIT.md). Pendientes dispositivos reales, lector de pantalla y validación operativa. Mantener la URL y las extensiones como datos propios del CCU al diseñar la configuración por sede. Sin tiendas ni migraciones.

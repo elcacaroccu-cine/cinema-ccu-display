@@ -1,0 +1,52 @@
+[
+  {
+    "cls": 0,
+    "lcp": 204,
+    "films": 116.6,
+    "width": 393,
+    "height": 727,
+    "dom": 81,
+    "manifestErrors": [],
+    "installability": []
+  },
+  {
+    "cls": 0,
+    "lcp": 160,
+    "films": 114.4,
+    "width": 393,
+    "height": 727,
+    "dom": 57.699999999953434,
+    "manifestErrors": [],
+    "installability": []
+  },
+  {
+    "cls": 0,
+    "lcp": 160,
+    "films": 88.6,
+    "width": 393,
+    "height": 727,
+    "dom": 58,
+    "manifestErrors": [],
+    "installability": []
+  },
+  {
+    "cls": 0,
+    "lcp": 180,
+    "films": 98.4,
+    "width": 393,
+    "height": 727,
+    "dom": 52.09999999997672,
+    "manifestErrors": [],
+    "installability": []
+  },
+  {
+    "cls": 0,
+    "lcp": 152,
+    "films": 113.7,
+    "width": 393,
+    "height": 727,
+    "dom": 50.899999999965075,
+    "manifestErrors": [],
+    "installability": []
+  }
+]

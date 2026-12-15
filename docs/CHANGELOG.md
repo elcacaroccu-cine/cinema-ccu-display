@@ -82,3 +82,10 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - La navegación aprovecha la lectura de la sesión durante 60 s. Un flujo de edición de precio pasó de 11 a 5 solicitudes. Se mantienen comprobaciones de revisión y permisos en servidor.
 - Se amplía la comprobación de medios en inventarios de respaldo e historial. Se conservan el esquema, las referencias anteriores y la revalidación pública. Sin cambios de proveedor ni datos reales.
 - [Regresión y reversión](TESTS.md). 104/104 en cada versión de Node. PR para revisión aislada. La etapa 02 sigue abierta.
+
+## 2026-12-15 — Etapa 06 · PWA informativa
+
+- Sobre el PR #6 (`7a9592f`), en `feat/etapa-06-2026-12-15`. Añadidos el botón de renta con las tres extensiones y dos accesos a Facebook. La identidad de Cinema CCU y el manifiesto se conservan.
+- La ayuda de instalación y la consulta de renta funcionan aunque falle el módulo de cartelera. Se toleran fallas de observación de secciones y de almacenamiento. Se revalida al volver a la aplicación.
+- Copia pública en IndexedDB con lectura y alternativa v1, aviso durante esperas y caché de recursos v7. Se corrigió la recarga sin servidor desde enlaces de sección. El medidor cuenta todos los grupos de precarga.
+- [Auditoría y reversión](PWA_AUDIT.md) y [pruebas](TESTS.md). Sin dependencias nuevas de aplicación, despliegue, cambios de proveedor o escritura de datos reales. 02 abierta y 07 pendiente.

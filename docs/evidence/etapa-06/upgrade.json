@@ -1,0 +1,30 @@
+[
+  {
+    "name": "WebKit",
+    "old": [
+      "cinema-ccu-public-catalog-v1",
+      "cinema-ccu-app-shell-v6"
+    ],
+    "visible": true,
+    "loads": 1,
+    "current": [
+      "cinema-ccu-public-catalog-v1",
+      "cinema-ccu-app-shell-v7"
+    ],
+    "errors": []
+  },
+  {
+    "name": "Chromium",
+    "old": [
+      "cinema-ccu-public-catalog-v1",
+      "cinema-ccu-app-shell-v6"
+    ],
+    "visible": true,
+    "loads": 1,
+    "current": [
+      "cinema-ccu-public-catalog-v1",
+      "cinema-ccu-app-shell-v7"
+    ],
+    "errors": []
+  }
+]

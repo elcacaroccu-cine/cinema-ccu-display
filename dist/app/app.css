@@ -11,3 +11,44 @@
 .communityLinks a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:650;color:#9e1d2b;overflow-wrap:anywhere;min-width:0}
 .communityLinks img{width:95px;height:44px;object-fit:contain}
 #partners a{color:var(--ink)}
+
+/* Public actions remain usable on narrow phones and with large text. */
+.brandTools,.facebookShortcut,.facebookLink{display:flex;align-items:center;gap:10px}
+.brandTools{flex-shrink:0}
+.facebookShortcut{width:44px;height:44px;justify-content:center}
+.facebookLink{color:#182839;font-weight:650;line-height:1.45;text-underline-offset:4px}
+.facebookLink img,.facebookShortcut img{flex:none}
+.visitActions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px}
+#rental{display:flex;align-items:center;gap:16px;font:inherit;font-weight:650;background:#a61728;color:#fff;border:1px solid #a61728;padding:12px 18px;text-align:left}
+#rental::after{content:"";width:8px;height:8px;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);margin:-4px 2px 0 auto;flex:none}
+#rental[aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+#rental:hover{background:#801421}
+#rentalInfo{border-left:3px solid var(--red);padding:16px 18px;background:#fbf6ef;color:#241c1a;line-height:1.55}
+#rentalInfo h3,#rentalInfo p{margin:0 0 8px}
+#rentalInfo p:last-child{margin:0}
+#rentalInfo strong{font-variant-numeric:tabular-nums}
+#installHelp{max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain}
+#installHelp:not([open]){display:none}
+#installHelp[open].inlineHelp{display:block;position:fixed;inset:0;top:5%;bottom:auto;left:0;right:0;margin:auto;z-index:50;box-shadow:0 0 0 100vmax #0008}
+#installHelp h2{margin-top:0;line-height:1.15}
+#installHelp button{min-width:96px}
+#days button:focus-visible{outline-offset:-3px}
+#days button[aria-pressed=true]:focus-visible{outline-color:#fff}
+#refresh,.connection p{font-size:.8125rem}
+.featureCopy,.sectionHeading,.film,.about>div,.communityLinks a,.product,.event{overflow-wrap:anywhere;min-width:0}
+@media(max-width:720px){
+ .brandDescriptor{display:none}
+ .brandTools{gap:6px}
+ .brand{gap:6px}
+ .brand .install{font-size:.875rem}
+ .sections a{min-width:44px;padding-inline:3px}
+ #installHelp{padding:20px}
+ html{scroll-padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+ .brand{padding-inline:12px;flex-wrap:wrap}
+ .brand .install{padding:7px 9px}
+ .sections a{font-size:.8rem}
+ .visitActions{align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
