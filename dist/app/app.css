@@ -6,3 +6,8 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .premierePeriod{font-size:14px;line-height:1.5;margin:12px 0}.showDate{break-inside:avoid}
+
+.communityLinks{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:center;padding:20px 16px;border-top:1px solid var(--line)}
+.communityLinks a{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px;font-weight:650;color:#9e1d2b;overflow-wrap:anywhere;min-width:0}
+.communityLinks img{width:95px;height:44px;object-fit:contain}
+#partners a{color:var(--ink)}

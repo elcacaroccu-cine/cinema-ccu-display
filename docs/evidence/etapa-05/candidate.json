@@ -1,0 +1,19 @@
+{
+  "browser": "141.0.7390.0",
+  "counts": {
+    "open": [
+      "GET /api/me",
+      "GET /api/admin-state"
+    ],
+    "tab": [],
+    "edit": [],
+    "save": [
+      "POST /api/record",
+      "GET /api/me",
+      "GET /api/admin-state"
+    ]
+  },
+  "total": 5,
+  "price": 35,
+  "errors": []
+}

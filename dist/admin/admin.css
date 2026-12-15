@@ -1,3 +1,43 @@
 html{color-scheme:light}.adminPage{background:#f5f5f3;color:#202020;min-height:100vh}.adminHeader{align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #ccc;padding:24px}.adminHeader h1{font-size:30px;letter-spacing:-.03em}.adminHeader nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.adminHeader a{color:#a01727;font-weight:700}.adminPage #panel{position:static;display:block;width:min(1180px,96%);max-height:none;margin:24px auto;padding:24px;background:white;color:#202020;border-color:#ddd}.adminPage button{background:white;color:#202020;border-color:#888;min-height:44px}.adminPage button:hover,.adminPage button[aria-pressed=true]{background:#a91f30;color:white}.adminPage input,.adminPage select,.adminPage textarea{background:white;color:#202020;border-color:#999;min-height:44px}.adminPage input[type=checkbox]{min-height:auto}.adminPage label{font-size:16px}.adminPage fieldset{border:1px solid #ccc;margin:16px 0;padding:16px;min-width:0}.adminPage legend{font-weight:700}.weekdayChoices{display:flex;flex-wrap:wrap;gap:16px}.weekdayChoices label{padding:8px 0}.adminPage .row{border-color:#ddd;overflow-wrap:anywhere}.adminPage #notice{position:sticky;bottom:0;background:#fff3d7;color:#452c00;padding:16px}.adminPage a{color:#a01727}.adminPage .presentationActions{background:#fff;border-color:#ccc}.adminPage .empty{color:#603c19}@media(max-width:600px){.adminPage #panel{padding:14px}.panelHead{align-items:flex-start;flex-wrap:wrap}.adminHeader nav{gap:16px}}
 
 .adminPage #panel{color-scheme:light}.adminPage #panel a{color:#a01727;font-weight:600}
+
+/* Image and campaign editors */
+.adminPage #notice:empty{display:none}
+.adminPage :focus-visible{outline:3px solid #174d9d;outline-offset:3px}
+.adminPage #panel small{display:block;color:#58504a;font-size:14px;line-height:1.5}
+.adminPage #panel input[type=file]{max-width:100%;padding:8px}
+.adminPage #panel :is(input,select,textarea,label,.fields>*,.assetRow>*){min-width:0;max-width:100%}
+.adminPage .tabs button{padding:8px 12px}
+.adminPage #body h3{font-size:25px;margin:24px 0 10px;letter-spacing:-.03em}
+.adminPage .assetRow{display:grid;grid-template-columns:minmax(100px,24%) 1fr;gap:18px;align-items:center}
+.adminPage .assetRow p{margin:0;font-weight:700}
+.adminPage .sample{width:100%;height:148px;object-fit:contain;background:#faf7ef;border-radius:6px}
+.adminPage .sample[hidden]{display:none}
+.adminPage .sample[hidden]+div{grid-column:1/-1}
+.adminPage .assetRow label{margin-block:10px}
+.adminPage .period{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px}
+.adminPage .themeGrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr))}
+.adminPage .themeGrid .choice{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px;border:1px solid #c9c3b9;border-radius:8px;padding:12px;cursor:pointer;font-weight:600}
+.adminPage .choice:has(:checked){border-color:#a91f30;box-shadow:inset 0 0 0 1px #a91f30}
+.adminPage .choice input{width:18px;height:18px;accent-color:#a91f30}
+.adminPage .swatch{grid-row:1;grid-column:1/-1;height:62px;border-radius:4px}
+.adminPage .swatch[data-theme=custom]{background:repeating-linear-gradient(45deg,#eee 0 10px,#fafafa 10px 20px)}
+.adminPage .sampleScene{border:1px solid #cec5b6;display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px;gap:10px;border-radius:8px;margin-block:16px}
+.adminPage .sampleScene strong{grid-column:1/-1}
+.adminPage .sampleScene span{font-weight:700;background:#f8f3e9;padding:10px;min-height:80px;border:1px solid #b9ad9c;border-radius:4px}
+.adminPage .publishBar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid #ded9cf;margin-top:20px;padding-top:16px}
+.adminPage .publishBar button,.adminPage #entry button:not([type]){background:#a91f30;border-color:#a91f30;color:white;font-weight:700}
+.adminPage .publishBar button:hover{background:#7f1221}
+.adminPage .linkEditor{background:#faf9f6;border-radius:8px}
+.adminPage .linkEditor legend{overflow-wrap:anywhere}
+.adminPage .linkEditor .actions{justify-content:space-between}
+.adminPage .removeLink{color:#901f2b}
+@media(max-width:600px){
+ .adminPage .assetRow,.adminPage .period{grid-template-columns:1fr}
+ .adminPage .sampleScene{gap:4px;padding:6px;font-size:12px;grid-template-columns:repeat(3,1fr)}
+ .adminPage .sampleScene span{padding:4px}
+ .adminPage #panel fieldset{padding:10px;margin-inline:0}
+ .adminPage #panel .tabs button{flex:1 auto}
+ .adminPage #panel input{font-size:16px}
+}

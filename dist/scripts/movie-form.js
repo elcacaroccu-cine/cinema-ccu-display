@@ -46,7 +46,7 @@ export function posterFields(value = '') {
   return '<fieldset class="posterUpload"><legend>Póster</legend>' +
     '<label>URL del póster<input name="poster" type="text" value="' + esc(uploaded ? '' : value) + '"></label>' +
     '<label>Subir póster desde mi computadora<input name="posterFile" type="file" accept="image/jpeg,image/png,image/webp"></label>' +
-    '<small>JPG, PNG o WebP · hasta 10 MB. La imagen se optimiza al guardar.</small>' +
+    '<small>800 × 1200 px · 2:3 · JPG, PNG o WebP · hasta 10 MB. Ajuste proporcional, lado máximo de 1200 px.</small>' +
     '<input type="hidden" name="savedPoster" value="' + esc(uploaded ? value : '') + '">' +
     '<img class="posterPreview" alt="Vista previa del póster" src="' +
     (safeImage(value) || new URL('../assets/placeholder.svg',import.meta.url).href) + '">' +

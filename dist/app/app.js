@@ -1,3 +1,5 @@
+import {currentBranding} from './branding.js';
+import {mediaUrl,renderLinks} from './public-links.js';
 import {esc,safeImage,dates,pretty,money,yt} from './util.js';
 import {agendaCards,screeningsFor} from './screenings.js';
 import {loadCatalog} from './catalog.js';
@@ -33,6 +35,9 @@ function renderFilms(){
 }
 function renderExtras(){
  const p=db.presentation||{};
+ const {socials,sponsors}=currentBranding(db.branding);
+ renderLinks($('#networks'),socials);
+ renderLinks($('#partners'),sponsors.filter(row=>['app','both'].includes(row.placement)));
  $('#banner').hidden=p.bannerEnabled===false||!p.bannerImage;
  $('#banner').innerHTML=$('#banner').hidden?'':image(p.bannerImage,'',p.bannerAlt||'Información del ciclo');
  const events=db.upcoming.filter(x=>x.active!==false&&x.date>=dates()[0]).sort((a,b)=>a.date.localeCompare(b.date));
@@ -40,7 +45,7 @@ function renderExtras(){
  const event=db.specialEvent;
  if(event?.active){let media='';if(event.source==='youtube'&&/^[\w-]{11}$/.test(event.youtubeId||''))media=trailer('https://youtu.be/'+event.youtubeId);else if(event.key){const src='https://cinema-ccu-display.diosdelcine.chatgpt.site/api/event-media/'+encodeURIComponent(event.key);media=event.type?.startsWith('video/')?'<video controls playsinline preload="none" src="'+src+'"></video>':image(src,'',event.title||'Evento especial')};html='<article class="event special"><p class="eyebrow">Evento especial</p><h3>'+esc(event.title||'En Cinema CCU')+'</h3>'+media+'<p>El contenido multimedia requiere conexión.</p></article>'+html}
  $('#events').innerHTML=html||'<p class="empty">Aquí aparecerán los próximos eventos publicados.</p>';
- $('#candy').innerHTML=db.candy.filter(x=>x.active!==false).map(c=>'<article class="product"><div class="productVisual">'+image(c.poster,'',c.title)+'</div><h3>'+esc(c.title)+'</h3><strong>'+esc(money(c.price))+'</strong><p>'+esc(c.description)+'</p></article>').join('')||'<p class="empty">Sin productos publicados.</p>';
+ $('#candy').innerHTML=db.candy.filter(x=>x.active!==false).map(c=>'<article class="product"><div class="productVisual">'+image(mediaUrl(c.poster),'',c.title)+'</div><h3>'+esc(c.title)+'</h3><strong>'+esc(money(c.price))+'</strong><p>'+esc(c.description)+'</p></article>').join('')||'<p class="empty">Sin productos publicados.</p>';
  let href='';try{const url=new URL(p.qrUrl);if(url.protocol==='https:')href=url.href}catch{}
  $('#social').hidden=p.qrEnabled===false||!href;
  $('#social').innerHTML=$('#social').hidden?'':'<a href="'+esc(href)+'" target="_blank" rel="noopener noreferrer">'+(p.qrImage?image(p.qrImage,'','Código QR'):'')+'<span>'+esc(p.qrLabel||'Consulta más información')+'</span></a>';

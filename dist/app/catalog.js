@@ -5,7 +5,8 @@ export function validCatalog(db){return db&&['movies','candy','upcoming'].every(
 export async function publicSnapshot({fetcher=fetch,previous,networkTimeout=30000}={}){
  const revision=previous?.revision;
  const conditional=Number.isSafeInteger(revision)&&revision>0&&validCatalog(previous.data)&&!previous.offline;
- const url=conditional?PUBLIC_API+'?since='+revision:PUBLIC_API;
+ const day=previous?.data?.branding?.day;
+ const url=conditional?PUBLIC_API+'?since='+revision+(day?'&day='+encodeURIComponent(day):''):PUBLIC_API;
  const controller=typeof AbortController==='function'?new AbortController():null;
  let timer;
  async function request(){

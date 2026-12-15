@@ -90,13 +90,13 @@ Criterios de cierre 02: preservar código y esquema; exportar D1 y R2 íntegros 
 | UX-01 | Botón «Renta de salas de cine» en PWA; Asesor de Espacios, extensiones **2617, 2645 y 2514**. No inventar teléfono base | 06 · registrado, no implementado |
 | UX-02 | Icono oficial Facebook junto a «Sigue conversando en Facebook» y acceso adicional visible; reutilizar URL existente | 06 · registrado, no implementado |
 | UX-03 | Contenedores independientes para cartelera, dulcería y tráiler; mantener estética, identidad, proporciones, distribución, legibilidad y uso de pantalla; sin bordes excesivos ni desbordamientos | 03 · implementado en candidata aislada, pendiente de revisión |
-| ADM-01 | Cargar imágenes locales de dulcería JPEG, PNG, WebP y otros rasterizados compatibles; conservar URL, validar tipo/firma y convertir de forma segura los formatos admitidos | 05 · registrado, no implementado |
-| ADM-02 | Fondos prediseñados: Navidad, Año Nuevo, Reyes, Amor y Amistad, Día de las Madres, Fiestas Patrias y Día de Muertos | 05 · registrado, no implementado |
-| ADM-03 | Carga, vista previa, sustitución y eliminación de fondos personalizados | 05 · registrado, no implementado |
-| ADM-04 | Mostrar dimensiones recomendadas, proporción, formatos, peso máximo y modo de ajuste de cada imagen en administración | 05 · registrado; instrucciones existentes conservadas, ampliación pendiente |
-| ADM-05 | Gestor dinámico de redes sociales sin editar código | 05 · registrado, no implementado |
-| ADM-06 | Gestor de patrocinadores con nombre, logo, enlace, ubicación, orden y visibilidad | 05 · registrado, no implementado |
-| ADM-07 | Vigencia programada de fondos/patrocinadores y retorno automático al estado predeterminado | 05 · registrado, no implementado |
+| ADM-01 | Cargar imágenes locales de dulcería JPEG, PNG, WebP y otros rasterizados compatibles; conservar URL, validar tipo/firma y convertir de forma segura los formatos admitidos | 05 · implementado en candidata aislada |
+| ADM-02 | Fondos prediseñados: Navidad, Año Nuevo, Reyes, Amor y Amistad, Día de las Madres, Fiestas Patrias y Día de Muertos | 05 · implementado en candidata aislada |
+| ADM-03 | Carga, vista previa, sustitución y eliminación de fondos personalizados | 05 · implementado en candidata aislada |
+| ADM-04 | Mostrar dimensiones recomendadas, proporción, formatos, peso máximo y modo de ajuste de cada imagen en administración | 05 · guías ampliadas en candidata aislada |
+| ADM-05 | Gestor dinámico de redes sociales sin editar código | 05 · implementado en candidata aislada |
+| ADM-06 | Gestor de patrocinadores con nombre, logo, enlace, ubicación, orden y visibilidad | 05 · implementado en candidata aislada |
+| ADM-07 | Vigencia programada de fondos/patrocinadores y retorno automático al estado predeterminado | 05 · implementado en candidata aislada |
 
 Preparación multisede: estas configuraciones deberán tener propietario/alcance por sede, permisos de servidor, IDs estables, orden determinista y zona horaria explícita. La futura vigencia debe resolver inicio/fin, conflictos y predeterminado por sede; no inferir autorización global desde la UI. Medios separados de metadatos, sin añadir Base64 al catálogo. Esto es un contrato de planificación, **no una migración ni aislamiento multisede implementados**. HIS-01–19 permanecen íntegros.
 
@@ -108,3 +108,12 @@ HIS-01–19 conservados en la candidata conciliada, sin cambiar los estados hist
 
 - HIS-01–19 y UX-03 permanecen vigentes. El lobby y la PWA deben conservar el último catálogo válido, evitar recibir su cuerpo si la revisión coincide y reflejar cambios en la siguiente consulta correcta, incluida la recuperación de conexión. Mantener la cadencia nominal visible de 30 s, la fecha de Puebla y las rutas públicas anteriores.
 - Mantener filtrado anónimo, aislamiento de administración, compatibilidad de medios y copia sin conexión. Comparar descargas, solicitudes, almacenamiento y tiempos en aislamiento según [el plan](PERFORMANCE.md). Sin migraciones ni despliegues.
+
+## Etapa 05 · Criterios de aceptación
+
+Comprobar ADM-01–07 según [el plan de administración](ADMINISTRATION.md), incluyendo autorización, aislamiento de imágenes nuevas, datos heredados, recuperación, vigencia y navegación sin descargas repetidas. UX-01/02 continúan reservados para 06.
+
+### Trazabilidad de la candidata 05
+
+- ADM-01 y ADM-04 se verificaron en Dulcería, formularios de imagen y API. ADM-02 y ADM-03 se probaron en el selector y el lobby. ADM-05 y ADM-06 se comprobaron en vistas públicas y administración. ADM-07 se probó con fechas inclusivas, expiración, orden y revalidación por día de Puebla.
+- [Alcance, restricciones y medidas](ADMINISTRATION.md) · [Resultados y pendientes](TESTS.md). Sin activación en producción. El modelo opcional sigue limitado al catálogo de Cinema CCU.

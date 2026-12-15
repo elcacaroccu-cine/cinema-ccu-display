@@ -1,0 +1,41 @@
+{
+  "browser": "141.0.7390.0",
+  "fixture": "loopback",
+  "keyboardTheme": [
+    "navidad",
+    "solid"
+  ],
+  "rasters": [
+    {
+      "type": "image/jpeg",
+      "optimized": "image/webp",
+      "size": 1882,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "type": "image/png",
+      "optimized": "image/webp",
+      "size": 1832,
+      "width": 180,
+      "height": 180
+    },
+    {
+      "type": "image/webp",
+      "optimized": "image/webp",
+      "size": 1768,
+      "width": 180,
+      "height": 180
+    }
+  ],
+  "guide": {
+    "movies": "2:3",
+    "presentation": "400:43",
+    "event": "16:9",
+    "candy": "69:50",
+    "background": "16:9",
+    "sponsors": "5:2"
+  },
+  "conflict": "409, draft retained, confirmed price 47 after reload",
+  "errors": []
+}

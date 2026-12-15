@@ -127,3 +127,21 @@ header,footer{border-color:#b1a594}section{border-color:#202020}
 .grid>.displayPanel{border:1px solid #b9ad9c;border-radius:6px;background:#f8f3e9;padding-inline:10px;min-width:0}
 .tv .grid>.displayPanel{border:1px solid #b9ad9c}
 @media(max-width:650px){.grid>.displayPanel{padding-inline:12px}}
+
+/* Sponsor slots share existing space, outside the banner and three panels. */
+.sponsorSlot[hidden]{display:none}
+.sponsorSlot{min-width:0;max-width:36%;margin-inline:auto}
+.sponsorSlot a{display:flex;align-items:center;justify-content:center;gap:10px;color:#28211e;text-decoration:none;max-width:100%;background:#fffaf1ed;border-radius:5px;padding-inline:10px}
+.sponsorSlot a:hover,.sponsorSlot a:focus-visible{text-decoration:underline}
+.sponsorSlot img{object-fit:contain;flex-shrink:0;width:95px;height:42px}
+.sponsorSlot span{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:normal;font-weight:700}
+#footerSponsor img{width:68px;height:27px}
+#footerSponsor span{font-size:14px}
+#footerSponsor:not([hidden])+span{display:none}
+#headerSponsor:not([hidden])+.clock{margin-left:0}
+body[data-theme]:not([data-theme=default]) #displaySurface :is(header,.mast,footer){background-color:rgba(255,250,240,.65)}
+@media(max-width:699px){
+ #displaySurface header,#displaySurface footer{flex-wrap:wrap}
+ #displaySurface .sponsorSlot{order:5;max-width:100%;width:100%}
+ #headerSponsor:not([hidden])+.clock{margin-left:auto}
+}
