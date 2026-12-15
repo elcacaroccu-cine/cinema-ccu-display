@@ -1,3 +1,6 @@
+import {mediaSignature} from '../dist/scripts/media-signature.js';
+export {mediaSignature} from '../dist/scripts/media-signature.js';
+import {currentBranding} from '../dist/app/branding.js';
 import {validateExhibition} from '../dist/scripts/screenings.js';
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
 export class InputError extends Error { constructor(message,status=400){super(message);this.status=status} }
@@ -7,15 +10,6 @@ export const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>o[k]!==undefined).
 const fail=m=>{throw new InputError(m)};
 export function plain(o){return !!o&&typeof o==='object'&&!Array.isArray(o)}
 export function calendarDate(v){if(typeof v!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(v))return false;const n=Date.parse(v+'T12:00:00Z');return Number.isFinite(n)&&new Date(n).toISOString().slice(0,10)===v}
-export function mediaSignature(bytes,type){
- const b=new Uint8Array(bytes),ascii=(start,end)=>String.fromCharCode(...b.slice(start,end));
- if(type==='image/png')return b.length>=33&&[137,80,78,71,13,10,26,10].every((n,i)=>b[i]===n)&&ascii(12,16)==='IHDR';
- if(type==='image/jpeg')return b.length>=12&&b[0]===255&&b[1]===216&&b[2]===255&&b[b.length-2]===255&&b[b.length-1]===217;
- if(type==='image/webp')return b.length>=20&&ascii(0,4)==='RIFF'&&ascii(8,12)==='WEBP'&&['VP8 ','VP8L','VP8X'].includes(ascii(12,16));
- if(type==='video/mp4')return b.length>=24&&ascii(4,8)==='ftyp'&&/^(isom|iso[2-9]|mp4[12]|avc1|M4V |dash)/.test(ascii(8,12));
- if(type==='video/webm')return b.length>=16&&[26,69,223,163].every((n,i)=>b[i]===n)&&ascii(0,Math.min(b.length,4096)).includes('webm');
- return false;
-}
 export function imageValue(v,max=650000){
  if(v===undefined||v==='')return;
  if(typeof v!=='string'||v.length>max)fail('Imagen demasiado grande o inválida.');
@@ -74,6 +68,7 @@ export async function boundedBytes(req,limit){
 }
 export function publicCatalog(db,defaults){
  const data=Object.fromEntries(Object.entries(recordFields).map(([table,fields])=>[table,(db[table]||[]).filter(r=>r.active!==false).map(r=>pick(r,fields))]));
+ if(db.branding)data.branding=currentBranding(db.branding);
  const p=db.presentation||defaults;data.presentation={bannerEnabled:p.bannerEnabled,qrEnabled:p.qrEnabled};
  if(p.bannerEnabled!==false)Object.assign(data.presentation,pick(p,['bannerImage','bannerAlt']));
  if(p.qrEnabled!==false)Object.assign(data.presentation,pick(p,['qrImage','qrUrl','qrLabel']));

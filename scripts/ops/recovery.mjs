@@ -1,3 +1,4 @@
+import {imageKey,imageKeys} from '../../dist/app/branding.js';
 // Offline recovery tooling. Never imported by dist/ or the production Worker.
 import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,readdirSync,lstatSync,realpathSync,mkdirSync,copyFileSync,existsSync,unlinkSync} from 'node:fs';
@@ -52,13 +53,14 @@ export function validateSnapshot(s){
  if(!Array.isArray(s.media))fail('Falta inventario de medios.');
  const keys=new Set(),paths=new Set();
  for(const m of s.media){
-  if(!/^events\/[a-f0-9-]{36}$/.test(m.key)||!/^media\/[a-zA-Z0-9_.-]+$/.test(m.file)||!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(m.contentType))fail('Medio inválido.');
+  if((!/^events\/[a-f0-9-]{36}$/.test(m.key)&&!(imageKey('/api/'+m.key)&&m.contentType?.startsWith('image/')))||!/^media\/[a-zA-Z0-9_.-]+$/.test(m.file)||!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(m.contentType))fail('Medio inválido.');
   safeRelative(m.file);if(keys.has(m.key)||paths.has(m.file))fail('Medio duplicado.');keys.add(m.key);paths.add(m.file);
  }
  const complete=domains.every(k=>s.coverage[k]==='complete')&&s.consistent&&s.gaps.length===0;
  if(complete){
   for(const row of [...s.tables.catalog,...s.tables.catalog_history]){
-   const ev=JSON.parse(row.payload).specialEvent;
+   const db=JSON.parse(row.payload),ev=db.specialEvent;
+   for(const key of imageKeys(db))if(!keys.has(key))fail('Faltan bytes de una imagen referenciada.');
    if(ev?.key&&!keys.has('events/'+ev.key))fail('Faltan bytes de un medio referenciado.');
   }
  }

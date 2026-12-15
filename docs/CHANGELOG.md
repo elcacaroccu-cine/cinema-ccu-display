@@ -75,3 +75,10 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Se registra la excepción puntual del 14 de diciembre para los tres paneles de Sites v24. No autoriza publicar la etapa 04.
 - Se incorpora revalidación opcional por revisión para lobby y PWA. La API omite el cuerpo en coincidencia y mantiene la lectura completa anterior. El lobby evita sondeos superpuestos y ocultos. La PWA reutiliza datos y reduce archivos de precarga. Administración, esquema, medios y permisos se conservan.
 - Se añaden diez pruebas, mediciones reproducibles y verificación local de edición entre vistas. [Resultados, riesgos y reversión](PERFORMANCE.md). Etapa 02 abierta, sin fusión ni despliegue.
+
+## 2026-12-15 · Etapa 05 en revisión
+
+- ADM-01–07 en [administración](ADMINISTRATION.md). Imágenes locales y URL de producto, siete fondos, imagen propia, guías de archivo, redes, patrocinadores y calendario de Puebla. Gestores nuevos solo para administración.
+- La navegación aprovecha la lectura de la sesión durante 60 s. Un flujo de edición de precio pasó de 11 a 5 solicitudes. Se mantienen comprobaciones de revisión y permisos en servidor.
+- Se amplía la comprobación de medios en inventarios de respaldo e historial. Se conservan el esquema, las referencias anteriores y la revalidación pública. Sin cambios de proveedor ni datos reales.
+- [Regresión y reversión](TESTS.md). 104/104 en cada versión de Node. PR para revisión aislada. La etapa 02 sigue abierta.

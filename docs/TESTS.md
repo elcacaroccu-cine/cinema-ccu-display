@@ -200,3 +200,45 @@ Chromium 141.0.7390.0 sin interfaz gráfica y Playwright 1.62.1, herramientas te
 **Incidencia del ensayo.** Dos primeros intentos vencieron a los 37 y 38 s. El segundo mostró que el formulario se rellenaba antes de terminar de abrir la edición. El servidor conservaba $25 en la revisión 2. Se corrigió la espera del guion y se comprobó el valor enviado. El administrador quedó intacto. Revisar en una futura validación administrativa el intervalo de transición del formulario.
 
 No se ejecutaron pruebas con dispositivos físicos, Safari, servicios de terceros, autenticación real ni producción. Para revertir la candidata seguir [el procedimiento de retirada](PERFORMANCE.md). La etapa 02 continúa abierta.
+
+## Etapa 05 · 2026-12-15
+
+Rama `feat/etapa-05-2026-12-15` sobre PR #5, `7ea045efa1b45695591776762afc44f02b54dd25`. Datos ficticios de `previewEnvironment`, SQLite en memoria, simulador de objetos, navegador limitado al origen local. [Guía y reversión](ADMINISTRATION.md).
+
+| Bloque | Resultado observado |
+| --- | --- |
+| Base antes de implementar | 94/94 en Node 22.24.0 y 24.24.0 |
+| API, historial, seguridad, recuperación, rendimiento y PWA | 59/59 en Node 24 al incorporar las rutas y el calendario |
+| Validación y editor | Seis casos iniciales de administración. 33/33 al integrar formularios, pantallas, horarios, estrenos y usuarios. 100/100 en la primera integración completa |
+| Lectura de medios y sesión | 43/43 en administración, seguridad, rendimiento y PWA |
+| Cobertura adicional | Diez pruebas en `tests/administration.test.mjs` cubren roles, firmas, tamaños, publicación, 409, vigencia, restauración, calendario, guías, compatibilidad y rotación |
+| Regresión final | [Node 22.24.0](evidence/etapa-05/node22.txt) y [Node 24.24.0](evidence/etapa-05/node24.txt), 104/104 por ejecución, sin omisiones |
+| Construcción | Cuatro compilaciones con SHA-256 idéntico `9e3c93e6bfe970846a07f211d877cad559fd5bf6f75bd52087d50d9ddf8caff1` |
+| Reversión del código | Árbol exportado a carpeta temporal, parche funcional retirado con `git apply --reverse`. Worker de 04 recuperado, SHA-256 `0a28e3b2ad5edaefea2062123461a7c6cce63797382fa121243ada5fae5a0c25`. 94/94 en Node 24. Sin restauración productiva |
+
+### Reproducción
+
+Ejecutar en serie con cada versión de Node. La suite genera el Worker y el segundo comando vuelve a compilarlo. Node 22 emitió avisos experimentales de SQLite y del agente de proxy.
+
+```sh
+node --test --test-reporter=tap tests/*.test.mjs
+sha256sum dist/server/index.js
+node scripts/build-worker.mjs
+sha256sum dist/server/index.js
+node scripts/ops/measure-performance.mjs
+git diff --check
+```
+
+### Comprobación de interfaz y operación
+
+Chromium 141 sin interfaz gráfica, Playwright 1.62.1 externo al proyecto. Servidor local creado con `startSandbox({fixture:true,fixtureAdmin:true})`. Bloqueo de solicitudes externas. Tres contextos para `/admin/`, `/` y `/app/`. La autorización pública y de roles se probó además en Node sin identidad simulada automática del navegador.
+
+1. Contar solicitudes de API en la base y candidata al abrir administración, entrar a Dulcería, esperar el formulario de edición del producto ficticio y guardar precio de $25 a $35. Confirmar en la API pública. [Resultados comparativos](ADMINISTRATION.md).
+2. Subir un PNG local, comprobar lectura en lobby y PWA, reemplazar por URL y volver a una carga local. Probar por separado conversión de JPEG, PNG y WebP a WebP conservando 180 × 180 px. Solo se verificó persistencia de la URL externa. No se consultó el recurso externo.
+3. Publicar en memoria los siete fondos y verificar su selección. Cargar, reemplazar y quitar el personalizado. Guardar una fecha vencida y comprobar el fondo original. Comprobar visualmente la franja, los tres paneles y las guías. Verificar el selector por teclado y el foco. La medianoche de Puebla se simuló con fechas fijas en Node.
+4. Crear, reordenar, ocultar y retirar enlaces. Asignar logos en cabecera, pie y aplicación. Comprobar que el patrocinador futuro no aparece. Enviar el evento de conexión para consultar cambios sin recargar. Recargar PWA sin red y reconectar. Sin desbordamiento horizontal en lobby de 1366 × 768 y PWA de 390 × 844 ni en los tres apartados de administración medidos a 390 px. [Resultados](evidence/etapa-05/chromium.json).
+5. Probar dos ediciones concurrentes. El borrador de $39 recibió 409 al existir un guardado de $47. El borrador siguió visible. La recarga explícita mostró $47. [Conversión, guías y conflicto](evidence/etapa-05/extra.json).
+
+**Incidencias corregidas en el ensayo.** Una prueba inicial de imagen heredada preparó el catálogo sin incrementar revisión, provocando una colisión de historial y respuesta 500. Al avanzar la revisión del dato ficticio pasó el caso. La primera comprobación de la guía de evento buscó el texto dentro del formulario. Al incluir el párrafo de ayuda contiguo se verificaron formatos, peso y proporción. Las corridas finales no detectaron excepciones JavaScript.
+
+**Límites.** Sin pruebas físicas de TV, iPhone o Android, sin Safari, OAuth, D1 o R2 reales. GIF, BMP y AVIF quedaron sujetos al decodificador, sin ensayo específico. Sin despliegue, fusión ni avance a 06.

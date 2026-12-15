@@ -4,7 +4,7 @@ const assets={};
 function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true}).sort((a,b)=>a.name<b.name?-1:a.name>b.name?1:0)){if(['server','.openai'].includes(e.name))continue;const p=path.join(dir,e.name);if(e.isDirectory())walk(p);else assets['/'+p.slice(5)]={b:fs.readFileSync(p).toString('base64'),type:({'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'})[path.extname(p)]||'application/octet-stream'}}}
 walk('dist');
 const seed=fs.readFileSync('dist/data/cartelera.json','utf8');
-const api=['dist/scripts/screenings.js','dist/scripts/event-youtube.js','worker/security.js','worker/headers.js','worker/api.js'].map(p=>fs.readFileSync(p,'utf8').replace(/^import .*;\n/gm,'').replace(/^export \{.*\} from .*;\n/gm,'').replaceAll('export ','')).join('\n');
+const api=['dist/scripts/screenings.js','dist/scripts/event-youtube.js','dist/app/branding.js','dist/scripts/media-signature.js','worker/security.js','worker/branding.js','worker/headers.js','worker/api.js'].map(p=>fs.readFileSync(p,'utf8').replace(/^import .*;\n/gm,'').replace(/^export \{.*\} from .*;\n/gm,'').replaceAll('export ','')).join('\n');
 const code=api+'\nconst assets='+JSON.stringify(assets)+';\nconst seed='+seed+';\n'+`
 export default {async fetch(req,env){
  const url=new URL(req.url);

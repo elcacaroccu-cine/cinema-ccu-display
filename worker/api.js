@@ -1,3 +1,5 @@
+import {uploadImage,readImage,checkImages,validateBranding} from './branding.js';
+import {imageKey,pueblaDay} from '../dist/app/branding.js';
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
 import {InputError,MAX_BODY,plain,pick,recordFields,validate,validateRecord,imageValue,mediaSignature,boundedBytes,publicCatalog} from './security.js';
 export {validate} from './security.js';
@@ -48,11 +50,16 @@ export async function api(req,env,seed){
   if(path==='/api/state'&&req.method==='GET'){
    const values=url.searchParams.getAll('since');
    const since=values.length===1&&/^[1-9][0-9]{0,15}$/.test(values[0])?Number(values[0]):0;
-   const state=await catalog(env,seed,Number.isSafeInteger(since)?since:0);
+   const day=url.searchParams.get('day');
+   const state=await catalog(env,seed,Number.isSafeInteger(since)&&(day===null||day===pueblaDay())?since:0);
    if(!state)return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
    return json({data:publicCatalog(state.db,defaultPresentation),revision:state.revision});
   }
   const user=await identity(req,env);
+  if(path.startsWith('/api/images/')&&['GET','HEAD'].includes(req.method)){
+   if(!imageKey(path))return json({error:'Imagen no encontrada.'},404);
+   return await readImage(req,env,path,user);
+  }
   if(path.startsWith('/api/event-media/')&&['GET','HEAD'].includes(req.method)){
    const key=path.slice('/api/event-media/'.length);
    if(!/^[a-f0-9-]{36}$/.test(key))return json({error:'Archivo inválido.'},404);
@@ -71,7 +78,10 @@ export async function api(req,env,seed){
   }
   if(!user)return json({error:'Inicia sesión con una cuenta autorizada.'},403);
   if(path==='/api/admin-state'&&req.method==='GET'){
-   const {db,revision}=await catalog(env,seed);return json({data:{...db,presentation:db.presentation||defaultPresentation},revision});
+   const {db,revision}=await catalog(env,seed);
+   const data={...db,presentation:db.presentation||defaultPresentation};
+   if(user.role!=='Administrador')delete data.branding;
+   return json({data,revision});
   }
   if(path==='/api/history'&&req.method==='GET'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
@@ -81,6 +91,10 @@ export async function api(req,env,seed){
   }
   if(req.method!=='POST')return json({error:'Método no permitido.'},405);
   if(req.headers.get('Origin')!==url.origin)return json({error:'Origen no autorizado.'},403);
+  if(path.startsWith('/api/image-upload/')){
+   const ref=await uploadImage(req,env,path.slice('/api/image-upload/'.length),user.role);
+   return json({ref});
+  }
   if(path==='/api/event-upload'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
    const type=req.headers.get('Content-Type');
@@ -104,7 +118,7 @@ export async function api(req,env,seed){
    await env.DB.batch([change,env.DB.prepare('INSERT INTO audit_log(actor,action,target) VALUES(?,?,?)').bind(user.id,action,email)]);
    return json({ok:true});
   }
-  if(!['/api/record','/api/presentation','/api/event','/api/restore'].includes(path))return json({error:'Ruta no encontrada.'},404);
+  if(!['/api/branding','/api/record','/api/presentation','/api/event','/api/restore'].includes(path))return json({error:'Ruta no encontrada.'},404);
   const permit=path==='/api/record'?tables.includes(b.table)&&can(user.role,b.table):path==='/api/presentation'?['Administrador','Programación'].includes(user.role):user.role==='Administrador';
   if(!permit)return json({error:'No tienes permiso para esta sección.'},403);
   const {row:old,db:previous,revision}=await catalog(env,seed);
@@ -119,6 +133,9 @@ export async function api(req,env,seed){
    }else restored=b.data;
    validate(restored);
    db=Object.fromEntries(tables.map(t=>[t,restored[t]]));
+   if(restored.branding!==undefined)db.branding=validateBranding(restored.branding);
+   for(const item of db.candy)if(item.poster?.startsWith('/api/images/')&&!imageKey(item.poster,'candy'))throw new InputError('Referencia de dulcería no válida.');
+   await checkImages(env,db);
    db.presentation=validatePresentation(restored.presentation||previous.presentation||defaultPresentation);
    db.specialEvent=await checkedEvent(restored.specialEvent||{active:false},env);
    action=Number.isSafeInteger(b.version)?'Restaurar versión '+b.version:'Importar respaldo JSON';
@@ -126,6 +143,10 @@ export async function api(req,env,seed){
    if(b.active===false)db.specialEvent={...(db.specialEvent||{}),active:false};
    else db.specialEvent=await checkedEvent({...b,title:b.title||'Evento especial'},env);
    action=b.active?'Iniciar evento: '+db.specialEvent.title:'Finalizar evento';
+  }else if(path==='/api/branding'){
+   db.branding=validateBranding(b.branding);
+   await checkImages(env,{branding:db.branding});
+   action='Actualizar fondos, redes y patrocinadores';
   }else if(path==='/api/presentation'){
    db.presentation=validatePresentation(b.presentation);action='Actualizar cabecera y QR';
   }else{
@@ -133,7 +154,14 @@ export async function api(req,env,seed){
    const list=db[b.table],i=list.findIndex(r=>r.id===b.row.id);
    if(b.row.id&&i<0)throw new InputError('La ficha ya no existe.');
    if(b.remove){if(i<0)throw new InputError('Ficha inexistente.');action='Eliminar '+b.table+': '+String(list[i].title).slice(0,200);list.splice(i,1)}
-   else{if(i<0&&list.length>=1500)throw new InputError('Máximo 1500 fichas por sección.');const record={...b.row,id:b.row.id||crypto.randomUUID()};validateRecord(b.table,record);if(i>=0)list[i]=record;else list.push(record);action=(i>=0?'Editar ':'Agregar ')+b.table+': '+record.title.slice(0,200)}
+   else{if(i<0&&list.length>=1500)throw new InputError('Máximo 1500 fichas por sección.');const record={...b.row,id:b.row.id||crypto.randomUUID()};validateRecord(b.table,record);
+    if(b.table==='candy'&&record.poster&&record.poster!==list[i]?.poster){
+     if(record.poster.startsWith('/api/images/')){
+      if(!imageKey(record.poster,'candy'))throw new InputError('Imagen de producto inválida.');
+      await checkImages(env,{candy:[record]});
+     }else if(!/^https:\/\//i.test(record.poster)&&!/^\/?assets\//.test(record.poster))throw new InputError('Usa una URL HTTPS o sube la imagen de producto.');
+    }
+    if(i>=0)list[i]=record;else list.push(record);action=(i>=0?'Editar ':'Agregar ')+b.table+': '+record.title.slice(0,200)}
   }
   // Validate the changed record above; legacy records are not rewritten by unrelated edits.
   const payload=JSON.stringify(db);if(new TextEncoder().encode(payload).length>MAX_BODY)throw new InputError('El catálogo supera el límite permitido.',413);

@@ -1,0 +1,36 @@
+{
+  "browser": "141.0.7390.0",
+  "fixture": "loopback",
+  "tests": [
+    "ADM-01 carga local y consulta en ambas vistas",
+    "ADM-01 sustitución por URL",
+    "ADM-02 siete selecciones con vista previa y guardado",
+    "ADM-03/07 carga, sustitución, retiro y vencimiento del fondo",
+    "ADM-05 alta, orden, ocultación y baja de redes",
+    "ADM-06/07 ubicaciones, logos, fechas futuras y tres paneles",
+    "PWA sin red y reconexión"
+  ],
+  "widths": {
+    "lobby1366": [
+      1366,
+      1366
+    ],
+    "app390": [
+      390,
+      390
+    ],
+    "sponsors390": [
+      390,
+      390
+    ],
+    "background390": [
+      390,
+      390
+    ],
+    "candy390": [
+      390,
+      390
+    ]
+  },
+  "errors": []
+}

@@ -1,5 +1,5 @@
-const CACHE='cinema-ccu-app-shell-v5';
-const SHELL=['./','./index.html','./app.css','./app.js','./startup.js','./catalog.js','./references.js','./tmdb-logo.svg','./brand-original.png','./brand-symbol-original.png','./util.js','./screenings.js','./manifest.webmanifest','./cinema-icon-180.png','./cinema-icon-192.png','./cinema-icon-512.png','./placeholder.svg'];
+const CACHE='cinema-ccu-app-shell-v6';
+const SHELL=['./','./index.html','./app.css','./app.js','./startup.js','./catalog.js','./branding.js','./public-links.js','./references.js','./tmdb-logo.svg','./brand-original.png','./brand-symbol-original.png','./util.js','./screenings.js','./manifest.webmanifest','./cinema-icon-180.png','./cinema-icon-192.png','./cinema-icon-512.png','./placeholder.svg'];
 const ROOT=new URL('./',self.location.href);
 const ASSETS=new Set(SHELL.map(path=>new URL(path,ROOT).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));

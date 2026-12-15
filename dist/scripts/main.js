@@ -1,3 +1,5 @@
+import {renderLobbyBranding,tickBranding} from './lobby-branding.js';
+import {mediaUrl} from '../app/public-links.js';
 import {renderSpecialEvent,eventActive} from './special-event.js?v=security1';
 import './text-scroll.js?v=security1';
 import {renderPresentation} from './presentation.js?v=security1';
@@ -15,7 +17,7 @@ const films=()=>groupScreenings(db.movies,dateList[day]);
 function movie(){const a=films();mi=Math.min(mi,Math.max(0,a.length-1));const m=a[mi];$('#days').innerHTML=days.map((n,i)=>'<button data-day="'+i+'" aria-pressed="'+(i===day)+'">'+n+'</button>').join('');$('#movie').innerHTML=m?'<div class="filmTop">'+img(m.poster,'poster')+'<div><div class="eyebrow">'+(m.exhibition?'CINE ESTRENO · ':'')+esc(pretty(m.date))+'</div><h3 class="cardTitle">'+esc(m.title)+'</h3><div class="tag">'+esc([m.year,m.rating].filter(Boolean).join(' · '))+'</div><div class="ticket"><div class="showtimes" aria-label="Horarios">'+m.times.map(time=>'<strong>'+esc(time)+'</strong>').join('')+'</div><div class="roomLabel">'+esc(m.room)+'</div><b>'+(m.free?'ENTRADA LIBRE':money(m.price))+'</b></div></div></div><p class="synopsis">'+esc(m.synopsis)+'</p>'+(m.awards?'<p class="awards">'+esc(m.awards)+'</p>':'')+controls('cartelera',mi,a.length):empty('Sin funciones programadas para este día.');mt=Date.now()+(day?14000:35000)}
 function stepMovie(d){let j=mi+d;if(j>=0&&j<films().length)mi=j;else{day=(day+d+3)%3;mi=d===1?0:Math.max(0,films().length-1)}movie()}
 const products=()=>db.candy.filter(x=>x.active);
-function candy(){const a=products();ci=(ci+a.length)%(a.length||1);const c=a[ci];$('#candy').innerHTML=c?img(c.poster,'product')+'<div class="eyebrow">'+esc(c.category)+'</div><h3 class="cardTitle">'+esc(c.title)+'</h3><div class="amount">'+money(c.price)+'</div><p class="description">'+esc(c.description)+'</p>'+controls('dulcería',ci,a.length):empty('Sin productos disponibles.');ct=Date.now()+8500}
+function candy(){const a=products();ci=(ci+a.length)%(a.length||1);const c=a[ci];$('#candy').innerHTML=c?img(mediaUrl(c.poster),'product')+'<div class="eyebrow">'+esc(c.category)+'</div><h3 class="cardTitle">'+esc(c.title)+'</h3><div class="amount">'+money(c.price)+'</div><p class="description">'+esc(c.description)+'</p>'+controls('dulcería',ci,a.length):empty('Sin productos disponibles.');ct=Date.now()+8500}
 function trailers(){const list=[...expandScreenings(db.movies).filter(m=>dateList.includes(m.date)).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>({...x,label:'EN EXHIBICIÓN'})),...db.upcoming.filter(x=>x.active&&x.date>=dateList[0])];return list.filter((x,i)=>x.trailer&&list.findIndex(y=>y.trailer===x.trailer)===i)}
 function fallback(msg){if(frame)frame.remove();frame=null;playing=false;$('#videoNote')&&($('#videoNote').textContent=msg);vt=Date.now()+14000}
 function trailer(){const a=trailers();vi=(vi+a.length)%(a.length||1);const v=a[vi];frame=null;ready=false;playing=false;pendingEnded=false;$('#trailerDate').textContent=v?pretty(v.date).toUpperCase():'AVANCES';if(!v){$('#trailer').innerHTML=empty('Sin avances programados.');return}$('#trailer').innerHTML='<div class="video">'+img(v.poster,'')+'</div><p class="videoNote" id="videoNote"></p><div class="eyebrow">'+esc(v.label==='EN EXHIBICIÓN'?v.label:'PRÓXIMAMENTE'+(v.label==='PRÓXIMAMENTE'?'':' · '+v.label))+'</div><h3 class="cardTitle">'+esc(v.title)+'</h3><p class="description">'+pretty(v.date)+'</p>'+controls('trailers',vi,a.length);const y=yt(v.trailer);if(!y){fallback('Avance no disponible.');return}frame=document.createElement('iframe');frame.title='Trailer · '+v.title;frame.allow='autoplay; encrypted-media; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube-nocookie.com/embed/'+y.id+'?enablejsapi=1&autoplay=1&mute=1&playsinline=1&start='+y.start+'&origin='+encodeURIComponent(location.origin);$('.video').append(frame);$('#videoNote').textContent='Preparando avance…';vt=Date.now()+12000}
@@ -34,6 +36,7 @@ async function refresh(){
    movie();candy();renderSpecialEvent(db.specialEvent);
    if(!eventActive())trailer();else{frame?.remove();frame=null}
    renderPresentation(db.presentation);
+   if(db.branding||snapshot?.data.branding)renderLobbyBranding(db.branding);
    snapshot=next;
   }
   $('#mode').textContent='CARTELERA EN LÍNEA · ACTUALIZACIÓN AUTOMÁTICA';
@@ -50,6 +53,7 @@ let minute,shownDay;
 setInterval(()=>{
  if(document.hidden)return;
  const n=Date.now(),currentMinute=Math.floor(n/60000);
+ tickBranding(n,paused||eventActive(),currentMinute!==minute);
  if(currentMinute!==minute){$('#clock').textContent=clock.format(n);minute=currentMinute}
  if(shownDay!==dateList[0]){$('#today').textContent=pretty(dateList[0]);shownDay=dateList[0]}
  if(!snapshot)return;
