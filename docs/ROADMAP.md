@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-14, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-15, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -27,7 +27,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
 | 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Parcial: código respaldado, recuperación local y consulta aislada probadas; exportación D1/R2 completa, restauración integral, protección efectiva de ramas y staging autenticado pendientes. [Detalle](BACKUP_AND_RECOVERY.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en candidata aislada; entrega para revisión, publicación bloqueada por 02 |
-| 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Pendiente |
+| 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | Pendiente; incluye ADM-01–07 |
 | 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | Pendiente; incluye UX-01/02; inspección preliminar en 01 no la sustituye |
 | 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | Pendiente; evaluación preliminar en 01 no la sustituye |
@@ -93,3 +93,7 @@ Si la revisión no se acepta, cerrar el PR sin fusionar: producción permanece i
 - Mantener AUDIT.md y evidencia de 01 como referencia para 04. No iniciar 04 automáticamente al entregar 03.
 
 Cierre de ejecución 03 (2026-12-14): candidata con UX-03 y conciliación de 37 diferencias; 84/84 pruebas por runtime Node 22/24 y cuatro builds iguales. Evidencias y reversión en [RECONCILIATION.md](RECONCILIATION.md). Entrega en borrador para revisión; 02 abierta y toda publicación bloqueada. No se inicia 04.
+
+## Etapa 04 · 15 de diciembre de 2026
+
+[Ahorro en consultas y precarga](PERFORMANCE.md) sobre el PR #4. La excepción posterior al informe de 03 autorizó únicamente los tres paneles UX-03 en Sites v24 (`f63a566`). La etapa 02 sigue abierta por respaldo D1/R2, restauración verificada, protección efectiva de ramas y staging autenticado. La publicación de 04 sigue bloqueada. La etapa 05 queda pendiente.

@@ -170,3 +170,33 @@ Límites/errores de instrumentación: selector de rol de día sin coincidencia; 
 **No ejecutado:** Safari/WebKit/iPhone, Android/TV físicos, OAuth/altas reales, R2/D1 remotos, reproducción YouTube/TMDB externa, instalación/offline manual del navegador, HAR, LCP/INP/CLS, CPU/RAM o rollback desplegado. Los tests de caché/instalación son simulados o estructurales. Bloquear servicios externos es parte deliberada del ensayo.
 
 Reversión: cerrar PR y detener preview, sin modificar datos reales; si se integra en el futuro, revertir commit de 03 en nueva rama y repetir suite. Etapa 02 continúa abierta. No se ejecutó etapa 04.
+
+## Etapa 04 · 2026-12-15
+
+Rama `perf/etapa-04-2026-12-15`, base `931adaca7e683bc5aa561250a6803c285d204069`. Solo SQLite en memoria, ensayos locales, datos ficticios. Sin cambios de infraestructura. El [informe](PERFORMANCE.md) conserva separada la línea base histórica de 01.
+
+| Bloque ejecutado | Resultado |
+| --- | --- |
+| Base con `node --test tests/*.test.mjs` | Node 22.24.0 y 24.24.0, 84/84 en cada uno |
+| API, seguridad, conciliación y rendimiento inicial | Node 24, 28/28 en `tests/{performance,shared-api,security,reconciliation}.test.mjs` |
+| Cliente y PWA | Node 24, sintaxis de main.js y app.js con `node --check`, 22/22 en `tests/{performance,pwa,published,display}.test.mjs` |
+| Ampliación de rendimiento | 9/9 y después 10/10 en `node --test tests/performance.test.mjs`. Incluye pausa oculta, exclusión de consultas solapadas y cambio de día simulado |
+| Candidata con `node --test --test-reporter=tap tests/*.test.mjs` | [Node 22](evidence/etapa-04/node22.txt) y [Node 24](evidence/etapa-04/node24.txt), 94/94 por ejecución, sin omisiones |
+| Worker | Compilación de la suite y `node scripts/build-worker.mjs` adicional por versión. Cuatro SHA-256 iguales a `0a28e3b2ad5edaefea2062123461a7c6cce63797382fa121243ada5fae5a0c25` |
+| Retirada del parche de código y pruebas | Se exportó el árbol de la candidata en un directorio temporal y se aplicó `git apply --reverse` a la diferencia funcional. Se regeneró el Worker con el SHA-256 original `0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5`. Node 24 pasó 84/84. Sin ensayo de retroceso de un dispositivo instalado |
+
+### Reproducción del ensayo de carga
+
+En cada revisión y versión de Node ejecutar en serie `node scripts/build-worker.mjs` y `node scripts/ops/measure-performance.mjs`. Para la base copiar solo ese guion de la candidata a la ruta equivalente del PR #4 en una copia temporal. El guion conecta el cliente PWA con el Worker generado dentro del proceso y cuenta cuerpos, lecturas públicas y escrituras solicitadas a una caché simulada. Comprueba la respuesta pública, precio y CORS en 31 consultas sin pausas y otras 31 con una edición antes de la 16. La precarga suma los archivos solicitados por el manejador de instalación. Los tamaños gzip se comparan con los mismos parámetros de Node. Node 22 avisó del carácter experimental de SQLite y del agente de proxy.
+
+### Verificación de las tres vistas
+
+Chromium 141.0.7390.0 sin interfaz gráfica y Playwright 1.62.1, herramientas temporales fuera del proyecto. El ejecutable del sistema tenía un enlace roto. Se usó Chromium temporal sin añadir dependencias de aplicación. Iniciar `startSandbox({fixture:true,fixtureAdmin:true})` en loopback. Abrir tres contextos separados con tráfico externo bloqueado. Lobby a 1366 × 768, PWA a 390 × 844 y administración a 1280 × 800 píxeles CSS.
+
+1. Comprobar $25 en las dos vistas públicas y tres paneles en el lobby. Simular el evento de conexión en ambas. Verificar respuesta 204 y conservación del primer elemento de dulcería.
+2. Abrir Dulcería en administración, editar el producto ficticio y esperar a que aparezca «Guardar cambios» con el precio original de $25. Introducir $35 y verificar el importe en POST y la revisión 2.
+3. Esperar el intervalo automático, sin forzar recarga. Ambas vistas mostraron $35 en 29 451 ms desde la confirmación. Desconectar la PWA, recargar sin red y confirmar $35 y el aviso. Reconectar y verificar salida del modo sin conexión. Cero excepciones JavaScript detectadas en la corrida final. [Secuencia observada](evidence/etapa-04/chromium.json).
+
+**Incidencia del ensayo.** Dos primeros intentos vencieron a los 37 y 38 s. El segundo mostró que el formulario se rellenaba antes de terminar de abrir la edición. El servidor conservaba $25 en la revisión 2. Se corrigió la espera del guion y se comprobó el valor enviado. El administrador quedó intacto. Revisar en una futura validación administrativa el intervalo de transición del formulario.
+
+No se ejecutaron pruebas con dispositivos físicos, Safari, servicios de terceros, autenticación real ni producción. Para revertir la candidata seguir [el procedimiento de retirada](PERFORMANCE.md). La etapa 02 continúa abierta.

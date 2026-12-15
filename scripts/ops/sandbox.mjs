@@ -49,7 +49,7 @@ export async function startSandbox({restoredDirectory,port=0,fixture=false,fixtu
     const requestHeaders={};if(req.headers['content-type'])requestHeaders['Content-Type']=req.headers['content-type'];
     if(req.headers.origin)requestHeaders.Origin=requestOrigin;
     if(fixtureAdmin){requestHeaders['oai-authenticated-user-id']='synthetic-preview';requestHeaders['oai-authenticated-user-email']=env.OWNER_EMAIL;}
-    const response=await api(new Request(requestOrigin+url.pathname,{method:req.method,headers:requestHeaders,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env,{movies:[],candy:[],upcoming:[]});
+    const response=await api(new Request(requestOrigin+url.pathname+url.search,{method:req.method,headers:requestHeaders,...(req.method==='POST'?{body:Buffer.concat(chunks)}:{})}),env,{movies:[],candy:[],upcoming:[]});
     return send(response.status,req.method==='HEAD'?'':Buffer.from(await response.arrayBuffer()),response.headers.get('Content-Type')||'application/octet-stream');
    }
    if(url.pathname.startsWith('/signin')||url.pathname.startsWith('/signout')||!fixtureAdmin&&url.pathname.startsWith('/admin'))return send(200,'ENTORNO LOCAL · Administración deshabilitada. Las escrituras se prueban mediante fixtures y tests locales.');

@@ -103,3 +103,8 @@ Preparación multisede: estas configuraciones deberán tener propietario/alcance
 ## Evidencia de candidata 03
 
 HIS-01–19 conservados en la candidata conciliada, sin cambiar los estados históricos de S/G de las tablas anteriores. La matriz de cobertura y sus límites está en [RECONCILIATION.md](RECONCILIATION.md); 84 pruebas pasan en cada runtime Node 22/24. UX-03 queda entregado para revisión, sin despliegue; UX-01/02 y ADM-01–07 continúan en las etapas asignadas. No se certifican dispositivos físicos, proveedores reales ni aislamiento multisede. La protección efectiva de ramas y el staging autenticado son también criterios obligatorios de cierre 02.
+
+## Etapa 04 · Criterios de rendimiento
+
+- HIS-01–19 y UX-03 permanecen vigentes. El lobby y la PWA deben conservar el último catálogo válido, evitar recibir su cuerpo si la revisión coincide y reflejar cambios en la siguiente consulta correcta, incluida la recuperación de conexión. Mantener la cadencia nominal visible de 30 s, la fecha de Puebla y las rutas públicas anteriores.
+- Mantener filtrado anónimo, aislamiento de administración, compatibilidad de medios y copia sin conexión. Comparar descargas, solicitudes, almacenamiento y tiempos en aislamiento según [el plan](PERFORMANCE.md). Sin migraciones ni despliegues.

@@ -1,0 +1,44 @@
+{
+  "browser": "141.0.7390.0",
+  "fixture": "loopback SQLite",
+  "publicResponses": {
+    "lobby": [
+      [
+        "",
+        200
+      ],
+      [
+        "?since=1",
+        204
+      ],
+      [
+        "?since=1",
+        200
+      ]
+    ],
+    "app": [
+      [
+        "",
+        200
+      ],
+      [
+        "?since=1",
+        204
+      ],
+      [
+        "?since=1",
+        200
+      ],
+      [
+        "",
+        200
+      ]
+    ]
+  },
+  "panels": 3,
+  "preservedContent": true,
+  "bothUpdatedAfterMs": 29451,
+  "pwaOfflineReload": true,
+  "reconnected": true,
+  "jsErrors": 0
+}

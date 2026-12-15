@@ -69,3 +69,9 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Validación real: 84/84 Node 22.24.0 y 84/84 Node 24.24.0; cuatro builds idénticos; 40 HTTP locales 200; Chrome adaptable y edición ficticia comprobados. Un fallo inicial de expectativa corregido; límites explícitos en [TESTS.md](TESTS.md).
 - [RECONCILIATION.md](RECONCILIATION.md) contiene decisiones, matriz, riesgos y reversión; AUDIT.md y evidencias 01/02 se mantienen intactos. [Inventario de archivos](evidence/etapa-03/changed-files.json).
 - Reversión: detener preview y cerrar PR sin fusionar; eventual integración se revierte mediante nuevo commit en rama con pruebas. Sin datos productivos que deshacer. Etapa 03 entregada para revisión; no se inicia 04.
+
+## 2026-12-15 · Etapa 04 en revisión
+
+- Se registra la excepción puntual del 14 de diciembre para los tres paneles de Sites v24. No autoriza publicar la etapa 04.
+- Se incorpora revalidación opcional por revisión para lobby y PWA. La API omite el cuerpo en coincidencia y mantiene la lectura completa anterior. El lobby evita sondeos superpuestos y ocultos. La PWA reutiliza datos y reduce archivos de precarga. Administración, esquema, medios y permisos se conservan.
+- Se añaden diez pruebas, mediciones reproducibles y verificación local de edición entre vistas. [Resultados, riesgos y reversión](PERFORMANCE.md). Etapa 02 abierta, sin fusión ni despliegue.
