@@ -107,3 +107,11 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Se describen catálogo editorial reutilizable, responsabilidades locales y centrales, salas, programas, funciones, revisiones, medios, permisos y condiciones de distribución.
 - Se proponen contratos versionados, continuidad de las rutas de Cinema CCU, integración futura con NEXUS, capacidad, riesgos y transición reversible.
 - Se agregó un ejemplo sintético y nueve pruebas aisladas. La base central, los nuevos endpoints y el piloto quedan pendientes. [Informe](MULTISITE_ARCHITECTURE.md) y [evidencias](TESTS.md).
+
+## 2026-12-15 · Etapa 09 · Base central de programación
+
+**Sin publicar.** Rama `feat/etapa-09-2026-12-15` sobre `7ed85ed` del PR #9. Ensayo con dos sedes ficticias en un archivo compartido. Una misma película admite versiones de exhibición distintas y cada programa fija la revisión editorial que acepta. Se preservan IDs al mover una función, se controlan cruces, reintentos y revisiones, y se recupera contenido de una sola sede.
+
+- Añadidos `scripts/central/{schema.sql,store.mjs,rehearse.mjs}`, `tests/central.test.mjs`, [diseño y reversión](CENTRAL_DATABASE.md) y evidencias en `docs/evidence/etapa-09/`. Actualizados ROADMAP, REQUIREMENTS, CHANGELOG y TESTS.
+- 148/148 casos en cada versión de Node, incluidos 16 nuevos. Reversión en copia local con 132/132. Sin dependencias nuevas, cambios de vistas, despliegue, proveedores, usuarios reales o migraciones.
+- La etapa 02 mantiene bloqueada la publicación. La propuesta requiere revisión y la etapa 10 permanece pendiente.

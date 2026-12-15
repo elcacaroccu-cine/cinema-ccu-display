@@ -1,0 +1,72 @@
+{
+  "day": "2027-01-18",
+  "sqlite": "3.54.1",
+  "bytes": 143360,
+  "rows": {
+    "films": 1,
+    "film_revisions": 1,
+    "editions": 2,
+    "venues": 2,
+    "rooms": 3,
+    "programs": 3,
+    "screenings": 10,
+    "changes": 3
+  },
+  "views": [
+    {
+      "venueId": "demo-a",
+      "timeZone": "America/Mexico_City",
+      "revision": 2,
+      "programs": [
+        {
+          "id": "p2",
+          "filmId": "film-01",
+          "price": 0,
+          "version": "Doblada",
+          "room": "Sala 2",
+          "times": [
+            "16:00"
+          ]
+        },
+        {
+          "id": "p1",
+          "filmId": "film-01",
+          "price": 50,
+          "version": "Subtitulada",
+          "room": "Sala 1",
+          "times": [
+            "17:00",
+            "19:30"
+          ]
+        }
+      ]
+    },
+    {
+      "venueId": "demo-b",
+      "timeZone": "America/Hermosillo",
+      "revision": 1,
+      "programs": [
+        {
+          "id": "p1",
+          "filmId": "film-01",
+          "price": 25,
+          "version": "Subtitulada",
+          "room": "Sala 1",
+          "times": [
+            "18:00",
+            "20:00"
+          ]
+        }
+      ]
+    }
+  ],
+  "plan": [
+    "SEARCH s USING INDEX schedule (venue_id=? AND local_day=?)",
+    "SEARCH p USING INDEX sqlite_autoindex_programs_2 (venue_id=? AND program_id=? AND room_id=?)",
+    "SEARCH r USING INDEX sqlite_autoindex_rooms_1 (venue_id=? AND room_id=?)",
+    "SEARCH e USING INDEX sqlite_autoindex_editions_1 (film_id=? AND edition_id=?)",
+    "SEARCH f USING INDEX sqlite_autoindex_film_revisions_1 (film_id=? AND film_revision=?)"
+  ],
+  "integrity": "ok",
+  "foreignKeyErrors": 0
+}

@@ -32,7 +32,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02 en revisión](PWA_AUDIT.md) · validación física pendiente, publicación bloqueada |
 | 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Probada en aislamiento](SECURITY.md) · en revisión, sin publicación |
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | [Diseño y nueve ensayos aislados](MULTISITE_ARCHITECTURE.md) · sin publicación |
-| 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | Pendiente |
+| 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | [Ensayo local](CENTRAL_DATABASE.md) · sin publicación |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | Pendiente |
 | 11 | Gestor de sedes — crear cineclubes | 3 Implementación | Pendiente |
 | 12 | Generador de páginas — carteleras automáticas | 3 Implementación | Pendiente |
@@ -117,3 +117,9 @@ Continúan pendientes el respaldo integral D1/R2, la restauración verificada, l
 **Sin publicación.** [Arquitectura propuesta](MULTISITE_ARCHITECTURE.md) y [ejemplo de dos sedes](examples/multisite.json) sobre la base del PR #8. Las pruebas de contrato reutilizan dos contextos independientes de la aplicación actual. El resultado no habilita sedes reales, una base central, nuevos permisos ni una interfaz nueva.
 
 La etapa 02 sigue abierta por respaldo D1/R2 integral, restauración verificada, protección efectiva y staging autenticado. La etapa 09 queda pendiente de autorización. Mantener la agenda 00–20, la separación de vistas y la compatibilidad de Cinema CCU.
+
+## Etapa 09 · 15 de diciembre de 2026
+
+**Sin publicar.** [Base central de ensayo](CENTRAL_DATABASE.md) sobre el PR #9. En las macroetapas 2 y 3 se comprobó el modelo de programación en tablas compartidas con dos sedes ficticias, incluida la recuperación selectiva. No modifica la interfaz del lobby, el administrador ni la PWA. La migración real y la integración siguen pendientes.
+
+La etapa 02 continúa abierta por respaldo D1/R2 integral, restauración verificada, protección efectiva de ramas y staging autenticado. Publicación bloqueada. Se conserva la agenda 00–20 y la etapa 10 queda sin iniciar.
