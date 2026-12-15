@@ -12,6 +12,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    # Release gate: stage 02 is still open. Re-enable only in an approved release PR.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages

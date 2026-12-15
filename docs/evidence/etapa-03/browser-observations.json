@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-14",
+  "browser": "Chrome remoto; única familia ejercida",
+  "method": "Local fixture QA iframes; read-only DOM geometry and visible UI; not physical emulation",
+  "views": [
+    {
+      "view": "lobby",
+      "viewport": [
+        1280,
+        720
+      ],
+      "scrollWidth": 1280,
+      "panelsBottom": 678.3157958984375,
+      "panelWidths": [
+        520.7269897460938,
+        268.77142333984375,
+        335.975341796875
+      ],
+      "panelClientHeight": 562,
+      "panelScrollHeight": 562
+    },
+    {
+      "view": "lobby",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scrollWidth": 1920,
+      "panelsBottom": 1017.4736175537108,
+      "panelWidths": [
+        781.0903930664062,
+        403.156982421875,
+        503.9630126953125
+      ],
+      "panelClientHeight": 562,
+      "panelScrollHeight": 562
+    },
+    {
+      "view": "app",
+      "viewport": [
+        320,
+        568
+      ],
+      "clientWidth": 305,
+      "scrollWidth": 305
+    },
+    {
+      "view": "app",
+      "viewport": [
+        375,
+        667
+      ],
+      "clientWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "view": "admin",
+      "viewport": [
+        768,
+        1024
+      ],
+      "clientWidth": 768,
+      "scrollWidth": 768
+    }
+  ],
+  "interaction": {
+    "syntheticCandyPriceBefore": 25,
+    "syntheticCandyPriceAfter": 31,
+    "adminSuccessVisible": true,
+    "separateLobbyTabRead": "$31",
+    "pollingDelayMeasured": false
+  },
+  "limits": [
+    "No physical TV, iPhone, Safari or Android",
+    "No real TMDB/YouTube/OAuth",
+    "Screenshots inspected in tool; no screenshot artifact retained",
+    "No browser HAR or Web Vitals measured",
+    "Initial checkbox locator and parent iframe evaluation unsupported; retried via visible text/frame-scoped DOM"
+  ]
+}

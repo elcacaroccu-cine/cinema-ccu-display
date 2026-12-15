@@ -49,6 +49,6 @@ export function posterFields(value = '') {
     '<small>JPG, PNG o WebP · hasta 10 MB. La imagen se optimiza al guardar.</small>' +
     '<input type="hidden" name="savedPoster" value="' + esc(uploaded ? value : '') + '">' +
     '<img class="posterPreview" alt="Vista previa del póster" src="' +
-    (safeImage(value) || 'assets/placeholder.svg') + '">' +
+    (safeImage(value) || new URL('../assets/placeholder.svg',import.meta.url).href) + '">' +
     '<label><input name="removePoster" type="checkbox"> Quitar póster actual</label></fieldset>';
 }

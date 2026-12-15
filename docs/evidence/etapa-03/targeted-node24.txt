@@ -1,0 +1,44 @@
+✔ UX-03 exposes three labelled panels without moving existing content or public controls (3.701631ms)
+✔ legacy and period rules stay identical on lobby and PWA without changing old data (82.495042ms)
+✔ official icon aliases remain equal and release stays blocked in candidate workflow (2.074926ms)
+✔ fixture identity can never attach to restored data or expose a private backup on all interfaces (2.172199ms)
+✖ isolated HTTP clients sync candy, header, QR and independent premieres; stale revision rejected (153.788358ms)
+✔ special image event and YouTube loop can start and stop in isolated memory without catalog loss (61.564503ms)
+✔ offline backup preserves all four tables, revision, history, members and media bytes (113.819977ms)
+✔ corrupt backup is rejected before creating any restore directory (7.638901ms)
+✔ partial backup is labelled partial and restore requires explicit opt-in (10.587526ms)
+✔ existing backup and restore directories are never overwritten (9.268718ms)
+✔ path traversal, extra files, missing inventory and symlinks are rejected (8.865557ms)
+✔ backup output inside repository is refused to prevent committing private data (2.539781ms)
+✔ schema drift blocks restoration and missing media blocks a complete claim (4.453426ms)
+✔ truncated JSON payload is not accepted as a backup (2.568829ms)
+✔ duplicate primary keys fail restore without claiming success (6.108179ms)
+✔ sandbox serves restored catalog read-only, blocks origins and never forwards authentication (126.797859ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 995.218555
+
+✖ failing tests:
+
+test at tests/reconciliation.test.mjs:35:1
+✖ isolated HTTP clients sync candy, header, QR and independent premieres; stale revision rejected (153.788358ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  undefined !== ''
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/640522088cae/stage03/cinema-ccu-display/tests/reconciliation.test.mjs:46:27)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

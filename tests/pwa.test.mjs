@@ -80,7 +80,7 @@ test('Public PWA has no admin controls or imports and escapes user-provided text
 });
 test('Built Worker serves PWA directory, redirect, manifest MIME, scripts and icons securely',async()=>{
  execFileSync(process.execPath,['scripts/build-worker.mjs']);const {default:worker}=await import('../dist/server/index.js?pwa-test');
- for(const path of ['/app/','/app/index.html','/app/sw.js','/app/icon-192.png','/app/icon-512.png']){const res=await worker.fetch(new Request('https://example.com'+path),{});assert.equal(res.status,200,path);assert.ok(res.headers.get('content-security-policy'));assert.ok((await res.arrayBuffer()).byteLength>0)}
+ for(const path of ['/app/','/app/index.html','/app/sw.js','/app/icon-192.png','/app/icon-512.png','/app/cinema-icon-192.png','/app/cinema-icon-512.png','/admin/','/admin/admin.js','/scripts/premiere-form.js']){const res=await worker.fetch(new Request('https://example.com'+path),{});assert.equal(res.status,200,path);assert.ok(res.headers.get('content-security-policy'));assert.ok((await res.arrayBuffer()).byteLength>0)}
  const redirect=await worker.fetch(new Request('https://example.com/app'),{});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://example.com/app/');
  const manifest=await worker.fetch(new Request('https://example.com/app/manifest.webmanifest'),{});assert.equal(manifest.headers.get('content-type'),'application/manifest+json');assert.equal((await worker.fetch(new Request('https://example.com/'),{})).status,200);
 });

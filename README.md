@@ -1,3 +1,5 @@
+> **Candidata en revisión — publicación bloqueada.** Este checkout incorpora la conciliación de etapa 03; no representa lo publicado. No seguir instrucciones históricas de push a main o despliegue. Consultar [AGENTS.md](AGENTS.md), [conciliación](docs/RECONCILIATION.md) y [respaldo](docs/BACKUP_AND_RECOVERY.md). Etapa 02 abierta: D1/R2 integral, restauración, protección efectiva de ramas y staging autenticado pendientes. Los apartados inferiores conservan el historial funcional y no autorizan operaciones remotas.
+
 # Cinema CCU · Pantalla y Cartelera Digital
 
 Cartelera para el vestíbulo de las Salas de Cine de Arte del Complejo Cultural Universitario BUAP. La primera apertura en modo local carga un simulacro con fechas relativas a Puebla. Las funciones, clasificaciones y precios del ejemplo sirven para pruebas. Los logotipos provienen del proyecto Cinema CCU v0.7. Los carteles y productos de muestra son ilustraciones, no materiales oficiales de las películas.
@@ -99,3 +101,31 @@ Manifest e iconos PNG de 192 y 512 px, más Apple de 180 px, con rutas relativas
 ### Corrección de arranque móvil — diciembre de 2026
 
 La consulta en línea ya no depende de que Cache Storage termine correctamente: abrir, escribir o leer su copia tiene un límite breve y la descarga comienza en paralelo. La primera activación del service worker no recarga la página ni cancela la consulta inicial. Un fallo del almacenamiento del worker permite descargar los recursos por red. Esta actualización de recuperación activa automáticamente la nueva caché v2. Se amplió a 30 segundos el margen de descarga del catálogo y se añadió un aviso independiente de arranque con recarga y enlace alternativo. Las pruebas simulan almacenamiento rechazado o detenido y verifican que el primer arranque no recargue; no equivalen a una prueba física en iPhone.
+
+### Diseño editorial de la aplicación — diciembre de 2026
+
+La ruta `/app/` utiliza una portada de película destacada, identidad roja original de Cinema CCU, fondo blanco de lectura, navegación inferior en pantallas pequeñas, búsqueda y horarios agrupados por película y sala. Los carteles se conservan completos sin estirarlos. La sinopsis completa se abre en cada ficha. El diseño del lobby y la administración permanecen independientes.
+
+Las referencias numéricas de TMDB enlazan a la película exacta; las referencias antiguas de IMDb conservan su destino y etiqueta. Si no hay referencia válida, se ofrece una búsqueda por título claramente identificada. No se expone el token de administración ni se consulta la API de TMDB desde la aplicación pública. Se incluye atribución y logotipo oficial de TMDB obtenido de su dominio themoviedb.org.
+
+Caché de aplicación v3. Verificación: 61 pruebas automatizadas; navegación, búsqueda, horarios y sinopsis en navegador; revisión visual de escritorio y marcos de 375 y 320 px de ancho, sin desbordamiento horizontal de la página. Estas revisiones no sustituyen pruebas físicas en Safari/iPhone ni la instalación en un dispositivo real.
+
+## Cine estreno, administración independiente e identidad oficial
+
+- Lobby: https://cinema-ccu-display.diosdelcine.chatgpt.site/
+- Administración: https://cinema-ccu-display.diosdelcine.chatgpt.site/admin/
+- Aplicación pública: https://cinema-ccu-display.diosdelcine.chatgpt.site/app/
+
+Los enlaces antiguos `/?admin=1` llevan directamente a `/admin/`. El administrador tiene su propia página, con enlaces para abrir el lobby y la app en otra pestaña; no inicia la rotación, pantalla completa ni eventos del lobby. Mantiene la autenticación y los permisos del servidor.
+
+En **Cine estreno** se registra una ficha por película y sala con primera y última fecha (incluidas), de 1 a 5 horarios diarios, días de la semana y fechas excluidas opcionales. El periodo admite hasta 366 días. Otra sala puede tener su propia ficha y periodo; se conservan búsqueda TMDB, póster propio, sinopsis, avance y precio. Las películas con funciones individuales permanecen en Cartelera.
+
+El campo `movies.exhibition` guarda el periodo sin duplicar registros por fecha. Lobby y app calculan las fechas con las mismas reglas; el servidor valida antes de guardar. No se reescribe automáticamente la programación existente ni se convierten sus fichas.
+
+Los iconos `cinema-icon-180.png`, `cinema-icon-192.png` y `cinema-icon-512.png` reutilizan el símbolo original suministrado, con fondo blanco y proporción conservada. También se actualizan los antiguos nombres de iconos. Caché PWA v4; algunos accesos ya instalados conservan la imagen del sistema y pueden necesitar añadirse de nuevo.
+
+Verificación de esta entrega: 68 pruebas automatizadas, incluyendo periodos de 15 días, salas independientes, excepciones, bisiestos, edición, publicación compartida, permisos, conflictos y restauración; alta y edición del formulario comprobadas en una vista de prueba aislada, sin cambiar el catálogo público.
+
+## Ensayo aislado de la candidata (etapa 03)
+
+Con Node 22/24, `npm run dev` inicia datos ficticios en memoria: lobby `/`, administrador `/admin/` y PWA `/app/`. El administrador usa una identidad sintética de ensayo; las escrituras se pierden al detener el proceso. No conecta a producción ni sirve respaldos reales. En el entorno gestionado usar `sites-preview start <ruta-del-repositorio>` y la URL devuelta. Fuera de él, escucha en loopback. La restauración privada conserva su comando separado y modo de solo lectura; véase `docs/BACKUP_AND_RECOVERY.md`. Esto no es staging autenticado ni autoriza publicar.

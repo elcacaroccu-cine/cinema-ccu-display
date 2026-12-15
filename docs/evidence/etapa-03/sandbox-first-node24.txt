@@ -1,0 +1,18 @@
+✔ offline backup preserves all four tables, revision, history, members and media bytes (126.798963ms)
+✔ corrupt backup is rejected before creating any restore directory (8.833826ms)
+✔ partial backup is labelled partial and restore requires explicit opt-in (12.599622ms)
+✔ existing backup and restore directories are never overwritten (15.159207ms)
+✔ path traversal, extra files, missing inventory and symlinks are rejected (11.679852ms)
+✔ backup output inside repository is refused to prevent committing private data (4.804786ms)
+✔ schema drift blocks restoration and missing media blocks a complete claim (5.77734ms)
+✔ truncated JSON payload is not accepted as a backup (3.708662ms)
+✔ duplicate primary keys fail restore without claiming success (9.713883ms)
+✔ sandbox serves restored catalog read-only, blocks origins and never forwards authentication (127.891256ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1017.169661

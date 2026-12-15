@@ -82,3 +82,24 @@ No se añaden servicios ni se eliminan requisitos históricos como resultado de 
 | PEN-06; MUL-04–06 | Fuentes conservadas sin conciliación; pruebas G/S en Node 22/24 | Staging autenticado, TV/iOS/Android y migración multisede siguen pendientes |
 
 Criterios de cierre 02: preservar código y esquema; exportar D1 y R2 íntegros con evidencia de consistencia; verificar recuperación local/aislada de todas las filas y medios; disponer de entorno de pruebas que no escriba en producción; documentar custodia, frecuencia y reversión. [BACKUP_AND_RECOVERY.md](BACKUP_AND_RECOVERY.md) identifica lo cumplido y las brechas. Ningún requisito histórico se elimina ni se declara resuelto por el simulacro ficticio.
+
+## Requisitos nuevos autorizados — etapas 03, 05 y 06
+
+| ID | Requisito conservado y aceptación prevista | Etapa / estado |
+| --- | --- | --- |
+| UX-01 | Botón «Renta de salas de cine» en PWA; Asesor de Espacios, extensiones **2617, 2645 y 2514**. No inventar teléfono base | 06 · registrado, no implementado |
+| UX-02 | Icono oficial Facebook junto a «Sigue conversando en Facebook» y acceso adicional visible; reutilizar URL existente | 06 · registrado, no implementado |
+| UX-03 | Contenedores independientes para cartelera, dulcería y tráiler; mantener estética, identidad, proporciones, distribución, legibilidad y uso de pantalla; sin bordes excesivos ni desbordamientos | 03 · implementado en candidata aislada, pendiente de revisión |
+| ADM-01 | Cargar imágenes locales de dulcería JPEG, PNG, WebP y otros rasterizados compatibles; conservar URL, validar tipo/firma y convertir de forma segura los formatos admitidos | 05 · registrado, no implementado |
+| ADM-02 | Fondos prediseñados: Navidad, Año Nuevo, Reyes, Amor y Amistad, Día de las Madres, Fiestas Patrias y Día de Muertos | 05 · registrado, no implementado |
+| ADM-03 | Carga, vista previa, sustitución y eliminación de fondos personalizados | 05 · registrado, no implementado |
+| ADM-04 | Mostrar dimensiones recomendadas, proporción, formatos, peso máximo y modo de ajuste de cada imagen en administración | 05 · registrado; instrucciones existentes conservadas, ampliación pendiente |
+| ADM-05 | Gestor dinámico de redes sociales sin editar código | 05 · registrado, no implementado |
+| ADM-06 | Gestor de patrocinadores con nombre, logo, enlace, ubicación, orden y visibilidad | 05 · registrado, no implementado |
+| ADM-07 | Vigencia programada de fondos/patrocinadores y retorno automático al estado predeterminado | 05 · registrado, no implementado |
+
+Preparación multisede: estas configuraciones deberán tener propietario/alcance por sede, permisos de servidor, IDs estables, orden determinista y zona horaria explícita. La futura vigencia debe resolver inicio/fin, conflictos y predeterminado por sede; no inferir autorización global desde la UI. Medios separados de metadatos, sin añadir Base64 al catálogo. Esto es un contrato de planificación, **no una migración ni aislamiento multisede implementados**. HIS-01–19 permanecen íntegros.
+
+## Evidencia de candidata 03
+
+HIS-01–19 conservados en la candidata conciliada, sin cambiar los estados históricos de S/G de las tablas anteriores. La matriz de cobertura y sus límites está en [RECONCILIATION.md](RECONCILIATION.md); 84 pruebas pasan en cada runtime Node 22/24. UX-03 queda entregado para revisión, sin despliegue; UX-01/02 y ADM-01–07 continúan en las etapas asignadas. No se certifican dispositivos físicos, proveedores reales ni aislamiento multisede. La protección efectiva de ramas y el staging autenticado son también criterios obligatorios de cierre 02.

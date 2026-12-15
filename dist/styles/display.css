@@ -122,3 +122,8 @@ header,footer{border-color:#b1a594}section{border-color:#202020}
 #specialEventDisplay iframe{width:100%;height:100%;border:0}
 
 #socialQr span{white-space:pre-line;overflow-wrap:anywhere}#qrCaption{padding:18px;border:2px solid #b8202a;margin-bottom:24px}#qrCaption textarea{width:100%;font-size:18px}
+
+/* UX-03: independent, restrained lobby panels. Shared style for every column. */
+.grid>.displayPanel{border:1px solid #b9ad9c;border-radius:6px;background:#f8f3e9;padding-inline:10px;min-width:0}
+.tv .grid>.displayPanel{border:1px solid #b9ad9c}
+@media(max-width:650px){.grid>.displayPanel{padding-inline:12px}}

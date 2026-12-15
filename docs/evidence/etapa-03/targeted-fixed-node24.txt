@@ -1,0 +1,24 @@
+✔ UX-03 exposes three labelled panels without moving existing content or public controls (3.108281ms)
+✔ legacy and period rules stay identical on lobby and PWA without changing old data (63.728984ms)
+✔ official icon aliases remain equal and release stays blocked in candidate workflow (1.246ms)
+✔ fixture identity can never attach to restored data or expose a private backup on all interfaces (1.563498ms)
+✔ isolated HTTP clients sync candy, header, QR and independent premieres; stale revision rejected (175.820162ms)
+✔ special image event and YouTube loop can start and stop in isolated memory without catalog loss (70.670553ms)
+✔ offline backup preserves all four tables, revision, history, members and media bytes (103.357336ms)
+✔ corrupt backup is rejected before creating any restore directory (11.389619ms)
+✔ partial backup is labelled partial and restore requires explicit opt-in (11.720999ms)
+✔ existing backup and restore directories are never overwritten (12.483977ms)
+✔ path traversal, extra files, missing inventory and symlinks are rejected (13.348792ms)
+✔ backup output inside repository is refused to prevent committing private data (3.221467ms)
+✔ schema drift blocks restoration and missing media blocks a complete claim (4.863679ms)
+✔ truncated JSON payload is not accepted as a backup (3.386892ms)
+✔ duplicate primary keys fail restore without claiming success (9.921847ms)
+✔ sandbox serves restored catalog read-only, blocks origins and never forwards authentication (137.229025ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1022.942292

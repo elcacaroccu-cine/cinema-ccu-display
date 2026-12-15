@@ -1,7 +1,8 @@
+import {validateExhibition} from '../dist/scripts/screenings.js';
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
 export class InputError extends Error { constructor(message,status=400){super(message);this.status=status} }
 export const MAX_BODY=12*1024*1024;
-export const recordFields={movies:['id','title','year','rating','price','free','synopsis','awards','tmdb','poster','trailer','active','date','time','room','screenings'],candy:['id','title','category','price','description','poster','active'],upcoming:['id','title','year','date','label','tmdb','poster','trailer','active']};
+export const recordFields={movies:['id','title','year','rating','price','free','synopsis','awards','tmdb','poster','trailer','active','date','time','room','screenings','exhibition'],candy:['id','title','category','price','description','poster','active'],upcoming:['id','title','year','date','label','tmdb','poster','trailer','active']};
 export const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
 const fail=m=>{throw new InputError(m)};
 export function plain(o){return !!o&&typeof o==='object'&&!Array.isArray(o)}
@@ -42,6 +43,11 @@ export function validateRecord(table,r){
  imageValue(r.poster);
  if(r.trailer!==undefined&&(typeof r.trailer!=='string'||r.trailer.length>2048||(r.trailer&&!eventYoutubeId(r.trailer)&&!/^https:\/\/(?:www\.)?vimeo\.com\/\d+(?:[/?#][^\s]*)?$/.test(r.trailer))))fail('El avance debe ser un enlace válido de YouTube o Vimeo.');
  if(table==='upcoming'&&!calendarDate(r.date))fail('Fecha de estreno inválida.');
+ if(table==='movies'&&r.exhibition!==undefined){
+  if(r.screenings!==undefined)fail('Usa un periodo o funciones individuales, no ambos.');
+  try{validateExhibition(r.exhibition)}catch(error){fail(error.message)}
+  return;
+ }
  if(table==='movies'){
   const fs=r.screenings??[{date:r.date,time:r.time,room:r.room}];
   if(!Array.isArray(fs)||fs.length<1||fs.length>5)fail('Selecciona de 1 a 5 funciones.');
