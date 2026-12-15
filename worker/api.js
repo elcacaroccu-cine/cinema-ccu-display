@@ -22,7 +22,14 @@ export async function identity(req,env){
  const m=await env.DB.prepare('SELECT email,role,active FROM members WHERE email=?').bind(email).first();
  return m?.active?{id:email,name:email,role:m.role,active:true}:null;
 }
-async function catalog(env,seed){const row=await env.DB.prepare('SELECT payload,revision FROM catalog WHERE id=1').first();return {row,db:row?JSON.parse(row.payload):structuredClone(seed),revision:row?.revision||0}}
+async function catalog(env,seed,since){
+ // One consistent read. Keep the payload inside SQLite on an exact match.
+ const row=since
+  ?await env.DB.prepare('SELECT revision, CASE WHEN revision=? THEN NULL ELSE payload END AS payload FROM catalog WHERE id=1').bind(since).first()
+  :await env.DB.prepare('SELECT payload,revision FROM catalog WHERE id=1').first();
+ if(since&&row?.revision===since)return null;
+ return {row,db:row?JSON.parse(row.payload):structuredClone(seed),revision:row?.revision||0};
+}
 async function checkedEvent(b,env){
  if(!plain(b)||typeof b.active!=='boolean')throw new InputError('Estado de evento inválido.');
  if(!b.active)return {active:false};
@@ -39,7 +46,11 @@ export async function api(req,env,seed){
  const url=new URL(req.url),path=url.pathname;
  try{
   if(path==='/api/state'&&req.method==='GET'){
-   const {db,revision}=await catalog(env,seed);return json({data:publicCatalog(db,defaultPresentation),revision});
+   const values=url.searchParams.getAll('since');
+   const since=values.length===1&&/^[1-9][0-9]{0,15}$/.test(values[0])?Number(values[0]):0;
+   const state=await catalog(env,seed,Number.isSafeInteger(since)?since:0);
+   if(!state)return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
+   return json({data:publicCatalog(state.db,defaultPresentation),revision:state.revision});
   }
   const user=await identity(req,env);
   if(path.startsWith('/api/event-media/')&&['GET','HEAD'].includes(req.method)){

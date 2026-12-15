@@ -3,7 +3,7 @@ import {agendaCards,screeningsFor} from './screenings.js';
 import {loadCatalog} from './catalog.js';
 import {filmReference,filmAnchor} from './references.js';
 const $=s=>document.querySelector(s);
-let db,selected='all',signature='',busy=false,installPrompt,registration;
+let db,selected='all',snapshot,renderedDay,busy=false,installPrompt,registration;
 const image=(src,cls='',alt='')=>'<img loading="lazy" class="'+cls+'" src="'+(safeImage(src)||'./placeholder.svg')+'" alt="'+esc(alt)+'">';
 document.addEventListener('error',event=>{const img=event.target;if(img.tagName==='IMG'&&!img.src.endsWith('/placeholder.svg'))img.src='./placeholder.svg'},true);
 const trailer=url=>{const video=yt(url);return video?'<p><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v='+video.id+'">Ver avance en YouTube</a></p>':''};
@@ -47,10 +47,16 @@ function renderExtras(){
 }
 async function refresh(){
  if(busy)return;busy=true;$('#refresh').disabled=true;
- try{const result=await loadCatalog();db=result.data;const next=JSON.stringify(db)+dates()[0];if(next!==signature){renderFeatured();renderFilms();renderExtras();signature=next}
+ try{
+  const result=await loadCatalog({previous:snapshot}),today=dates()[0];
+  db=result.data;
+  if(db!==snapshot?.data||today!==renderedDay){
+   renderFeatured();renderFilms();renderExtras();renderedDay=today;
+  }
+  snapshot=result;
   document.documentElement.setAttribute('data-app-ready','true');document.dispatchEvent(new Event('ccu-ready'));
   document.body.classList.toggle('offline',result.offline);
-  const stamp=new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short',timeZone:'America/Mexico_City'}).format(result.savedAt);
+  const stamp=new Intl.DateTimeFormat('es-MX',{dateStyle:'short',timeStyle:'short',timeZone:'America/Mexico_City'}).format(result.offline?result.savedAt:result.checkedAt);
   $('#status').textContent=result.offline?'Sin conexión con la cartelera · Copia del '+stamp+' (Puebla). Los horarios pueden haber cambiado.':'Actualizada: '+stamp+' · Puebla'+(result.saved?'':' · No se pudo guardar la copia sin conexión.');
  }catch{document.body.classList.add('offline');$('#status').textContent='No se pudo actualizar. '+(db?'Los datos visibles pueden haber cambiado.':'Conéctate a internet y pulsa Actualizar para descargar la cartelera.');if(!db){$('#films').innerHTML='<p class="empty">La cartelera aún no está disponible en este dispositivo.</p>';$('#events').innerHTML='';$('#candy').innerHTML=''}}finally{busy=false;$('#refresh').disabled=false}
 }

@@ -1,7 +1,7 @@
 import {renderSpecialEvent,eventActive} from './special-event.js?v=security1';
 import './text-scroll.js?v=security1';
 import {renderPresentation} from './presentation.js?v=security1';
-import {publishedData} from './published.js?v=security1';
+import {publicSnapshot} from './published.js?v=performance1';
 import './screen-fit.js?v=security1';
 import {esc,safeImage,dates,pretty,money,yt} from './util.js?v=security1';
 import { expandScreenings, groupScreenings } from './screenings.js?v=security1';
@@ -23,7 +23,34 @@ function post(event,func,args=[]){frame?.contentWindow?.postMessage(JSON.stringi
 window.addEventListener('message',e=>{if(!frame||e.source!==frame.contentWindow||e.origin!=='https://www.youtube-nocookie.com')return;let m;try{m=JSON.parse(e.data)}catch{return}if(m.event==='onReady'){ready=true;for(const k of ['onStateChange','onError'])post('command','addEventListener',[k]);if(!paused)post('command','playVideo')}if(m.event==='onError')fallback('El proveedor no permite reproducir este avance.');if(m.event==='onStateChange'&&m.info===1){playing=true;frame.className='playing';$('#videoNote').textContent='';vt=Date.now()+240000}if(m.event==='onStateChange'&&m.info===0){if(paused)pendingEnded=true;else{vi++;trailer()}}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.day!==undefined){day=Number(b.dataset.day);mi=0;manual=Date.now()+45000;movie()}const d=Number(b.dataset.d);if(b.dataset.k==='cartelera'){stepMovie(d);manual=Date.now()+45000}if(b.dataset.k==='dulcería'){ci+=d;candy()}if(b.dataset.k==='trailers'){vi+=d;trailer()}});
 $('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'Reanudar rotación':'Pausar rotación';if(pendingEnded&&!paused){vi++;trailer()}else post('command',paused?'pauseVideo':'playVideo');mt=ct=vt=Date.now()+12000};
-let last='';async function refresh(){try{const next=await publishedData(),s=JSON.stringify(next)+dates()[0];if(last!==s){last=s;db=next;dateList=dates();movie();candy();renderSpecialEvent(db.specialEvent);if(!eventActive())trailer();else{frame?.remove();frame=null}renderPresentation(db.presentation)}$('#mode').textContent='CARTELERA EN LÍNEA · ACTUALIZACIÓN AUTOMÁTICA'}catch(e){$('#mode').textContent='Sin conexión · '+e.message}}
-
-await refresh();addEventListener('storage',refresh);setInterval(refresh,30000);
-setInterval(()=>{const n=Date.now();$('#clock').textContent=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(n);$('#today').textContent=pretty(dateList[0]);if(frame&&!ready)post('listening');if(eventActive()||paused||$('#panel').open)return;if(n>mt&&n>manual)stepMovie(1);if(n>ct){ci++;candy()}if(n>vt){if(frame&&!playing)fallback('Avance no disponible en esta pantalla.');else{vi++;trailer()}}},550)
+let snapshot,busy=false;
+async function refresh(){
+ if(busy||document.hidden)return;
+ busy=true;
+ try{
+  const next=await publicSnapshot({previous:snapshot}),today=dates();
+  if(next!==snapshot||dateList[0]!==today[0]){
+   db=next.data;dateList=today;
+   movie();candy();renderSpecialEvent(db.specialEvent);
+   if(!eventActive())trailer();else{frame?.remove();frame=null}
+   renderPresentation(db.presentation);
+   snapshot=next;
+  }
+  $('#mode').textContent='CARTELERA EN LÍNEA · ACTUALIZACIÓN AUTOMÁTICA';
+ }catch(e){$('#mode').textContent='Sin conexión · '+e.message}
+ finally{busy=false}
+}
+addEventListener('storage',refresh);
+addEventListener('online',refresh);
+document.addEventListener('visibilitychange',refresh);
+setInterval(refresh,30000);
+refresh();
+const clock=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+let minute,shownDay;
+setInterval(()=>{
+ if(document.hidden)return;
+ const n=Date.now(),currentMinute=Math.floor(n/60000);
+ if(currentMinute!==minute){$('#clock').textContent=clock.format(n);minute=currentMinute}
+ if(shownDay!==dateList[0]){$('#today').textContent=pretty(dateList[0]);shownDay=dateList[0]}
+ if(!snapshot)return;
+ if(frame&&!ready)post('listening');if(eventActive()||paused||$('#panel').open)return;if(n>mt&&n>manual)stepMovie(1);if(n>ct){ci++;candy()}if(n>vt){if(frame&&!playing)fallback('Avance no disponible en esta pantalla.');else{vi++;trailer()}}},550)
