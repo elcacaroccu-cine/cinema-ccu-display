@@ -267,3 +267,30 @@ Playwright 1.62.1 externo al repositorio, WebKit 26.5 WPE en Linux con perfil iP
 4. La desconexión simulada con setOffline devolvió error interno de WebKit. Se sustituyó por apagar el servidor y reabrirlo en el mismo puerto. La primera recarga desde una sección falló en WebKit. Tras corregir el fragmento se comprobó recarga en #cartelera, apertura desde index.html y raíz, navegación directa a #acerca, lectura de tres fichas y renta sin servidor, recuperación con evento online y retorno simulado con pageshow.persisted. En modo instalado simulado se ocultó el botón. Sin errores JavaScript en las ejecuciones finales de navegación.
 5. En una copia temporal de la base, instalar v6 y abrir otra vez bajo su control. Sustituir únicamente dist/app en esa copia, solicitar update, esperar el aviso y aceptar. En ambos motores hubo una sola recarga, v7 activa y caché pública v1 conservada. La primera lectura inmediata del aviso en WebKit fue prematura. Se repitió tras esperar 850 ms desde el estado de espera de la nueva versión.
 6. La medición de renderizado se hizo en cinco contextos limpios por versión. Métodos y series en [PWA_AUDIT.md](PWA_AUDIT.md). Los escenarios de Playwright se ejecutaron fuera de la suite Node. No se instalaron apps en teléfonos físicos ni se verificaron servicios externos, métricas de campo o despliegues.
+
+## 2026-12-15 · Etapa 07 · Protección de datos
+
+**Sin publicar.** Linux en aislamiento. Rama `feat/etapa-07-2026-12-15`, base del PR #7 en `530e0fa06dd5ce462bc52fae16a803872664abe2`. Identidades ficticias, SQLite en memoria y almacenamiento de objetos simulado. El Worker se invocó como módulo local mediante objetos Request. Ninguna petición de prueba se envió al servicio productivo.
+
+| Ejecución | Resultado |
+| --- | --- |
+| Base con `node --test --test-reporter=tap tests/*.test.mjs` | 112/112 en Node 22.24.0 y 24.24.0 |
+| Permisos y membresías con `node --test tests/{security,administration,shared-api,premieres,reconciliation,performance,users,recovery,pwa}.test.mjs` | 88/88 en Node 24 |
+| Medios, límites, proyección y Worker compilado con la suite anterior | 112/112 en Node 24 |
+| `node --test tests/data-protection.test.mjs` | 11/11 nuevas en Node 24, con rollback de bitácora ante fallo simulado |
+| `node --test tests/{pwa,data-protection,performance}.test.mjs` | 35/35 en Node 24, incluye respuestas del Worker compilado |
+| Regresión final con el comando de la base | [123/123 en Node 22.24.0](evidence/etapa-07/node22.txt) en 1463 ms y [123/123 en Node 24.24.0](evidence/etapa-07/node24.txt) en 1534 ms. Cero omitidas |
+| `sha256sum dist/server/index.js` tras cada suite completa final y tras repetir `node scripts/build-worker.mjs` | Cuatro resultados iguales a `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `node scripts/ops/measure-performance.mjs` | Primer ensayo fallido con 403 al editar desde el dominio ficticio. Se mantuvo el rechazo y se añadió una segunda comprobación del origen esperado en el módulo local. Al repetir se obtuvo 403 y luego 200 en ambos runtimes. [Node 22](evidence/etapa-07/performance22.json) y [Node 24](evidence/etapa-07/performance24.json) |
+| `git apply --reverse` sobre copia temporal del código, compilación y regresión | 112/112 en Node 24 en 1388 ms. [Hash original y procedimiento](SECURITY.md) |
+
+### Prueba del panel con dos ventanas y una tercera comprobación
+
+Se usó Playwright externo al proyecto con WebKit 26.5 y Chromium 141.0.7390.0, 1280 × 850, contexto de escritorio y conexiones ajenas al servidor de prueba bloqueadas. El resultado está en [panel.json](evidence/etapa-07/panel.json). Para repetir en un equipo local aislado iniciar `node scripts/dev.mjs --fixture-admin --port 4173` en loopback, abrir `/admin/` y usar únicamente datos ficticios.
+
+1. Desde Usuarios crear una persona de Dulcería. Volver a guardar el mismo correo como alta. Se comprobó 200 y luego 409 con mensaje de duplicado.
+2. Editar el rol a Programación y desactivar. Verificar respuesta 200 y el texto Inactivo en la fila. Abrir el formulario de esa persona en una segunda ventana, marcar activo sin guardar.
+3. En la primera retirar el acceso y confirmar. La respuesta fue 200. Guardar el formulario pendiente de la segunda ventana. Se recibió 409 y el aviso de acceso inexistente.
+4. En una tercera ventana verificar que la cuenta continúa ausente. Ambos motores completaron la secuencia sin errores JavaScript. Cerrar las vistas y detener el servidor local.
+
+Los resultados solo validan el contrato local. No se validaron autenticación del proveedor, protección de ramas, respaldo D1/R2 integral, recuperación del servicio, operación de producción, dispositivos físicos o límites reales de memoria. Véase [SECURITY.md](SECURITY.md).

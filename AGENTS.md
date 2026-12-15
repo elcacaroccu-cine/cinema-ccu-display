@@ -14,6 +14,7 @@ Vigente desde el 11 de diciembre de 2026. Alcance: todo este repositorio y sus e
 8. Priorizar seguridad, rendimiento, mantenimiento, accesibilidad, bajo coste y compatibilidad. Validar permisos en servidor, proteger secretos y datos personales, limitar archivos y peticiones, conservar CSP y aislamiento de datos. No usar datos reales para pruebas destructivas ni publicar tokens en código, registros o evidencias.
 9. Mantener independientes lobby, administración y PWA. Preservar agrupación por película/sala, horarios, periodos, actualización compartida, respaldos, medios e identidad oficial. Verificar regresiones afectadas y accesibilidad (teclado, foco, contraste, nombres accesibles, tamaño y movimiento) cuando cambie la interfaz.
 10. Documentar reversión antes de entregar. Revertir mediante un nuevo commit en rama, nunca mediante borrado de historia. Un retroceso de código no revierte la base de datos ni los medios: las migraciones requieren respaldo y procedimiento específico, probado en entorno aislado.
+11. Abrir cada informe de entrega con el estado de publicación y lo que puede ver el usuario. Distinguir los cambios escritos, las pruebas ejecutadas y la versión pública verificada. Reservar «listo para usar» para lo comprobado en la dirección o el entorno de uso solicitado. Si solo existe en una rama o en pruebas, indicarlo desde la primera línea. Esta regla de comunicación no autoriza publicar.
 
 ## Precedencia y límites
 

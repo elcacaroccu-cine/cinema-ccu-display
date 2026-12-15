@@ -1,7 +1,7 @@
 import {uploadImage,readImage,checkImages,validateBranding} from './branding.js';
 import {imageKey,pueblaDay} from '../dist/app/branding.js';
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
-import {InputError,MAX_BODY,plain,pick,recordFields,validate,validateRecord,imageValue,mediaSignature,boundedBytes,publicCatalog} from './security.js';
+import {imageTypes,InputError,MAX_BODY,plain,pick,recordFields,validate,validateRecord,imageValue,mediaSignature,boundedBytes,publicCatalog} from './security.js';
 export {validate} from './security.js';
 const defaultPresentation={bannerEnabled:true,bannerImage:'https://cinema-ccu-display.diosdelcine.chatgpt.site/assets/ciclo-cuerpos.png',bannerAlt:'Cuerpos políticamente revolucionarios · 9 al 15 de noviembre de 2026',qrEnabled:true,qrImage:'https://cinema-ccu-display.diosdelcine.chatgpt.site/assets/facebook-qr.png',qrUrl:'https://www.facebook.com/salasdecinedearte/',qrLabel:'Síguenos en Facebook'};
 export function validatePresentation(p){
@@ -17,12 +17,48 @@ const roles=['Administrador','Programación','Dulcería','Consulta'];
 const tables=Object.keys(recordFields);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 export function can(role,table){return role==='Administrador'||role==='Programación'&&['movies','upcoming'].includes(table)||role==='Dulcería'&&table==='candy'}
-export async function identity(req,env){
- const email=(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase();
- if(!req.headers.get('oai-authenticated-user-id')||!email)return null;
- if(email===env.OWNER_EMAIL?.toLowerCase())return {id:email,name:email,role:'Administrador',active:true,owner:true};
+// Only the provider can authenticate these headers. A matching origin is
+// necessary, never a replacement for the provider's identity checks.
+const siteOrigin='https://cinema-ccu-display.diosdelcine.chatgpt.site';
+function memberEmail(value){
+ if(typeof value!=='string')return '';
+ const email=value.trim().toLowerCase();
+ return email.length<=254&&/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(email)?email:'';
+}
+export async function identity(req,env,trustedOrigin=siteOrigin){
+ const origin=req.headers.get('Origin'),source=req.headers.get('Sec-Fetch-Site');
+ if(new URL(req.url).origin!==trustedOrigin||origin!==null&&origin!==trustedOrigin||
+    source!==null&&!['same-origin','none'].includes(source))return null;
+ const id=req.headers.get('oai-authenticated-user-id')?.trim();
+ const email=memberEmail(req.headers.get('oai-authenticated-user-email'));
+ if(!id||id.length>512||id.includes(',')||!email)return null;
+ if(email===memberEmail(env.OWNER_EMAIL))return {id:email,name:email,role:'Administrador',active:true,owner:true};
  const m=await env.DB.prepare('SELECT email,role,active FROM members WHERE email=?').bind(email).first();
- return m?.active?{id:email,name:email,role:m.role,active:true}:null;
+ return m?.active===1&&roles.includes(m.role)?{id:email,name:email,role:m.role,active:true}:null;
+}
+function adminView(db,role){
+ if(role==='Administrador')return {...db,presentation:db.presentation||defaultPresentation};
+ // Keep the arrays expected by the panel even when a section is unavailable.
+ const result=Object.fromEntries(tables.map(t=>[t,role==='Consulta'||can(role,t)?db[t]:[]]));
+ if(role==='Programación')result.presentation=db.presentation||defaultPresentation;
+ return result;
+}
+async function changeMember(env,user,b){
+ const email=memberEmail(b.name??b.id);
+ if(!email||email===memberEmail(env.OWNER_EMAIL))throw new InputError('Indica un correo válido distinto de la cuenta propietaria.');
+ if(b.id!==undefined&&memberEmail(b.id)!==email)throw new InputError('Para cambiar un correo, elimina el acceso anterior y agrega el nuevo.');
+ if(!b.remove&&(!roles.includes(b.role)||typeof b.active!=='boolean'))throw new InputError('Rol o estado inválido.');
+ const create=!b.remove&&b.id===undefined;
+ const change=b.remove?env.DB.prepare('DELETE FROM members WHERE email=?').bind(email)
+  :create?env.DB.prepare('INSERT INTO members(email,role,active) VALUES(?,?,?) ON CONFLICT(email) DO NOTHING').bind(email,b.role,b.active?1:0)
+  :env.DB.prepare('UPDATE members SET role=?,active=? WHERE email=?').bind(b.role,b.active?1:0,email);
+ const action=b.remove?'Retirar acceso':'Acceso: '+b.role+' · '+(b.active?'activo':'inactivo');
+ // Both statements evaluate the same condition inside one atomic batch.
+ const log=env.DB.prepare('INSERT INTO audit_log(actor,action,target) SELECT ?,?,? WHERE '+
+  (create?'NOT EXISTS':'EXISTS')+' (SELECT 1 FROM members WHERE email=?)').bind(user.id,action,email,email);
+ const [,result]=await env.DB.batch([log,change]);
+ if(!result.meta.changes)throw new InputError(create?'El correo ya existe. Actualiza la lista y usa Editar.':'El acceso ya no existe. Actualiza la lista.',409);
+ return json({ok:true});
 }
 async function catalog(env,seed,since){
  // One consistent read. Keep the payload inside SQLite on an exact match.
@@ -32,6 +68,8 @@ async function catalog(env,seed,since){
  if(since&&row?.revision===since)return null;
  return {row,db:row?JSON.parse(row.payload):structuredClone(seed),revision:row?.revision||0};
 }
+const eventTypes=[...imageTypes,'video/mp4','video/webm'];
+const eventKey=value=>typeof value==='string'&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(value);
 async function checkedEvent(b,env){
  if(!plain(b)||typeof b.active!=='boolean')throw new InputError('Estado de evento inválido.');
  if(!b.active)return {active:false};
@@ -40,11 +78,15 @@ async function checkedEvent(b,env){
   const id=eventYoutubeId(b.youtubeUrl);if(!id)throw new InputError('Pega un enlace válido a un video de YouTube.');
   return {active:true,source:'youtube',youtubeId:id,youtubeUrl:'https://www.youtube.com/watch?v='+id,title:b.title};
  }
- if(!/^[a-f0-9-]{36}$/.test(b.key||''))throw new InputError('Primero sube un archivo.');
- const media=await env.BUCKET.head('events/'+b.key);if(!media)throw new InputError('El archivo del evento ya no está disponible.');
+ if(!eventKey(b.key))throw new InputError('Primero sube un archivo.');
+ const media=await env.BUCKET.head('events/'+b.key);if(!eventTypes.includes(media?.httpMetadata?.contentType))throw new InputError('El archivo del evento ya no está disponible.');
  return {active:true,key:b.key,type:media.httpMetadata.contentType,title:b.title};
 }
-export async function api(req,env,seed){
+const jsonLimits=new Map([
+   ['/api/members',4096],['/api/event',16384],['/api/branding',128*1024],
+   ['/api/record',MAX_BODY],['/api/presentation',MAX_BODY],['/api/restore',MAX_BODY]
+  ]);
+export async function api(req,env,seed,trustedOrigin=siteOrigin){
  const url=new URL(req.url),path=url.pathname;
  try{
   if(path==='/api/state'&&req.method==='GET'){
@@ -55,19 +97,25 @@ export async function api(req,env,seed){
    if(!state)return new Response(null,{status:204,headers:{'Cache-Control':'no-store'}});
    return json({data:publicCatalog(state.db,defaultPresentation),revision:state.revision});
   }
-  const user=await identity(req,env);
+  const user=await identity(req,env,trustedOrigin);
   if(path.startsWith('/api/images/')&&['GET','HEAD'].includes(req.method)){
    if(!imageKey(path))return json({error:'Imagen no encontrada.'},404);
    return await readImage(req,env,path,user);
   }
   if(path.startsWith('/api/event-media/')&&['GET','HEAD'].includes(req.method)){
    const key=path.slice('/api/event-media/'.length);
-   if(!/^[a-f0-9-]{36}$/.test(key))return json({error:'Archivo inválido.'},404);
-   const {db}=await catalog(env,seed);
-   if(user?.role!=='Administrador'&&!(db.specialEvent?.active===true&&db.specialEvent.key===key))return json({error:'Archivo no publicado.'},404);
-   const object=await env.BUCKET.get('events/'+key,{range:req.headers});
-   if(!object)return json({error:'Archivo no encontrado.'},404);
-   const headers=new Headers({'Content-Type':object.httpMetadata.contentType,'Cache-Control':'no-store','Accept-Ranges':'bytes','Access-Control-Allow-Origin':'*','X-Content-Type-Options':'nosniff'});
+   const missing=()=>json({error:'Archivo no encontrado.'},404);
+   if(!eventKey(key))return missing();
+   // Read only the event selection, never the full movie catalog for a byte range.
+   const selection=await env.DB.prepare("SELECT json_extract(payload,'$.specialEvent') AS event FROM catalog WHERE id=1").first();
+   const event=selection?(selection.event?JSON.parse(selection.event):null):seed.specialEvent;
+   const published=event?.active===true&&event.source!=='youtube'&&event.key===key;
+   if(!published&&user?.role!=='Administrador')return missing();
+   const object=req.method==='HEAD'?await env.BUCKET.head('events/'+key):await env.BUCKET.get('events/'+key,{range:req.headers});
+   if(!eventTypes.includes(object?.httpMetadata?.contentType))return missing();
+   const headers=new Headers({'Content-Type':object.httpMetadata.contentType,'Cache-Control':'no-store','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'});
+   if(published)headers.set('Access-Control-Allow-Origin','*');
+   else headers.set('Cross-Origin-Resource-Policy','same-origin');
    const range=object.range;let status=200;
    if(range){const offset=range.offset??Math.max(0,object.size-range.suffix),length=range.length??object.size-offset;headers.set('Content-Range',`bytes ${offset}-${offset+length-1}/${object.size}`);headers.set('Content-Length',String(length));status=206}else headers.set('Content-Length',String(object.size));
    return new Response(req.method==='HEAD'?null:object.body,{status,headers});
@@ -79,9 +127,7 @@ export async function api(req,env,seed){
   if(!user)return json({error:'Inicia sesión con una cuenta autorizada.'},403);
   if(path==='/api/admin-state'&&req.method==='GET'){
    const {db,revision}=await catalog(env,seed);
-   const data={...db,presentation:db.presentation||defaultPresentation};
-   if(user.role!=='Administrador')delete data.branding;
-   return json({data,revision});
+   return json({data:adminView(db,user.role),revision});
   }
   if(path==='/api/history'&&req.method==='GET'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
@@ -98,29 +144,21 @@ export async function api(req,env,seed){
   if(path==='/api/event-upload'){
    if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
    const type=req.headers.get('Content-Type');
-   if(!['image/jpeg','image/png','image/webp','video/mp4','video/webm'].includes(type))return json({error:'Usa JPG, PNG, WebP, MP4 o WebM.'},415);
+   if(!eventTypes.includes(type))return json({error:'Usa JPG, PNG, WebP, MP4 o WebM.'},415);
    const bytes=await boundedBytes(req,50*1024*1024);
    if(!mediaSignature(bytes,type))throw new InputError('El contenido del archivo no corresponde con su formato.',415);
    const key=crypto.randomUUID();await env.BUCKET.put('events/'+key,bytes,{httpMetadata:{contentType:type}});
    return json({key,type});
   }
-  if(!req.headers.get('Content-Type')?.startsWith('application/json'))return json({error:'Formato no permitido.'},415);
-  let b;try{b=JSON.parse(new TextDecoder().decode(await boundedBytes(req,MAX_BODY)))}catch(e){if(e instanceof InputError)throw e;throw new InputError('JSON inválido.')}
-  if(!plain(b))throw new InputError('Solicitud inválida.');
-  if(path==='/api/members'){
-   if(user.role!=='Administrador')return json({error:'Solo administradores.'},403);
-   const email=String(b.name||b.id||'').trim().toLowerCase();
-   if(email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||email===env.OWNER_EMAIL?.toLowerCase())throw new InputError('Indica un correo válido distinto de la cuenta propietaria.');
-   if(b.id&&b.name&&b.id.toLowerCase()!==email)throw new InputError('Para cambiar un correo, elimina el acceso anterior y agrega el nuevo.');
-   if(!b.remove&&(!roles.includes(b.role)||typeof b.active!=='boolean'))throw new InputError('Rol o estado inválido.');
-   const change=b.remove?env.DB.prepare('DELETE FROM members WHERE email=?').bind(email):env.DB.prepare('INSERT INTO members(email,role,active) VALUES(?,?,?) ON CONFLICT(email) DO UPDATE SET role=excluded.role,active=excluded.active').bind(email,b.role,b.active?1:0);
-   const action=b.remove?'Retirar acceso':'Acceso: '+b.role+' · '+(b.active?'activo':'inactivo');
-   await env.DB.batch([change,env.DB.prepare('INSERT INTO audit_log(actor,action,target) VALUES(?,?,?)').bind(user.id,action,email)]);
-   return json({ok:true});
-  }
-  if(!['/api/branding','/api/record','/api/presentation','/api/event','/api/restore'].includes(path))return json({error:'Ruta no encontrada.'},404);
-  const permit=path==='/api/record'?tables.includes(b.table)&&can(user.role,b.table):path==='/api/presentation'?['Administrador','Programación'].includes(user.role):user.role==='Administrador';
-  if(!permit)return json({error:'No tienes permiso para esta sección.'},403);
+  if(!jsonLimits.has(path))return json({error:'Ruta no encontrada.'},404);
+  const allowed=path==='/api/record'?tables.some(t=>can(user.role,t)):
+   path==='/api/presentation'?['Administrador','Programación'].includes(user.role):user.role==='Administrador';
+  if(!allowed)return json({error:'No tienes permiso para esta sección.'},403);
+  if(!/^application\/json(?:\s*;\s*charset\s*=\s*(?:utf-8|"utf-8"))?$/i.test(req.headers.get('Content-Type')||''))return json({error:'Formato no permitido.'},415);
+  let b;try{b=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await boundedBytes(req,jsonLimits.get(path))))}catch(e){if(e instanceof InputError)throw e;throw new InputError('JSON inválido.')}
+  if(!plain(b)||b.remove!==undefined&&typeof b.remove!=='boolean')throw new InputError('Solicitud inválida.');
+  if(path==='/api/members')return await changeMember(env,user,b);
+  if(path==='/api/record'&&(!tables.includes(b.table)||!can(user.role,b.table)))return json({error:'No tienes permiso para esta sección.'},403);
   const {row:old,db:previous,revision}=await catalog(env,seed);
   if(!Number.isSafeInteger(b.revision)||b.revision!==revision)return json({error:'Otra persona actualizó la cartelera. Vuelve a abrir Administrar antes de guardar.'},409);
   let db=structuredClone(previous),action;

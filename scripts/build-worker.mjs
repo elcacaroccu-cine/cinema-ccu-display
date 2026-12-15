@@ -9,13 +9,20 @@ const code=api+'\nconst assets='+JSON.stringify(assets)+';\nconst seed='+seed+';
 export default {async fetch(req,env){
  const url=new URL(req.url);
  if(url.pathname.startsWith('/api/')){
-  if(req.method==='OPTIONS')return new Response(null,{headers:{'Access-Control-Allow-Origin':'https://elcacaroccu-cine.github.io','Access-Control-Allow-Methods':'GET, OPTIONS'}});
+  if(req.method==='OPTIONS'){
+   const allowed=url.pathname==='/api/state'&&req.headers.get('Access-Control-Request-Method')==='GET';
+   return secureResponse(new Response(null,{status:allowed?204:403,headers:allowed?
+    {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, OPTIONS','Cache-Control':'no-store'}:{'Cache-Control':'no-store'}}));
+  }
   const response=await api(req,env,seed);
   if(req.method==='GET'&&url.pathname==='/api/state')response.headers.set('Access-Control-Allow-Origin','*');
+  if(url.pathname!=='/api/state'&&!url.pathname.startsWith('/api/images/')&&!url.pathname.startsWith('/api/event-media/')){
+   response.headers.set('Cross-Origin-Resource-Policy','same-origin');
+  }
   return secureResponse(response);
  }
- if(url.pathname==='/admin')return Response.redirect(url.origin+'/admin/',308);
- if(url.pathname==='/app')return Response.redirect(url.origin+'/app/',308);
+ if(url.pathname==='/admin')return secureResponse(Response.redirect(url.origin+'/admin/',308));
+ if(url.pathname==='/app')return secureResponse(Response.redirect(url.origin+'/app/',308));
  const item=assets[url.pathname.endsWith('/')?url.pathname+'index.html':url.pathname];
  if(!item)return secureResponse(new Response('No encontrado',{status:404}));
  return secureResponse(new Response(Uint8Array.from(atob(item.b),c=>c.charCodeAt(0)),{headers:{'Content-Type':item.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}}));

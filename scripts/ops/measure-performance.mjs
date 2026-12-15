@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {runInNewContext} from 'node:vm';
 import {previewEnvironment} from './preview-fixture.mjs';
-import {loadCatalog} from '../../dist/app/catalog.js';
+import {loadCatalog,PUBLIC_API} from '../../dist/app/catalog.js';
 import worker from '../../dist/server/index.js';
 
 const base='https://test.invalid/app/';
@@ -29,12 +29,14 @@ async function sample(change){
  };
  for(let i=0;i<31;i++){
   if(change&&i===15){
-   const origin=new URL(base).origin;
+   // Both requests go directly to the local module with the same in-memory fixture.
+   const origin=new URL(PUBLIC_API).origin;
    const beforeEdit=reads;
-   const edit=await worker.fetch(new Request(origin+'/api/record',{method:'POST',
-    headers:{Origin:origin,'Content-Type':'application/json','oai-authenticated-user-id':'test','oai-authenticated-user-email':env.OWNER_EMAIL},
+   const simulateEdit=site=>worker.fetch(new Request(site+'/api/record',{method:'POST',
+    headers:{Origin:site,'Content-Type':'application/json','oai-authenticated-user-id':'test','oai-authenticated-user-email':env.OWNER_EMAIL},
     body:JSON.stringify({table:'candy',row:{...catalog.candy[0],price:35},revision:1})}),env);
-   assert.equal(edit.status,200);
+   assert.equal((await simulateEdit(new URL(base).origin)).status,403);
+   assert.equal((await simulateEdit(origin)).status,200);
    reads=beforeEdit; // measure only public requests
   }
   previous=await loadCatalog({base,fetcher,storage,previous});

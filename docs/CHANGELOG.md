@@ -89,3 +89,13 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - La ayuda de instalación y la consulta de renta funcionan aunque falle el módulo de cartelera. Se toleran fallas de observación de secciones y de almacenamiento. Se revalida al volver a la aplicación.
 - Copia pública en IndexedDB con lectura y alternativa v1, aviso durante esperas y caché de recursos v7. Se corrigió la recarga sin servidor desde enlaces de sección. El medidor cuenta todos los grupos de precarga.
 - [Auditoría y reversión](PWA_AUDIT.md) y [pruebas](TESTS.md). Sin dependencias nuevas de aplicación, despliegue, cambios de proveedor o escritura de datos reales. 02 abierta y 07 pendiente.
+
+## 2026-12-15 — Etapa 07 · Protección de datos
+
+**Sin publicar.** Rama `feat/etapa-07-2026-12-15` a partir del PR #7, `530e0fa`. No se tocó la versión pública de Sites ni main.
+
+- El Worker valida origen, identidad, actividad y roles. Se ajustaron los datos del panel por permiso y se limitaron los campos anidados públicos.
+- Altas, ediciones y retiros de acceso usan operaciones diferenciadas con registro atómico. Duplicados y ediciones de cuentas retiradas reciben aviso de conflicto.
+- Validación y límites por operación. Los medios de eventos se consultan por selección y tipo, con comprobación de lectura parcial, metadatos y visibilidad.
+- Las pruebas y el medidor usan datos ficticios. [Resultados](TESTS.md) y [riesgos, límites y reversión](SECURITY.md).
+- El protocolo exige comunicar desde el inicio qué está publicado, qué se ha probado y qué sigue en revisión. No cambia los permisos de publicación.

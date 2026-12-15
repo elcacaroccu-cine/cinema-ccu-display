@@ -4,6 +4,7 @@ import {currentBranding} from '../dist/app/branding.js';
 import {validateExhibition} from '../dist/scripts/screenings.js';
 import {eventYoutubeId} from '../dist/scripts/event-youtube.js';
 export class InputError extends Error { constructor(message,status=400){super(message);this.status=status} }
+export const imageTypes=['image/jpeg','image/png','image/webp'];
 export const MAX_BODY=12*1024*1024;
 export const recordFields={movies:['id','title','year','rating','price','free','synopsis','awards','tmdb','poster','trailer','active','date','time','room','screenings','exhibition'],candy:['id','title','category','price','description','poster','active'],upcoming:['id','title','year','date','label','tmdb','poster','trailer','active']};
 export const pick=(o,keys)=>Object.fromEntries(keys.filter(k=>o[k]!==undefined).map(k=>[k,o[k]]));
@@ -60,15 +61,61 @@ export function validate(db){
  }
 }
 export async function boundedBytes(req,limit){
- if(Number(req.headers.get('Content-Length'))>limit)throw new InputError('El archivo o contenido supera el límite permitido.',413);
- if(!req.body)return new Uint8Array();
- const reader=req.body.getReader(),chunks=[];let size=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>limit){await reader.cancel();throw new InputError('El archivo o contenido supera el límite permitido.',413)}chunks.push(value)}}finally{reader.releaseLock()}
- const bytes=new Uint8Array(size);let at=0;for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.byteLength}return bytes;
+ const declared=req.headers.get('Content-Length');
+ const sizeError=()=>new InputError('El archivo o contenido supera el límite permitido.',413);
+ const mismatch=()=>new InputError('Longitud de contenido inválida.');
+ if(declared!==null&&!/^[0-9]+$/.test(declared))throw mismatch();
+ const expected=declared===null?null:Number(declared);
+ if(expected>limit)throw sizeError();
+ if(!req.body){if(expected)throw mismatch();return new Uint8Array()}
+ const reader=req.body.getReader(),chunks=[];
+ let bytes,size=0;
+ try{
+  while(true){
+   const {done,value}=await reader.read();
+   if(done)break;
+   const next=size+value.byteLength;
+   if(next>limit||expected!==null&&next>expected){
+    await reader.cancel().catch(()=>{});
+    throw next>limit?sizeError():mismatch();
+   }
+   if(expected===null)chunks.push(value);
+   else{
+    // Copy chunks directly to their final buffer instead of retaining a second file.
+    bytes??=new Uint8Array(expected);
+    bytes.set(value,size);
+   }
+   size=next;
+  }
+ }finally{reader.releaseLock()}
+ if(expected!==null&&size!==expected)throw mismatch();
+ if(bytes)return bytes;
+ if(chunks.length===1)return chunks[0];
+ bytes=new Uint8Array(size);let at=0;
+ for(const chunk of chunks){bytes.set(chunk,at);at+=chunk.byteLength}
+ return bytes;
+}
+
+export const brandFields={
+ background:['theme','image','start','end'],
+ socials:['id','name','url','visible','order']
+};
+brandFields.sponsors=[...brandFields.socials,'placement','logo','start','end'];
+function publicBranding(config){
+ const active=currentBranding(config);
+ const data={day:active.day,background:pick(active.background,brandFields.background)};
+ for(const k of ['socials','sponsors'])data[k]=active[k].map(row=>pick(row,brandFields[k]));
+ return data;
+}
+function publicRecord(row,fields){
+ const visible=pick(row,fields);
+ if(Array.isArray(visible.screenings))visible.screenings=visible.screenings.map(show=>pick(show,['date','time','room']));
+ if(plain(visible.exhibition))visible.exhibition=pick(visible.exhibition,['start','end','room','times','weekdays','excludedDates']);
+ return visible;
 }
 export function publicCatalog(db,defaults){
- const data=Object.fromEntries(Object.entries(recordFields).map(([table,fields])=>[table,(db[table]||[]).filter(r=>r.active!==false).map(r=>pick(r,fields))]));
- if(db.branding)data.branding=currentBranding(db.branding);
+ const data=Object.fromEntries(Object.entries(recordFields).map(([table,fields])=>[table,(db[table]||[]).filter(r=>r.active!==false).map(r=>publicRecord(r,fields))]));
+ if(db.branding)data.branding=publicBranding(db.branding);
  const p=db.presentation||defaults;data.presentation={bannerEnabled:p.bannerEnabled,qrEnabled:p.qrEnabled};
  if(p.bannerEnabled!==false)Object.assign(data.presentation,pick(p,['bannerImage','bannerAlt']));
  if(p.qrEnabled!==false)Object.assign(data.presentation,pick(p,['qrImage','qrUrl','qrLabel']));

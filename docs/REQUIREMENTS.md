@@ -127,3 +127,13 @@ Verificar UX-01 y UX-02, apertura y navegación en pantallas estrechas, permisos
 - **UX-01.** En «Cinema CCU», «Renta de salas de cine» despliega información del Asesor de Espacios y las extensiones 2617, 2645 y 2514. Se conserva el texto si falta JavaScript. Sin marcación automática ni teléfono base supuesto.
 - **UX-02.** El icono de Facebook aparece en la cabecera y junto a «Sigue conversando en Facebook». Los dos enlaces conservan la dirección aprobada. Se respetan el QR editable, los enlaces configurables de ADM-05 y el identificador de instalación.
 - **HIS-01–19, PEN-03/06, MUL-06.** Regresión local, controles públicos y renovación comprobados según [evidencia](PWA_AUDIT.md). Pendientes dispositivos reales, lector de pantalla y validación operativa. Mantener la URL y las extensiones como datos propios del CCU al diseñar la configuración por sede. Sin tiendas ni migraciones.
+
+## Etapa 07 · Criterios de protección de datos
+
+- HIS-13/14. Validar identidad, origen, rol y actividad en servidor. Separar altas, ediciones y retiros, conservar la cuenta propietaria, evitar cambios silenciosos y mantener la bitácora atómica.
+- HIS-10/11/15/16, ADM-01–07. Conservar la lectura pública limitada y la actualización compartida. Verificar permisos de medios, tipos, límites y caché. Evitar respuestas privadas en otros orígenes.
+- HIS-01–19. Preservar periodos, horarios, formularios, archivos y respaldos anteriores. Sin migraciones. [Riesgos y reversión](SECURITY.md).
+
+### Evidencia de 07 en la rama de revisión
+
+Sin publicación. La matriz de roles y las restricciones de lectura y escritura están en [SECURITY.md](SECURITY.md). Se ejecutaron 123 pruebas por runtime y el flujo de accesos con ventanas simultáneas en dos motores. La autenticación del proveedor, R2 y D1 reales y el aislamiento entre sedes siguen pendientes. Las funciones de la etapa 06 se conservan en esta rama.

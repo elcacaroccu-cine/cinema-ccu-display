@@ -82,5 +82,19 @@ test('Built Worker serves PWA directory, redirect, manifest MIME, scripts and ic
  execFileSync(process.execPath,['scripts/build-worker.mjs']);const {default:worker}=await import('../dist/server/index.js?pwa-test');
  for(const path of ['/app/','/app/index.html','/app/sw.js','/app/icon-192.png','/app/icon-512.png','/app/cinema-icon-192.png','/app/cinema-icon-512.png','/admin/','/admin/admin.js','/scripts/premiere-form.js']){const res=await worker.fetch(new Request('https://example.com'+path),{});assert.equal(res.status,200,path);assert.ok(res.headers.get('content-security-policy'));assert.ok((await res.arrayBuffer()).byteLength>0)}
  const redirect=await worker.fetch(new Request('https://example.com/app'),{});assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),'https://example.com/app/');
+ assert.equal(redirect.headers.get('X-Frame-Options'),'DENY');
+ const option=(path,method)=>worker.fetch(new Request('https://example.com/api/'+path,{
+  method:'OPTIONS',headers:{'Access-Control-Request-Method':method}}),{});
+ const publicRead=await option('state','GET');assert.equal(publicRead.status,204);
+ assert.equal(publicRead.headers.get('Access-Control-Allow-Origin'),'*');
+ for(const [path,method] of [['state','POST'],['admin-state','GET'],['members','POST']]){
+  const denied=await option(path,method);assert.equal(denied.status,403);
+  assert.equal(denied.headers.has('Access-Control-Allow-Origin'),false);
+  assert.equal(denied.headers.get('X-Content-Type-Options'),'nosniff');
+ }
+ const privateRead=await worker.fetch(new Request('https://example.com/api/me'),{});
+ assert.equal(privateRead.headers.get('Cross-Origin-Resource-Policy'),'same-origin');
+ assert.equal(privateRead.headers.get('Referrer-Policy'),'no-referrer');
+ assert.equal(privateRead.headers.get('Cache-Control'),'no-store');
  const manifest=await worker.fetch(new Request('https://example.com/app/manifest.webmanifest'),{});assert.equal(manifest.headers.get('content-type'),'application/manifest+json');assert.equal((await worker.fetch(new Request('https://example.com/'),{})).status,200);
 });

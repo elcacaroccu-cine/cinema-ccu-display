@@ -1,4 +1,4 @@
-import {InputError,calendarDate,plain,mediaSignature,boundedBytes} from './security.js';
+import {brandFields,imageTypes,InputError,calendarDate,plain,mediaSignature,boundedBytes} from './security.js';
 import {themes,placements,maxLinks,httpsLink,imageKey,imageKeys,maxImageBytes,currentBranding} from '../dist/app/branding.js';
 
 function requireBrand(valid,message){
@@ -14,7 +14,7 @@ function checkPeriod({start,end}){
 export function validateBranding(value){
  shape(value,['background','socials','sponsors']);
  const bg=value.background;
- shape(bg,['theme','image','start','end']);
+ shape(bg,brandFields.background);
  checkPeriod(bg);
  requireBrand(typeof bg.theme==='string'&&Object.hasOwn(themes,bg.theme),'Fondo desconocido.');
  if(bg.theme==='custom'||bg.image!==undefined&&bg.image!=='')requireBrand(imageKey(bg.image,'background'),'Selecciona una imagen de fondo.');
@@ -23,9 +23,7 @@ export function validateBranding(value){
   const entries=value[type];
   requireBrand(Array.isArray(entries)&&entries.length<=maxLinks,'Se admiten hasta '+maxLinks+' elementos por lista.');
   for(const row of entries){
-   const fields=['id','name','url','visible','order'];
-   if(type==='sponsors')fields.push('placement','logo','start','end');
-   shape(row,fields);
+   shape(row,brandFields[type]);
    requireBrand(typeof row.id==='string'&&/^[a-zA-Z0-9_-]{1,64}$/.test(row.id)&&!ids.has(row.id),'Identificador incorrecto o repetido.');
    ids.add(row.id);
    requireBrand(typeof row.name==='string'&&row.name.trim()&&row.name.length<=60,'Escribe un nombre de hasta 60 caracteres.');
@@ -49,8 +47,9 @@ export async function uploadImage(req,env,kind,role){
  requireBrand(['candy','background','logo'].includes(kind),'Tipo de imagen desconocido.');
  if(role!=='Administrador'&&!(role==='Dulcería'&&kind==='candy'))throw new InputError('Sin permiso para subir esta imagen.',403);
  const type=req.headers.get('Content-Type');
+ if(!imageTypes.includes(type))throw new InputError('Formato de imagen inválido.',415);
  const bytes=await boundedBytes(req,maxImageBytes);
- if(!['image/jpeg','image/png','image/webp'].includes(type)||!mediaSignature(bytes,type))throw new InputError('Formato o firma de imagen inválidos.',415);
+ if(!mediaSignature(bytes,type))throw new InputError('Formato o firma de imagen inválidos.',415);
  const path='/api/images/'+kind+'/'+crypto.randomUUID();
  await env.BUCKET.put(imageKey(path),bytes,{httpMetadata:{contentType:type}});
  return path;
@@ -76,9 +75,10 @@ export async function readImage(req,env,path,user){
   if(!imageKeys({branding:editable?config:currentBranding(config)}).has(key))return missing();
  }
  const object=await env.BUCKET[req.method==='HEAD'?'head':'get'](key);
- if(!object||!['image/jpeg','image/png','image/webp'].includes(object.httpMetadata?.contentType))return missing();
+ if(!object||!imageTypes.includes(object.httpMetadata?.contentType))return missing();
  return new Response(req.method==='HEAD'?null:object.body,{headers:{
   'Content-Type':object.httpMetadata.contentType,'Content-Length':String(object.size),
+  'Cross-Origin-Resource-Policy':editable?'same-origin':'cross-origin',
   'Cache-Control':editable?'private, no-store':'private, max-age=60','X-Content-Type-Options':'nosniff'
  }});
 }
