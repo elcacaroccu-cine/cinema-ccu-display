@@ -1,0 +1,120 @@
+ok 1 - ADM-01 · candy staff upload, edit, replace with URL and withdraw public access
+ok 2 - ADM-01/03 · roles, origin, signature and byte limit checked before publication
+ok 3 - ADM-02/05/06 · presets and validation of dates, links, IDs, order and scope
+ok 4 - ADM-07 · Puebla midnight, inclusive dates, deterministic order and offline expiry
+ok 5 - ADM-03/05/06/07 · scoped writes, public projection, 204, date change, removal and history
+ok 6 - ADM-01/03 · complete inventory includes managed references from history
+ok 7 - ADM-04 · each managed field describes size, fit, formats and limits
+ok 8 - ADM-01 · no data URI on new product writes, preserving earlier inline images on edit
+ok 9 - ADM-06 · restoration fails without matching asset and leaves state unchanged
+ok 10 - ADM-06 · lobby alternates sponsors, respects pause and clears the slots
+ok 11 - Simulacro y calendario de Puebla
+ok 12 - Formatos y marcas de YouTube
+ok 13 - Cinco usuarios, edición, altas atómicas, PIN, roles y último administrador
+ok 14 - accept video links and reject malformed or non-YouTube destinations
+ok 15 - loop repeats same video from beginning and autoplays muted
+ok 16 - only an exact, unique positive revision may omit the public catalog
+ok 17 - a match reads one row without returning payload to the Worker
+ok 18 - HTTP sandbox carries revision and returns a filtered update immediately after editing
+ok 19 - PWA revalidates anonymously without decoding, recaching or losing the date of the copy
+ok 20 - a failed write and loss of network cannot roll the PWA back to a stale price
+ok 21 - missing, offline or invalid snapshots cannot authorize a 204
+ok 22 - a legacy 200 without revision keeps the original object until the content changes
+ok 23 - timeout bounds both a stalled fetch and a stalled body, allowing a retry
+ok 24 - a special event starts and stops across consecutive conditional refreshes
+ok 25 - lobby coalesces polls, waits in the background and updates the day without a new revision
+ok 26 - 15-day premiere includes both endpoints and all daily times, identical on lobby and phone
+ok 27 - Independent room runs, weekdays and exceptions produce only scheduled screenings
+ok 28 - Single-day and leap-day runs are valid; malformed or empty periods are rejected
+ok 29 - Premiere form round-trips an edited period and parses exclusions without losing metadata
+ok 30 - Shared premiere publish, edit, stale update, delete and backup restore stay atomic and reach the public catalog
+ok 31 - Programming role can publish premieres; candy and anonymous roles cannot
+ok 32 - Administrator entry is independent of lobby playback, and old links redirect
+ok 33 - lobby fetches the published catalog without using browser drafts
+ok 34 - failed publication fetch rejects instead of displaying unrelated local data
+ok 35 - Public rental information and two labelled Facebook links also exist without modules
+ok 36 - Rental disclosure, keyboard, install help without dialog and stalled module recovery
+ok 37 - Installed view hides prompt and failed native invitation falls back to manual help
+ok 38 - Latest valid public copy wins between IndexedDB and legacy cache, with separate app roots
+ok 39 - Unresponsive IndexedDB falls back to v1 and denied storage still permits online reading
+ok 40 - Slow first request previews dated copy, completes unconditionally and suppresses late previews
+ok 41 - Offline navigation strips fragments only and still rejects query strings
+ok 42 - Upgrade tolerates missing artwork, requires the shell and waits for acceptance
+ok 43 - PWA manifest installs under Site and GitHub subdirectory with real square icons
+ok 44 - PWA downloads only public state without credentials and persists its exact timestamp
+ok 45 - PWA rejects invalid server data without replacing the last public snapshot
+ok 46 - PWA first offline visit fails honestly; cache quota failure preserves online access
+ok 47 - PWA newest publication replaces previous offline copy
+ok 48 - Upcoming view groups multiple dates and times on one poster per movie and room
+ok 49 - Service worker allowlist excludes APIs, administration, queries, POST, media and third parties
+ok 50 - Non-settling cache open or put cannot block an online catalog
+ok 51 - Blocked cache reads do not leave an offline request waiting indefinitely
+ok 52 - Initial service worker activation does not reload or cancel the first catalog request
+ok 53 - Synchronous failure of service worker registration cannot stop the catalog
+ok 54 - Service worker cache rejection falls back to the network
+ok 55 - Public PWA has no admin controls or imports and escapes user-provided text
+ok 56 - Built Worker serves PWA directory, redirect, manifest MIME, scripts and icons securely
+ok 57 - UX-03 exposes three labelled panels without moving existing content or public controls
+ok 58 - legacy and period rules stay identical on lobby and PWA without changing old data
+ok 59 - official icon aliases remain equal and release stays blocked in candidate workflow
+ok 60 - fixture identity can never attach to restored data or expose a private backup on all interfaces
+ok 61 - isolated HTTP clients sync candy, header, QR and independent premieres; stale revision rejected
+ok 62 - special image event and YouTube loop can start and stop in isolated memory without catalog loss
+ok 63 - offline backup preserves all four tables, revision, history, members and media bytes
+ok 64 - corrupt backup is rejected before creating any restore directory
+ok 65 - partial backup is labelled partial and restore requires explicit opt-in
+ok 66 - existing backup and restore directories are never overwritten
+ok 67 - path traversal, extra files, missing inventory and symlinks are rejected
+ok 68 - backup output inside repository is refused to prevent committing private data
+ok 69 - schema drift blocks restoration and missing media blocks a complete claim
+ok 70 - truncated JSON payload is not accepted as a backup
+ok 71 - duplicate primary keys fail restore without claiming success
+ok 72 - sandbox serves restored catalog read-only, blocks origins and never forwards authentication
+ok 73 - TMDB numeric IDs link to the exact movie without exposing authentication
+ok 74 - Existing IMDb references keep the correct source and never become TMDB IDs
+ok 75 - Missing or malicious references lead only to a clearly labeled encoded TMDB search
+ok 76 - Anchors keep separate rooms and encode quote characters in user-controlled identifiers
+ok 77 - Legacy function and five dated functions retain independent schedules
+ok 78 - Multiple screenings and uploaded poster survive edit and JSON restore
+ok 79 - Reject invalid and oversized poster uploads and non-raster data URLs
+ok 80 - Storage exhaustion preserves previous catalog
+ok 81 - One card holds all five daily times, while different rooms and days stay separate
+ok 82 - history archives exact pre-change state; restore is authorized, audited, reversible and conflict-safe
+ok 83 - JSON backup restore validates before writing and does not replace members
+ok 84 - private catalog, history and membership are inaccessible anonymously; inactive content is absent publicly
+ok 85 - server rejects malformed dates, arbitrary fields, bad types, duplicate screenings and unsafe URLs
+ok 86 - forged media type and encoded fake image rejected without storing or changing catalog
+ok 87 - body byte limit applies even without Content-Length
+ok 88 - unpublished event file is denied publicly; currently published file is served
+ok 89 - security headers prohibit framing, inline scripts and objects without blocking supported media
+ok 90 - public interface omits admin and fullscreen; panel loads only via explicit admin URL
+ok 91 - history retention and audit pruning keep bounded recoverable versions
+ok 92 - catalog update and history snapshot are atomic if archival storage fails
+ok 93 - legacy IMDb references and Vimeo trailers remain editable without unsafe destinations
+ok 94 - D1 trigger-inclusive change counts report successful saves and concurrent lost writes correctly
+ok 95 - shared catalog: edit from authorized computer is visible to another anonymous screen; stale writes rejected
+ok 96 - server protects writes, roles, origin, members and revocation
+ok 97 - shared banner and QR survive movie edits; permission, validation and concurrent writes enforced
+ok 98 - remove uploaded banner stays empty after reload and a replacement is shared without changing QR or films
+ok 99 - special event persists across screens, survives edits and stops without losing catalog
+ok 100 - YouTube event is shared, validates URLs, preserves catalog and stops
+ok 101 - Reject blank names, invalid roles and invalid PINs without partial users
+ok 102 - Duplicate names ignore case and surrounding spaces, batch failure is atomic
+ok 103 - Stored credentials are salted hashes; editing without PIN retains access
+ok 104 - Wrong PIN, unknown user, inactive and deleted users cannot log in
+ok 105 - Last active administrator cannot be removed, disabled or demoted
+ok 106 - Second administrator permits removing the first; self-removal ends privileges
+ok 107 - Logout and reload retain users but not an authenticated session
+ok 108 - Invalid PIN change preserves original credential
+ok 109 - Unknown edit IDs never create users
+ok 110 - Concurrent account additions never silently overwrite another addition
+ok 111 - Storage failure preserves all prior users
+ok 112 - Every non-admin role and anonymous session is denied user management and restore
+# tests 112
+# suites 0
+# pass 112
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1686.094085

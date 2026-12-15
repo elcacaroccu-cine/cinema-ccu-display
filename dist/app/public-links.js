@@ -20,5 +20,6 @@ export function publicLink(row){
 export function renderLinks(container,items){
  const links=items.map(publicLink).filter(Boolean);
  container.hidden=!links.length;
- container.replaceChildren(...links);
+ container.textContent='';
+ for(const link of links)container.appendChild(link);
 }

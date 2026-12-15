@@ -1,0 +1,136 @@
+[
+  {
+    "engine": "WebKit",
+    "version": "26.5",
+    "profile": "iPhone 13",
+    "cases": {
+      "normal": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "no-storage": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "no-replaceChildren": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "observer-error": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "no-network": {
+        "status": "No se pudo actualizar. Conéctate a internet y pulsa Actualizar para descargar la cartelera.",
+        "films": 0,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "slow-return": {
+        "status": "Comprobando horarios en línea · Copia del 15/12/2026, 12:48 p.m. (Puebla). Los horarios pueden haber cambiado.",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      }
+    }
+  },
+  {
+    "engine": "Chromium",
+    "version": "141.0.7390.0",
+    "profile": "Pixel 5",
+    "cases": {
+      "normal": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "no-storage": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "no-replaceChildren": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "observer-error": {
+        "status": "Actualizada: 15/12/2026, 12:48 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "no-network": {
+        "status": "No se pudo actualizar. Conéctate a internet y pulsa Actualizar para descargar la cartelera.",
+        "films": 0,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "slow-return": {
+        "status": "Comprobando horarios en línea · Copia del 15/12/2026, 12:48 p.m. (Puebla). Los horarios pueden haber cambiado.",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      }
+    }
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "engine": "WebKit",
+    "version": "26.5",
+    "profile": "iPhone 13",
+    "cases": {
+      "normal": {
+        "status": "Actualizada: 15/12/26, 12:44 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "no-storage": {
+        "status": "Actualizada: 15/12/26, 12:44 p.m. · Puebla · No se pudo guardar la copia sin conexión.",
+        "films": 3,
+        "ready": true,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "no-replaceChildren": {
+        "status": "No se pudo actualizar. Los datos visibles pueden haber cambiado.",
+        "films": 3,
+        "ready": false,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "observer-error": {
+        "status": "Cargando la cartelera compartida…",
+        "films": 0,
+        "ready": false,
+        "width": [
+          390,
+          390
+        ],
+        "errors": [
+          "observador bloqueado"
+        ]
+      },
+      "no-network": {
+        "status": "No se pudo actualizar. Conéctate a internet y pulsa Actualizar para descargar la cartelera.",
+        "films": 0,
+        "ready": false,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      },
+      "slow-return": {
+        "status": "Cargando la cartelera compartida…",
+        "films": 0,
+        "ready": false,
+        "width": [
+          390,
+          390
+        ],
+        "errors": []
+      }
+    }
+  },
+  {
+    "engine": "Chromium",
+    "version": "141.0.7390.0",
+    "profile": "Pixel 5",
+    "cases": {
+      "normal": {
+        "status": "Actualizada: 15/12/26, 12:44 p.m. · Puebla",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "no-storage": {
+        "status": "Actualizada: 15/12/26, 12:45 p.m. · Puebla · No se pudo guardar la copia sin conexión.",
+        "films": 3,
+        "ready": true,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "no-replaceChildren": {
+        "status": "No se pudo actualizar. Los datos visibles pueden haber cambiado.",
+        "films": 3,
+        "ready": false,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "observer-error": {
+        "status": "Cargando la cartelera compartida…",
+        "films": 0,
+        "ready": false,
+        "width": [
+          393,
+          393
+        ],
+        "errors": [
+          "observador bloqueado"
+        ]
+      },
+      "no-network": {
+        "status": "No se pudo actualizar. Conéctate a internet y pulsa Actualizar para descargar la cartelera.",
+        "films": 0,
+        "ready": false,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      },
+      "slow-return": {
+        "status": "Cargando la cartelera compartida…",
+        "films": 0,
+        "ready": false,
+        "width": [
+          393,
+          393
+        ],
+        "errors": []
+      }
+    }
+  }
+]

@@ -47,9 +47,10 @@ async function sample(change){
   medianWorkerMs:+durations[15].toFixed(4),p95WorkerMs:+durations[29].toFixed(4)};
 }
 const handlers={};
-let paths,install;
+const paths=[];
+let install;
 runInNewContext(readFileSync('dist/app/sw.js','utf8'),{URL,self:{location:{href:base+'sw.js'},skipWaiting(){},addEventListener:(name,fn)=>handlers[name]=fn},
- caches:{open:async()=>({addAll:async items=>{paths=items}})}});
+ caches:{open:async()=>({addAll:async items=>{paths.push(...items)}})}});
 handlers.install({waitUntil:p=>install=p});
 await install;
 const shellBytes=paths.reduce((total,item)=>total+statSync('dist/app/'+(item==='./'?'index.html':item)).size,0);

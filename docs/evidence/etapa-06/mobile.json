@@ -1,0 +1,148 @@
+[
+  {
+    "name": "WebKit",
+    "device": "iPhone 13",
+    "version": "26.5",
+    "sizes": {
+      "320x568": [
+        320,
+        320,
+        44,
+        44,
+        44,
+        true
+      ],
+      "375x667": [
+        375,
+        375,
+        44,
+        44,
+        44,
+        true
+      ],
+      "390x844": [
+        390,
+        390,
+        44,
+        44,
+        44,
+        true
+      ],
+      "412x915": [
+        412,
+        412,
+        44,
+        44,
+        44,
+        true
+      ],
+      "844x390": [
+        844,
+        844,
+        44,
+        44,
+        44,
+        true
+      ],
+      "768x1024": [
+        768,
+        768,
+        44,
+        44,
+        44,
+        true
+      ]
+    },
+    "tests": [
+      "Registro, instalación y control del service worker",
+      "Anchos, controles y orientación",
+      "Facebook en dos ubicaciones y diálogo de instalación",
+      "Renta, extensiones y cierre por teclado",
+      "Búsqueda, filtros, horarios y 204 sin acceso administrativo",
+      "Recarga de #cartelera, index.html y raíz sin servidor y reconexión",
+      "Retorno simulado desde historial",
+      "Modo instalado simulado y almacenamiento denegado"
+    ],
+    "install": {
+      "scope": "/app/",
+      "caches": [
+        "cinema-ccu-app-shell-v7"
+      ],
+      "manifest": "manifest.webmanifest"
+    },
+    "jsErrors": []
+  },
+  {
+    "name": "Chromium",
+    "device": "Pixel 5",
+    "version": "141.0.7390.0",
+    "sizes": {
+      "320x568": [
+        320,
+        320,
+        44,
+        44,
+        44,
+        true
+      ],
+      "375x667": [
+        375,
+        375,
+        44,
+        44,
+        44,
+        true
+      ],
+      "390x844": [
+        390,
+        390,
+        44,
+        44,
+        44,
+        true
+      ],
+      "412x915": [
+        412,
+        412,
+        44,
+        44,
+        44,
+        true
+      ],
+      "844x390": [
+        844,
+        844,
+        44,
+        44,
+        44,
+        true
+      ],
+      "768x1024": [
+        768,
+        768,
+        44,
+        44,
+        44,
+        true
+      ]
+    },
+    "tests": [
+      "Registro, instalación y control del service worker",
+      "Anchos, controles y orientación",
+      "Facebook en dos ubicaciones y diálogo de instalación",
+      "Renta, extensiones y cierre por teclado",
+      "Búsqueda, filtros, horarios y 204 sin acceso administrativo",
+      "Recarga de #cartelera, index.html y raíz sin servidor y reconexión",
+      "Retorno simulado desde historial",
+      "Modo instalado simulado y almacenamiento denegado"
+    ],
+    "install": {
+      "scope": "/app/",
+      "caches": [
+        "cinema-ccu-app-shell-v7"
+      ],
+      "manifest": "manifest.webmanifest"
+    },
+    "jsErrors": []
+  }
+]
