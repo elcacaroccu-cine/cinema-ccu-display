@@ -325,3 +325,36 @@ Los resultados solo validan el contrato local. No se validaron autenticación de
 Los ensayos simulan dos contextos preseleccionados. No existe todavía un resolvedor multisede en el servidor público. No se probó aislamiento sobre una sola base física, API v1 real, derechos reales, carga simultánea de la red, cambio de sede en dispositivos, D1/R2 remotos ni migración productiva. Ninguna de estas pruebas cierra 02.
 
 Para retirar la entrega, cerrar el borrador sin fusionar. Si se integra en el futuro, usar una rama nueva y `git revert <commit-de-08>`, regenerar el Worker y repetir la suite anterior. El [procedimiento para una futura migración](MULTISITE_ARCHITECTURE.md) exige controles independientes de recuperación y aprobación.
+
+## 2026-12-15 · Etapa 09 · Programación en una base central
+
+**Sin publicar.** Rama `feat/etapa-09-2026-12-15`. Base del PR #9 en `7ed85edf18df7ae11d078fa98bec8b4fab115a55`. SQLite 3.54.1 en ambos ejecutables. Carpeta temporal aislada, catálogo ficticio de 08 y dos iconos del repositorio como muestras de bytes. Ninguna escritura en un servicio remoto de datos.
+
+| Prueba local | Node 22.24.0 | Node 24.24.0 |
+| --- | --- | --- |
+| Regresión de la base antes de editar | 132/132 | 132/132 |
+| Regresión final con 16 casos nuevos | [148/148](evidence/etapa-09/node22.txt) | [148/148](evidence/etapa-09/node24.txt) |
+| Duración de la suite final | 1 186,29 ms | 1 202,12 ms |
+| Muestra SQLite | [140 KiB](evidence/etapa-09/central22.json) | [140 KiB](evidence/etapa-09/central24.json) |
+| Worker histórico estable, mediana y p95 locales | [0,1265 y 0,5651 ms](evidence/etapa-09/performance22.json) | [0,1309 y 0,4448 ms](evidence/etapa-09/performance24.json) |
+| Reversión de código y prueba en otra copia | Sin ejecutar | 132/132 |
+
+Ejecutar desde la raíz con cada versión de Node. La prueba específica se desarrolló en tandas de 9, 15 y 16 casos con Node 24. Las dos regresiones finales incluyen todos los casos. Cero fallos, cancelados u omitidos en las suites finales.
+
+```sh
+node --check scripts/central/store.mjs
+node scripts/central/rehearse.mjs
+node --test --test-reporter=tap tests/central.test.mjs
+node --test --test-reporter=tap tests/*.test.mjs
+sha256sum dist/server/index.js
+node scripts/build-worker.mjs
+sha256sum dist/server/index.js
+node scripts/ops/measure-performance.mjs
+```
+
+- Integridad correcta y cero infracciones de claves externas. `cmp` confirmó que coincidieron ambas salidas JSON del ensayo. Se eliminaron las ordenaciones temporales observadas en el primer plan diario al añadir `program_id` al índice `schedule`. La comprobación automatizada exige el índice y ausencia de árbol temporal en esta muestra.
+- Casos cubiertos en [central.test.mjs](../tests/central.test.mjs) con salas y programas que repiten IDs en dos sedes. Se probaron referencias cruzadas, homónimos y referencias duplicadas, revisiones editoriales fijadas y aceptación explícita, permisos distintos para el mismo actor, revocación, dos conexiones secuenciales con revisión obsoleta, reintentos y conflictos. Se compararon los agrupadores de lobby y PWA, los precios, las horas, las exclusiones y el cambio de día. Se probaron solapamientos entre días, huecos y repeticiones de hora, cinco horarios, movimiento y cancelación con ID estable.
+- Recuperación selectiva de programación e imagen ausente. Permanecieron la revocación posterior y el historial, y la otra sede conservó datos, archivos e historial. La restauración rechazó otra sede, manifiesto alterado y medios ausentes o corruptos. Un fallo local de inserción inducido después del borrado dejó ambas carteleras intactas tras la reversión SQL.
+- El SHA-256 del Worker coincidió con la base en las cuatro comprobaciones finales y en la reversión, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c`. El ensayo de rendimiento mide el Worker anterior con 31 consultas, 7 841 bytes de cuerpos sin cambios y 15 682 con una edición. No mide la nueva base, latencia de red ni una instalación de producción.
+- Para probar el retroceso se exportó el árbol con el código y los casos nuevos mediante `git archive`, se aplicó `git apply --reverse` al parche de esos cuatro archivos y se repitieron la compilación y la regresión bajo Node 24. No se tocó la rama base. [Procedimiento y límites](CENTRAL_DATABASE.md).
+- Node 22 emitió avisos experimentales de SQLite y del agente de entorno HTTP. No se midieron carga concurrente de red, facturación real, restauración integral D1/R2, navegadores, dispositivos físicos, accesibilidad de interfaz ni despliegue. No cambió la interfaz. La etapa 02 continúa abierta.

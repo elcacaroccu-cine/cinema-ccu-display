@@ -152,3 +152,18 @@ MUL-01–06 guían el contrato de arquitectura y la comprobación con datos fict
 | MUL-06 | Dos fechas locales para el mismo instante. Criterios de foco, identificación y compatibilidad | Validación física, lector de pantalla, configuración local y cambio de sede en red intermitente |
 
 Un programa compartirá la referencia de la obra y conservará precio, sala, horarios y vigencia locales. El contrato de futuras funciones para CINEMA NEXUS requiere IDs estables, cambios versionados, cancelaciones y recuperación por cursor. No hay integración ni venta habilitada.
+
+## Etapa 09 · Criterios de la base central en aislamiento
+
+MUL-01–06. Comprobar en una misma base el catálogo compartido, la programación local, claves de sede, roles de prueba, archivos externos, historial, revisiones, restauración selectiva y cambio de día. Conservar la operación histórica y hacer explícitas las limitaciones de integración. [Plan, dependencias y reversión](CENTRAL_DATABASE.md).
+
+| ID | Evidencia de 09 en SQLite local | Pendiente |
+| --- | --- | --- |
+| MUL-01 | Una obra, dos ediciones, aceptación editorial por programa, claves compuestas, salas y horarios independientes | Gestión editorial completa y política de identidad externa |
+| MUL-02 | Permiso local antes de cada edición, bitácora, claves de reintento, archivos separados y restauración selectiva | Autenticación real, permisos centrales y validación de API |
+| MUL-03 | Proyección diaria contrastada con agrupadores existentes de lobby y PWA | Activar cada vista por sede e integrar administración e identidad |
+| MUL-04 | Base vacía protegida, IDs estables y reversión local. Copia por sede con manifiesto registrado | Migración, respaldo independiente y recuperación de operación |
+| MUL-05 | 143 360 bytes en la muestra sin imágenes. Consulta diaria indexada y conflicto de revisión comprobado | Capacidad, contención y costes en infraestructura representativa |
+| MUL-06 | Hora de México y Hermosillo, detección de huecos y repeticiones en cambios de hora | Confirmar configuración de cada sede y validar dispositivos reales |
+
+Ver [pruebas de la etapa](TESTS.md). El modelo cubre la programación ficticia. La interfaz y el servicio anterior se mantienen sin migraciones.
