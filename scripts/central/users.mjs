@@ -9,6 +9,8 @@ import {InputError} from '../../worker/security.js';
 import {serveLocal} from '../ops/local-access.mjs';
 import {accessStore} from './access.mjs';
 import {populate,scenario} from './rehearse.mjs';
+import {venueStore} from './venues.mjs';
+import {venuePanel} from './venues-view.mjs';
 import {check} from './store.mjs';
 
 export const directory={
@@ -19,16 +21,17 @@ const names={add:'Alta',role:'Cambio de rol',enable:'Reactivación',suspend:'Sus
 const css=readFileSync(new URL('./users.css',import.meta.url),'utf8');
 const html=(body,status=200)=>new Response(`<!doctype html><html lang="es"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Usuarios por sede · Cinema CCU</title><link rel="stylesheet" href="/users.css"></head>
+ <title>Gestión de sedes y usuarios · Cinema CCU</title><link rel="stylesheet" href="/users.css"></head>
  <body><header><strong>Cinema CCU</strong><span>Ensayo local · Datos ficticios</span></header><main>${body}</main></body></html>`,
  {status,headers:{'content-type':'text/html; charset=utf-8'}});
 const targetInput='<label>Identificador de prueba<input required name="target" maxlength="150" pattern="[A-Za-z0-9_\\-]+" autocomplete="off" placeholder="Ej. apoyo"></label>';
 const selectRole=selected=>`<label>Rol<select name="role">${roles.map(role=>`<option${role===selected?' selected':''}>${esc(role)}</option>`).join('')}</select></label>`;
-function panel(view,actor){
- const path='/sede/'+view.venue;
- const form=(label,inner)=>`<form method="post" action="${path}" aria-label="${esc(label)}">
+function forms(path,view){
+ return (label,inner)=>`<form method="post" action="${path}" aria-label="${esc(label)}">
   <input type="hidden" name="revision" value="${view.revision}">
   <input type="hidden" name="requestId" value="${randomUUID()}">${inner}</form>`;
+}
+function panel(view,actor,form){
  const remove='<label class="confirm"><input required type="checkbox" name="confirm" value="yes"> Confirmo la baja en esta sede</label><button class="danger" name="action" value="remove">Retirar acceso</button>';
  if(!view.local)return `<h2>Responsables de sede</h2><p>Indica la identidad de prueba. Coordinación no puede consultar el padrón local.</p>
   ${form('Designar responsable',targetInput+'<input type="hidden" name="role" value="Administrador"><button name="action" value="add">Designar responsable</button>')}
@@ -52,38 +55,47 @@ export async function startUsers(){
  try{
   populate(db,null);
   const access=accessStore(db,directory);
+  const settings=venueStore(db,directory);
   const receipts=new Map();
   const server=await serveLocal(directory.principals,async(actor,req)=>{
    const url=new URL(req.url),path=url.pathname;
    if(path==='/users.css'&&req.method==='GET')return new Response(css,{headers:{'content-type':'text/css'}});
    try{
     const venues=access.places(actor);
+    const coordinator=directory.coordinators.includes(actor);
+    const network=path==='/sedes'&&coordinator;
+    const site=venues.find(v=>path==='/sedes/'+v.venueId&&v.manage);
+    const editing=network||Boolean(site),scope=site?.venueId??'';
     const venue=venues.find(v=>path==='/sede/'+v.venueId&&v.manage);
-    check(venue||path==='/'&&req.method==='GET','Esta sede no está disponible para tu cuenta.',403);
+    check(editing||venue||path==='/'&&req.method==='GET','Esta sede no está disponible para tu cuenta.',403);
     if(req.method==='POST'){
      const form=await req.formData();
      for(const key of form.keys())check(form.getAll(key).length===1,'Campo repetido.');
      const command=Object.fromEntries(form);
-     if(command.action==='remove'){
+     if(!editing&&command.action==='remove'){
       check(command.confirm==='yes','Confirma la baja antes de continuar.');
       delete command.confirm;
      }
      check(/^(0|[1-9][0-9]*)$/.test(command.revision),'Revisión no válida.');
      command.revision=Number(command.revision);
-     const saved=access.change(venue.venueId,actor,command);
+     const saved=editing?settings.change(actor,scope,command):access.change(venue.venueId,actor,command);
      const receipt=randomUUID();
      receipts.set(actor,{path,receipt,revision:saved.revision});
      return new Response(null,{status:303,headers:{Location:path+'?guardado='+receipt}});
     }
     const links=venues.map(v=>v.manage?`<a href="/sede/${v.venueId}" ${v===venue?'aria-current="page"':''}>${esc(v.name)}</a>`:
       `<span>${esc(v.name)} · ${esc(v.role)}</span>`).join('');
-    const view=venue?access.list(venue.venueId,actor):null;
+    const view=editing?settings.view(actor,scope):venue?access.list(venue.venueId,actor):null;
     const last=receipts.get(actor);
     const confirmed=last&&last.path===path&&last.receipt===url.searchParams.get('guardado')&&view?.revision===last.revision;
     if(confirmed)receipts.delete(actor);
-    return html(`<p>Sesión de prueba · ${esc(actor)}</p><h1>Usuarios por sede</h1>
+    const intro=`<p>Sesión de prueba · ${esc(actor)}</p>`;
+    if(editing)return html(intro+(confirmed?'<p role="status">Cambios guardados en el ensayo.</p>':'')+
+     venuePanel(view,forms(path,view),coordinator));
+    return html(intro+`<h1>Usuarios por sede</h1>
+     ${coordinator?'<a href="/sedes">Cineclubes y sedes</a>':''}
      <nav aria-label="Sedes">${links||'Sin sedes asignadas.'}</nav>
-     ${view?`<h2>${esc(venue.name)}</h2>${confirmed?'<p role="status">Cambio guardado en esta sede de prueba.</p>':''}${panel(view,actor)}`:
+     ${view?`<h2>${esc(venue.name)}</h2>${confirmed?'<p role="status">Cambio guardado en esta sede de prueba.</p>':''}<a href="/sedes/${venue.venueId}">Datos de la sede y salas</a>${panel(view,actor,forms(path,view))}`:
       '<p>Solo quienes administran una sede pueden gestionar sus accesos.</p>'}`);
    }catch(error){
     if(!(error instanceof InputError))throw error;

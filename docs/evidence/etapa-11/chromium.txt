@@ -1,0 +1,4 @@
+Chromium 141.0.7390.0 1280x840 registro y navegación con teclado OK
+320x800 y 375x840 salas alta, pausa, reactivación y consulta cruzada OK
+sede ajena 403 OK
+Alta, suspensión y reactivación en formulario 10 OK

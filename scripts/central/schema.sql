@@ -40,6 +40,8 @@ CREATE TABLE rooms (
  venue_id TEXT NOT NULL REFERENCES venues,
  room_id TEXT NOT NULL,
  name TEXT NOT NULL,
+ capacity INTEGER CHECK(capacity BETWEEN 1 AND 100000),
+ enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1)),
  PRIMARY KEY(venue_id,room_id),
  UNIQUE(venue_id,name)
 ) STRICT;
@@ -111,4 +113,30 @@ CREATE TABLE snapshots (
  digest TEXT NOT NULL,
  created_by TEXT NOT NULL,
  PRIMARY KEY(venue_id,backup_id)
+) STRICT;
+
+-- Only the disposable central database has these settings.
+CREATE TABLE clubs (
+ club_id TEXT PRIMARY KEY,
+ name TEXT NOT NULL,
+ normalized TEXT NOT NULL UNIQUE
+) STRICT;
+CREATE TABLE venue_profiles (
+ venue_id TEXT PRIMARY KEY REFERENCES venues,
+ club_id TEXT NOT NULL REFERENCES clubs,
+ alias TEXT NOT NULL UNIQUE,
+ address TEXT NOT NULL
+) STRICT;
+CREATE INDEX club_venues ON venue_profiles(club_id);
+CREATE TABLE venue_log (
+ scope TEXT NOT NULL,
+ revision INTEGER NOT NULL CHECK(revision>0),
+ venue_id TEXT NOT NULL REFERENCES venues,
+ actor TEXT NOT NULL,
+ request_id TEXT NOT NULL,
+ fingerprint TEXT NOT NULL,
+ action TEXT NOT NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(scope,revision),
+ UNIQUE(actor,request_id)
 ) STRICT;

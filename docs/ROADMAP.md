@@ -34,7 +34,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | [Diseño y nueve ensayos aislados](MULTISITE_ARCHITECTURE.md) · sin publicación |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | [Ensayo local](CENTRAL_DATABASE.md) · sin publicación |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | [Panel y permisos en ensayo local](USER_ACCESS.md) · sin publicación |
-| 11 | Gestor de sedes — crear cineclubes | 3 Implementación | Pendiente |
+| 11 | Gestor de sedes — crear cineclubes | 3 Implementación | [Gestor local de cineclubes, sedes y salas](VENUES.md) · En revisión, sin publicar |
 | 12 | Generador de páginas — carteleras automáticas | 3 Implementación | Pendiente |
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | Pendiente |
 | 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | Pendiente |
@@ -133,3 +133,7 @@ La etapa 02 sigue abierta. Protección de ramas verificada el 16 de diciembre. T
 ## Etapa 02 · 16 de diciembre de 2026 · Recuperación
 
 Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta la confirmación de custodia física y sigue bloqueada la publicación. Los estados de las entradas anteriores son históricos. [Pruebas, límites y reversión](RECOVERY_RUN.md).
+
+## Etapa 11 · 16 de diciembre de 2026
+
+**Sin publicar.** Sobre el PR #13, macroetapa 3. [Gestor de sedes](VENUES.md) comprobado en el entorno de ensayo. Se conserva la agenda 00–20 y se detiene el trabajo antes de 12. La autorización de recuperación del corte 153 no incluye desplegar esta rama.

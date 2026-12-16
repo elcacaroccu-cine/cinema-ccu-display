@@ -129,3 +129,7 @@ Archivos de implementación en `scripts/central` y `scripts/ops/local-access.mjs
 ## Etapa 02 · 16 de diciembre de 2026 · Recuperación
 
 Herramientas aisladas de exportación y recuperación. Se retiró el acceso temporal del servidor en Sites 26, con el mismo archivo publicado que la versión 24. Sin integración del exportador al Worker ordinario. [Pruebas, límites y reversión](RECOVERY_RUN.md).
+
+## Etapa 11 · 16 de diciembre de 2026
+
+**Sin publicar.** Rama `feat/etapa-11-2026-12-16` sobre c3ce2ec. [Gestor de cineclubes y salas](VENUES.md) en scripts/central (esquema, store, venues, venues-view y users). Corrección del envío de formularios en scripts/ops/local-access.mjs. Pruebas de datos, HTTP y navegador en tests/venues.test.mjs y tests/venues-browser.py. Actualizados documentos de seguimiento y evidencias. Sin cambios en la aplicación publicada, usuarios reales ni workflows.

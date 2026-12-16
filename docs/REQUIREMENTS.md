@@ -185,3 +185,7 @@ HIS-10–16, HIS-19 y MUL-04. Protección efectiva comprobada para main y las do
 ## Etapa 02 · 16 de diciembre de 2026 · Recuperación
 
 HIS-10–16, HIS-19 y MUL-04. Recuperación lógica de las cuatro tablas y siete objetos. Se verificó la identidad del propietario en un sitio privado independiente. Exigir custodia confirmada y nueva validación antes de publicar. [Pruebas, límites y reversión](RECOVERY_RUN.md).
+
+## Etapa 11 · 16 de diciembre de 2026
+
+MUL-01–06, HIS-13 y HIS-14. Alta transaccional de cineclub, varias sedes por cineclub, dirección, alias y zona estable por sede. Administración inicial y permisos locales comprobados por identidad. Salas independientes con aforo y disponibilidad. Revisión de formularios separada de roles y de programación. Sin acceso entre sedes por compartir cineclub. Persistencia, migración y directorio institucional pendientes. [Alcance](VENUES.md).
