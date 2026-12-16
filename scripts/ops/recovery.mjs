@@ -66,6 +66,13 @@ export function validateSnapshot(s){
  }
  return {complete,counts:Object.fromEntries(Object.keys(columns).map(t=>[t,s.tables[t].length])),media:s.media.length};
 }
+function checkMediaInventory(snapshot,files){
+ const hashes=new Map(files.map(f=>[f.path,f]));
+ for(const m of snapshot.media){
+  const expected=hashes.get(m.file);
+  if((m.sha256!==undefined||m.size!==undefined)&&(m.sha256!==expected.sha256||m.size!==expected.bytes))fail('El inventario de origen no coincide con los bytes.');
+ }
+}
 export function createBackup(input,output){
  input=resolve(input);if(lstatSync(input).isSymbolicLink())fail('Entrada simbólica no permitida.');
  output=outsideProject(output);if(existsSync(output))fail('El destino ya existe.');
@@ -73,6 +80,7 @@ export function createBackup(input,output){
  const expected=['snapshot.json',...snapshot.media.map(m=>m.file)].sort();
  const actual=filesIn(input).sort();if(JSON.stringify(actual)!==JSON.stringify(expected))fail('La entrada contiene archivos no inventariados o faltantes.');
  const manifest={format:'cinema-ccu-backup-v1',createdAt:new Date().toISOString(),complete:summary.complete,coverage:snapshot.coverage,gaps:snapshot.gaps,source:snapshot.source,schema:schemaHashes(),files:expected.map(path=>{const b=readFileSync(join(input,path));return {path,bytes:b.length,sha256:sha256(b)}})};
+ checkMediaInventory(snapshot,manifest.files);
  mkdirSync(output,{mode:0o700});
  for(const f of manifest.files){const target=join(output,f.path);mkdirSync(dirname(target),{recursive:true,mode:0o700});writeFileSync(target,readFileSync(join(input,f.path)),{flag:'wx',mode:0o600});}
  writeFileSync(join(output,'manifest.json'),JSON.stringify(manifest,null,2)+'\n',{flag:'wx',mode:0o600});
@@ -93,6 +101,7 @@ export function verifyBackup(directory,{requireComplete=false}={}){
  if(manifest.complete!==summary.complete||JSON.stringify(manifest.coverage)!==JSON.stringify(snapshot.coverage)||JSON.stringify(manifest.gaps)!==JSON.stringify(snapshot.gaps))fail('Alcance inconsistente.');
  const expected=['snapshot.json',...snapshot.media.map(m=>m.file)].sort();
  if(JSON.stringify([...seen].filter(x=>x!=='manifest.json').sort())!==JSON.stringify(expected))fail('Medios o snapshot fuera del inventario.');
+ checkMediaInventory(snapshot,manifest.files);
  if(JSON.stringify(manifest.schema)!==JSON.stringify(schemaHashes()))fail('El esquema local no coincide con el respaldo.');
  if(requireComplete&&!summary.complete)fail('Respaldo parcial: restauración rechazada por defecto.');
  return {manifest,snapshot,summary};
@@ -117,8 +126,12 @@ export function restoreLocal(backup,destination,{allowPartial=false}={}){
    if(JSON.stringify(canonical(restored))!==JSON.stringify(canonical(rows)))fail('Contenido restaurado no coincide: '+table);
   }
  }finally{sql.close()}
- for(const m of verified.snapshot.media){const f=join(target,m.file);mkdirSync(dirname(f),{recursive:true,mode:0o700});copyFileSync(join(backup,m.file),f);if(sha256(readFileSync(f))!==sha256(readFileSync(join(backup,m.file))))fail('Medio restaurado no coincide.');}
- const report={format:'cinema-ccu-local-restore-v1',completedAt:new Date().toISOString(),complete:verified.summary.complete,scope:verified.manifest.coverage,counts:verified.summary.counts,media:verified.summary.media,integrity:'ok',network:'none',source:verified.manifest.source};
+ const hashes=new Map(verified.manifest.files.map(f=>[f.path,f.sha256]));
+ for(const m of verified.snapshot.media){const f=join(target,m.file);mkdirSync(dirname(f),{recursive:true,mode:0o700});copyFileSync(join(backup,m.file),f);if(sha256(readFileSync(f))!==hashes.get(m.file))fail('Medio restaurado no coincide.');}
+ const inventory=JSON.stringify(verified.snapshot.media);
+ writeFileSync(join(target,'media-inventory.json'),inventory,{flag:'wx',mode:0o600});
+ if(readFileSync(join(target,'media-inventory.json'),'utf8')!==inventory)fail('Inventario restaurado incorrecto.');
+ const report={inventorySha256:sha256(inventory),format:'cinema-ccu-local-restore-v1',completedAt:new Date().toISOString(),complete:verified.summary.complete,scope:verified.manifest.coverage,counts:verified.summary.counts,media:verified.summary.media,integrity:'ok',network:'none',source:verified.manifest.source};
  writeFileSync(join(target,'restore-report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});
  unlinkSync(join(target,'RESTORE_INCOMPLETE'));
  return report;

@@ -95,3 +95,28 @@ La autorización posterior permite conciliar y probar etapa 03 **solo con fixtur
 El modo nuevo `fixture:true` crea otra base en memoria; `fixtureAdmin:true` solo funciona acompañado de ese modo. Combinarlo con `restoredDirectory`, o exponer un respaldo en todas las interfaces, es rechazado y probado. No se añaden rutas de identidad sintética al Worker ni acceso a servicios reales. El preview gestionado puede exponer exclusivamente fixtures desechables para probar navegador. Este modo no es staging autenticado.
 
 No se repitieron exportaciones fallidas ni se alteraron/copiaron datos reales en etapa 03. Siguen pendientes **exportación integral D1/R2, restauración integral verificada, protección efectiva de ramas y staging autenticado**. El gate en workflow de la candidata no resuelve las protecciones remotas de main. Véanse [RECONCILIATION.md](RECONCILIATION.md) y [TESTS.md](TESTS.md).
+
+## Reanudación del 16 de diciembre de 2026 · plan previo
+
+**Sin publicación.** Partir de `a88c780` del PR #10 en `ops/etapa-02-recuperacion-2026-12-16`. Preservar HIS-10–16, HIS-19 y MUL-04. Recobrar por separado el código de main y la versión 24 de Sites. Descargar solo código versionado, nunca secretos del proveedor. Comprobar restauración en carpetas limpias con manifiestos. No modificar ni sincronizar las dos fuentes.
+
+Ampliar la recuperación existente para conservar los metadatos de medios y comprobar tamaño y SHA-256 declarados al importar. Probar con datos sintéticos una restauración y el acceso autenticado por HTTP local a las operaciones del Worker. Mantener el sandbox de restauraciones privadas en modo de solo lectura. Evitar cabeceras de identidad del cliente, exposición de red y credenciales persistentes. Dependencias limitadas a Node, Git, Python y SQLite ya instalados. Sin nuevos servicios ni cargos.
+
+Ante un fallo, conservar archivos originales y el bloqueo de publicación. Descartar la prueba en su propio directorio o revertir el commit en una rama independiente. Ninguna operación productiva de escritura forma parte del ensayo.
+
+### Resultado del 16 de diciembre · cierre parcial
+
+| Control | Evidencia | Estado |
+| --- | --- | --- |
+| Protección del código | [Lectura de GitHub](evidence/etapa-02b/github.json). Los tres indicadores `protected` pasaron de falso a verdadero sin modificar los commits. | Activa |
+| Copia independiente de fuentes | Archivo privado `Cinema_CCU_Codigo_2026-12-16.zip`, 9 113 300 bytes, SHA-256 `51d6695839b58baf1d56075f5b7dc95822da0ddc812f223cc969c773de86fdc1` | Recuperada y reconstruida en limpio |
+| Datos reales D1 y R2 | El conector ofrece páginas de filas con posibles recortes. No hay operación de exportación integral ni inventario de objetos. Solo se localizaron copias parciales del día 12. | Pendiente |
+| Recuperación y autenticación | Datos ficticios, restauración SQLite, objetos en memoria y HTTP local con credenciales efímeras | Falta ensayo del proveedor |
+
+GitHub aplica la [regla de main](https://github.com/elcacaroccu-cine/cinema-ccu-display/settings/rules/29728507) sin excepciones de actor. Exige PR y conversaciones resueltas, impide borrado y actualización forzada. Cero aprobaciones externas obligatorias para no depender de un segundo mantenedor. Sigue siendo posible fusionar desde una cuenta autorizada. La [regla de respaldos](https://github.com/elcacaroccu-cine/cinema-ccu-display/settings/rules/29728566) bloquea actualizaciones, eliminación y cambios forzados en las dos ramas históricas exactas. No cubre ramas futuras. Ninguna prueba escribió sobre ramas protegidas. Las reglas son independientes de Git. Revertir el parche no las retira. Para revertir la configuración con autorización, abrir cada enlace, cambiar la aplicación a deshabilitada y verificar las ramas. No se recomienda desproteger las copias.
+
+**Origen de las copias.** `git archive` por separado de GitHub `bd40330566f3cd1aa742194c357d9d75d435eb88` y Sites versión 24 `f63a5660ebbe738245bb15fc6f45e517c26bf4e4` con última publicación informada como exitosa. Los árboles de 74 y 91 archivos son distintos. El ZIP contiene ambos, instrucciones y sumas, sin historial Git, datos operativos ni secretos de autenticación del proveedor. La rama histórica de Sites corresponde a la versión 23 y permanece intacta.
+
+**Qué hace falta para recuperar datos de operación.** Solicitar al titular de la plataforma una exportación coherente y privada de las cuatro tablas, incluidos los campos completos de catálogo e historial, junto al listado paginado de todos los objetos R2, bytes, tamaño, SHA-256, tipo y metadatos. Confirmar identidad de origen, corte, conteos y consistencia. Conservar originales sin alterarlos y sin subirlos a Git. Convertir la copia de trabajo al contrato `snapshot.json` anterior. `size` y `sha256` son opcionales por compatibilidad, pero si se declara uno se exigen ambos y se comparan al empaquetar y verificar. `media-inventory.json` conserva los metadatos declarados al restaurar. La herramienta no prueba que un listado esté completo solo por llevar hashes.
+
+Ejecutar `pack`, `verify` y `restore-local` sin admitir parciales. Contrastar conteos, contenido, historial y objetos con la exportación. Para cerrar 02 falta además un entorno independiente del proveedor con identidad real de prueba y recursos D1/R2 propios. Verificar denegación anónima, roles, revocación, consulta, publicación ficticia, medios y recuperación. No compartir datos reales con el laboratorio de roles, ni agregar accesos de respaldo al Worker público.

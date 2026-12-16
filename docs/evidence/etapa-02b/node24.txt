@@ -1,0 +1,11 @@
+ok 109 - 02 · Inventory preserves declared object metadata and rejects wrong size or hash before packing
+ok 110 - 02 · Restored fixture requires authentication and rechecks membership after suspension
+ok 111 - 02 · Restored media is served to the local administrator only and credentials expire on restart
+# tests 151
+# suites 0
+# pass 151
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1330.893455
