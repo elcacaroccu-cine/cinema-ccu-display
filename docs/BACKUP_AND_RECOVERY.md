@@ -1,5 +1,7 @@
 # Etapa 02 — respaldo y entorno aislado
 
+> Estado vigente al 16 de diciembre de 2026 en [Recuperación del corte 153](RECOVERY_RUN.md). Los apartados anteriores en el tiempo describen los intentos históricos.
+
 Fecha: 2026-12-12, America/Mexico_City. Rama `ops/etapa-02-respaldo-2026-12-12`, sobre auditoría PR #2 (`bdfef5a`). Objetivo autorizado: proteger la operación y preparar desarrollo aislado. No fusionar, desplegar, modificar datos remotos o iniciar etapa 03.
 
 ## Plan y riesgos registrados antes de implementar herramientas

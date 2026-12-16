@@ -383,3 +383,9 @@ node scripts/ops/measure-performance.mjs
 La demostración `Cinema_CCU_Usuarios_Demo_10.zip` tiene SHA-256 `c45b01da869f7332e1587f488a41b22d5ae143e9c82ba0531c5258d1204ffb17`. El paquete no contiene la base de operación, paquetes instalados ni credenciales.
 
 Las pruebas cubren altas, cambios de rol, suspensión, reactivación, retiro confirmado, accesos simultáneos en dos sedes, pérdida inmediata de permisos en la siguiente operación, protección contra cambios propios, último administrador, separación de coordinación, rechazo de formularios obsoletos y repetidos, fallo de registro y recuperación del catálogo sin reactivar cuentas. Dos conexiones actuaron secuencialmente. Se comprobó por HTTP el HTML servido, etiquetas, estilo de foco, origen, autenticación y caché. No hubo prueba visual en navegador, teclado, lector de pantalla, Windows, dispositivos reales, autenticación del proveedor o carga concurrente. No se inició 11.
+
+## Etapa 02 · 16 de diciembre de 2026 · Recuperación
+
+Base e13e4f2. Node 22.24.0 y 24.24.0, `node --test --test-reporter=tap tests/*.test.mjs`, 166/166 en cada ejecución. Incluye acceso denegado, corrupción, cambios durante el corte, objeto huérfano y restauración SQLite ficticia. Worker Sites original, temporal y retirado, 68/68 en cada corrida local Node 24. Dos intentos reales abortados por 404 y un corte verificado en Chrome. No se verificó el disco, una segunda identidad del proveedor ni recuperación real sobre D1 de producción. [Pruebas, límites y reversión](RECOVERY_RUN.md).
+
+Evidencia [Node 22](evidence/etapa-02c/node22.txt) y [Node 24](evidence/etapa-02c/node24.txt). Parche inverso en copia desechable sobre el árbol probado, reconstrucción y 162/162 en Node 24. Mismo SHA-256 del Worker de la candidata antes y después de la reversión (9e138db2…).

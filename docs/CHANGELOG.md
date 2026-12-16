@@ -125,3 +125,7 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 **Sin publicar.** Rama `feat/etapa-10-2026-12-16` sobre `fcec21d`. Panel local de administración de miembros y registro de cambios por sede. Reutiliza roles, validación del permiso local y autenticación de ensayo. Los formularios aceptan UTF-8 y solo confirman operaciones guardadas. Sin cambios en dist, Worker, D1, R2, usuarios reales o despliegues.
 
 Archivos de implementación en `scripts/central` y `scripts/ops/local-access.mjs`. Pruebas en `tests/access.test.mjs` y evidencias en `docs/evidence/etapa-10`. Actualizados los cuatro documentos de seguimiento y [guía del panel](USER_ACCESS.md).
+
+## Etapa 02 · 16 de diciembre de 2026 · Recuperación
+
+Herramientas aisladas de exportación y recuperación. Se retiró el acceso temporal del servidor en Sites 26, con el mismo archivo publicado que la versión 24. Sin integración del exportador al Worker ordinario. [Pruebas, límites y reversión](RECOVERY_RUN.md).
