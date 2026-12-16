@@ -119,3 +119,9 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 ## 2026-12-16 · Reanudación de la etapa 02
 
 **Sin publicar.** Activadas y verificadas dos reglas de protección sobre tres ramas. Recuperadas fuentes independientes de GitHub y Sites 24. En `scripts/ops` se conserva el inventario de medios y se añade un entorno autenticado de prueba con credenciales aleatorias, solo en loopback. Se reutiliza el adaptador de `tests/support.mjs`. Nuevos casos en `tests/recovery.test.mjs`. La recuperación auténtica de D1/R2 y el staging del proveedor siguen pendientes. [Límites y reversión](BACKUP_AND_RECOVERY.md).
+
+## 2026-12-16 · Etapa 10 · Usuarios y permisos por sede
+
+**Sin publicar.** Rama `feat/etapa-10-2026-12-16` sobre `fcec21d`. Panel local de administración de miembros y registro de cambios por sede. Reutiliza roles, validación del permiso local y autenticación de ensayo. Los formularios aceptan UTF-8 y solo confirman operaciones guardadas. Sin cambios en dist, Worker, D1, R2, usuarios reales o despliegues.
+
+Archivos de implementación en `scripts/central` y `scripts/ops/local-access.mjs`. Pruebas en `tests/access.test.mjs` y evidencias en `docs/evidence/etapa-10`. Actualizados los cuatro documentos de seguimiento y [guía del panel](USER_ACCESS.md).

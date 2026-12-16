@@ -2,7 +2,7 @@
 import {createServer} from 'node:http';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 
-export async function serveLocal(principals,handler){
+export async function serveLocal(principals,handler,{forms=false}={}){
  const accounts=principals.map(name=>{
   const password=randomBytes(24).toString('base64url');
   return {name,password,authorization:'Basic '+Buffer.from(name+':'+password).toString('base64')};
@@ -28,14 +28,20 @@ export async function serveLocal(principals,handler){
    const headers=new Headers(),chunks=[];
    if(req.method==='POST'){
     if(origin!==url)return end(403);
-    if(!/^application\/json(?:;\s*charset=utf-8)?$/i.test(req.headers['content-type']||''))return end(415);
-    headers.set('Content-Type','application/json');
+    const type=req.headers['content-type']||'';
+    if(forms?!/^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(type):!/^application\/json(?:;\s*charset=utf-8)?$/i.test(type))return end(415);
+    headers.set('Content-Type',type);
     headers.set('Origin',url);
     let size=0;
     for await(const c of req){size+=c.length;if(size>4096)return end(413);chunks.push(c)}
    }
    const request=new Request(new URL(req.url,url),{method:req.method,headers,body:req.method==='POST'?Buffer.concat(chunks):undefined});
    const result=await handler(account.name,request);
+   if(result.status===303){
+    const link=new URL(result.headers.get('Location'),url);
+    if(link.origin!==url)return end(403);
+    res.setHeader('Location',link.href);
+   }
    res.setHeader('Content-Type',result.headers.get('Content-Type')||'application/octet-stream');
    end(result.status,Buffer.from(await result.arrayBuffer()));
   }catch{end(500)}

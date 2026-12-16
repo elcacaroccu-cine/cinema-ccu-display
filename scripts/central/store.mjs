@@ -7,14 +7,14 @@ import {imageTypes,mediaSignature,InputError} from '../../worker/security.js';
 import {maxImageBytes} from '../../dist/app/branding.js';
 import {sha256} from '../ops/recovery.mjs';
 
-function check(ok,message,status=400){
+export function check(ok,message,status=400){
  if(!ok)throw new InputError(message,status);
 }
-function id(value){
+export function id(value){
  check(typeof value==='string'&&/^[a-zA-Z0-9_-]{1,150}$/.test(value),'Identificador inválido.');
  return value;
 }
-function atomic(db,fn,write=true){
+export function atomic(db,fn,write=true){
  db.exec(write?'BEGIN IMMEDIATE':'BEGIN');
  try{
   const result=fn();
@@ -27,7 +27,7 @@ function atomic(db,fn,write=true){
   throw error;
  }
 }
-function enableKeys(db){
+export function enableKeys(db){
  db.exec('PRAGMA foreign_keys=ON');
  check(db.prepare('PRAGMA foreign_keys').get().foreign_keys===1,'Claves externas inactivas.');
 }
@@ -136,6 +136,11 @@ export const dayQuery=`SELECT p.program_id AS id,p.film_id AS filmId,p.film_revi
 const content=['assets','programs','screenings'];
 const entryHash=value=>sha256(JSON.stringify(value));
 
+export function localRole(db,venue,actor){
+ return db.prepare('SELECT role FROM memberships WHERE venue_id=? AND principal=? AND active=1')
+  .get(id(venue),id(actor))?.role;
+}
+
 export function centralStore(db,mediaRoot){
  enableKeys(db);
  check(db.prepare('SELECT version FROM central_meta').get()?.version===1,'Esquema incompatible.');
@@ -145,8 +150,8 @@ export function centralStore(db,mediaRoot){
   return value;
  };
  function permit(venue,actor,programming=false){
-  const row=db.prepare('SELECT role FROM memberships WHERE venue_id=? AND principal=? AND active=1').get(id(venue),id(actor));
-  check(row?.role==='Administrador'||programming&&row?.role==='Programación','Sin permiso local.',403);
+  const role=localRole(db,venue,actor);
+  check(role==='Administrador'||programming&&role==='Programación','Sin permiso local.',403);
  }
  function edit(ctx,action,body,operation){
   const {venueId,principal,revision,requestId}=ctx;

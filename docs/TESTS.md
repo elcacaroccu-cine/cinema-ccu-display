@@ -366,3 +366,20 @@ node scripts/ops/measure-performance.mjs
 - El primer intento de abrir el código de Sites falló en un directorio con otro repositorio. En una carpeta vacía con el certificado de confianza del entorno se recuperó el commit de la versión 24. `python -m zipfile -e` en una carpeta nueva, `sha256sum --check --quiet SHA256SUMS` (166 entradas), `diff -qr` sin diferencias. En cada raíz recuperada se ejecutaron `node scripts/build-worker.mjs` y `node --test --test-reporter=tap tests/*.test.mjs` en Node 24.24.0. GitHub 57/57 y Sites 68/68. El Worker reconstruido de Sites coincide con el archivado, SHA-256 `0fd968823ad947cb293ea6e988e659b1299e3b7f883f6730ddfa7477d98640b5`.
 - Candidata base 148/148 por motor. Regresión intermedia `node --test --test-reporter=tap tests/{recovery,shared-api}.test.mjs` 16/16 y luego `node --test --test-reporter=tap tests/recovery.test.mjs` 13/13 en Node 24. Regresión completa 151/151 en [22.24.0](evidence/etapa-02b/node22.txt) y [24.24.0](evidence/etapa-02b/node24.txt), con el mismo comando de todas las suites. Cero fallos y omisiones. SHA del Worker candidato sin cambios respecto a 09. Reversión en árbol temporal mediante `git archive`, `git apply --reverse` del parche de código y pruebas, compilación y regresión 148/148 en Node 24.
 - Se validaron inventario y metadatos, bloqueo de bytes incorrectos, autenticación local con claves efímeras, rechazo de cabeceras ajenas, acceso por rol, suspensión, historial y lectura de bytes desde un respaldo sintético. No se probó OAuth, exportación de operación, recuperación productiva, staging externo o dispositivos.
+
+## 2026-12-16 · Etapa 10 · Permisos multisede
+
+**Solo ensayo local.** Base `fcec21d` del PR #11. Sin usuarios reales ni conexiones a servicios productivos durante las pruebas. Desde la raíz de la rama `feat/etapa-10-2026-12-16`.
+
+| Comando | Resultado |
+| --- | --- |
+| `node --test --test-reporter=tap tests/central.test.mjs` | 16/16 en Node 24 al compartir la lectura del rol |
+| `node --test --test-reporter=tap tests/recovery.test.mjs` | 13/13 al admitir formularios además de JSON |
+| `node --test --test-reporter=tap tests/access.test.mjs` | Primer intento 9/11. HTTP 415 por `charset=UTF-8` en formularios. Tras corregir el tipo admitido, 11/11. Repetición tras exigir recibo de confirmación, 11/11 |
+| `node --test --test-reporter=tap tests/*.test.mjs` | [Node 22.24.0](evidence/etapa-10/node22.txt) y [Node 24.24.0](evidence/etapa-10/node24.txt) 162/162 cada uno. Cero fallos, cancelaciones u omisiones |
+| `git archive` del árbol candidato, `git apply --reverse` del código y pruebas en copia temporal, `node scripts/build-worker.mjs` y suite anterior | 151/151 en Node 24. SHA-256 del Worker antes y después de revertir `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| Demostración local extraída del ZIP | `node --test --test-reporter=tap tests/access.test.mjs`, 11/11 en cada motor. Inicio interactivo y salida con SIGINT verificados en Linux con Node 24 |
+
+La demostración `Cinema_CCU_Usuarios_Demo_10.zip` tiene SHA-256 `c45b01da869f7332e1587f488a41b22d5ae143e9c82ba0531c5258d1204ffb17`. El paquete no contiene la base de operación, paquetes instalados ni credenciales.
+
+Las pruebas cubren altas, cambios de rol, suspensión, reactivación, retiro confirmado, accesos simultáneos en dos sedes, pérdida inmediata de permisos en la siguiente operación, protección contra cambios propios, último administrador, separación de coordinación, rechazo de formularios obsoletos y repetidos, fallo de registro y recuperación del catálogo sin reactivar cuentas. Dos conexiones actuaron secuencialmente. Se comprobó por HTTP el HTML servido, etiquetas, estilo de foco, origen, autenticación y caché. No hubo prueba visual en navegador, teclado, lector de pantalla, Windows, dispositivos reales, autenticación del proveedor o carga concurrente. No se inició 11.
