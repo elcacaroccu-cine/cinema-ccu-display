@@ -171,3 +171,13 @@ Ver [pruebas de la etapa](TESTS.md). El modelo cubre la programación ficticia. 
 ## Reanudación 02 · 2026-12-16
 
 HIS-10–16, HIS-19 y MUL-04. Protección efectiva comprobada para main y las dos ramas históricas. Copia separada y recuperada de GitHub y Sites 24. Metadatos recuperables y autenticación local con datos de ensayo. Faltan exportación completa, restauración y autenticación independientes en el proveedor. [Controles](BACKUP_AND_RECOVERY.md).
+
+## Etapa 10 · Administración por sede · 2026-12-16
+
+| Requisito | Verificación aislada | Pendiente |
+| --- | --- | --- |
+| HIS-13 y MUL-02 | Alta, cambio de rol, suspensión, reactivación y baja por identidad estable. Coordinación separada de la administración local. Último administrador protegido | Directorio institucional, política de coordinación e identidad real |
+| HIS-14 y MUL-04 | Revisión independiente, reintentos, historial local y revocación conservada al restaurar películas | Migración y recuperación integral con cuentas de prueba del proveedor |
+| MUL-01 y MUL-03 | Dos sedes, mismo operador, permisos distintos y formularios privados sin cambios públicos | Vincular vistas reales y probar en dispositivos |
+
+[Procedimiento y límites de la etapa 10](USER_ACCESS.md). Continúan vigentes HIS-01–19 y la agenda 00–20.

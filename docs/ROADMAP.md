@@ -33,7 +33,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Probada en aislamiento](SECURITY.md) · en revisión, sin publicación |
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | [Diseño y nueve ensayos aislados](MULTISITE_ARCHITECTURE.md) · sin publicación |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | [Ensayo local](CENTRAL_DATABASE.md) · sin publicación |
-| 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | Pendiente |
+| 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | [Panel y permisos en ensayo local](USER_ACCESS.md) · sin publicación |
 | 11 | Gestor de sedes — crear cineclubes | 3 Implementación | Pendiente |
 | 12 | Generador de páginas — carteleras automáticas | 3 Implementación | Pendiente |
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | Pendiente |
@@ -123,3 +123,9 @@ La etapa 02 sigue abierta por respaldo D1/R2 integral, restauración verificada,
 **Sin publicar.** [Base central de ensayo](CENTRAL_DATABASE.md) sobre el PR #9. En las macroetapas 2 y 3 se comprobó el modelo de programación en tablas compartidas con dos sedes ficticias, incluida la recuperación selectiva. No modifica la interfaz del lobby, el administrador ni la PWA. La migración real y la integración siguen pendientes.
 
 La etapa 02 continúa abierta por respaldo D1/R2 integral, restauración verificada, protección efectiva de ramas y staging autenticado. Publicación bloqueada. Se conserva la agenda 00–20 y la etapa 10 queda sin iniciar.
+
+## Etapa 10 · 16 de diciembre de 2026
+
+**Sin publicar.** [Usuarios y permisos por sede](USER_ACCESS.md) en entorno local, con servidor y formularios de ensayo sobre el PR #11. Altas, roles, suspensión, reactivación, retiro, bitácora y protección del último administrador. Se mantiene la separación del lobby, PWA y administrador. Pendientes el directorio real y las pruebas del proveedor.
+
+La etapa 02 sigue abierta. Protección de ramas verificada el 16 de diciembre. Todavía se necesitan la exportación completa D1/R2, la restauración integral y staging autenticado del proveedor. La etapa 11 permanece sin iniciar.
