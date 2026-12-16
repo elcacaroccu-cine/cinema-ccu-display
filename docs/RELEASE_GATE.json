@@ -1,10 +1,11 @@
 {
   "publicationBlocked": true,
-  "stage02Open": true,
+  "stage02Open": false,
   "requiredBeforeRelease": [
-    "Integral D1 and R2 backup with verified recovery",
-    "Authenticated staging validation",
+    "Confirm independent private custody of the verified archive on disk",
+    "Recheck branch rules, refresh the backup and test recovery for the release revision",
+    "Validate the release candidate in authenticated staging with separate roles",
     "Explicit approval of coordinated release and rollback"
   ],
-  "scope": "Release remains blocked. GitHub protections were verified on 2026-12-16 and must be rechecked before release."
+  "scope": "Technical recovery evidence covers revision 153 only. No release approved."
 }

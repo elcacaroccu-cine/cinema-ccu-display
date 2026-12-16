@@ -181,3 +181,7 @@ HIS-10–16, HIS-19 y MUL-04. Protección efectiva comprobada para main y las do
 | MUL-01 y MUL-03 | Dos sedes, mismo operador, permisos distintos y formularios privados sin cambios públicos | Vincular vistas reales y probar en dispositivos |
 
 [Procedimiento y límites de la etapa 10](USER_ACCESS.md). Continúan vigentes HIS-01–19 y la agenda 00–20.
+
+## Etapa 02 · 16 de diciembre de 2026 · Recuperación
+
+HIS-10–16, HIS-19 y MUL-04. Recuperación lógica de las cuatro tablas y siete objetos. Se verificó la identidad del propietario en un sitio privado independiente. Exigir custodia confirmada y nueva validación antes de publicar. [Pruebas, límites y reversión](RECOVERY_RUN.md).

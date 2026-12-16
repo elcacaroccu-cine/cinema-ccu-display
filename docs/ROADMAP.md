@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-15, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-16, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -25,7 +25,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Parcial · Ramas protegidas y código recuperado. Pendientes copia integral D1/R2, restauración y staging autenticado del proveedor. [Detalle](BACKUP_AND_RECOVERY.md) |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico del corte 153 · Custodia en disco por confirmar. [Evidencia](RECOVERY_RUN.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en candidata aislada; entrega para revisión, publicación bloqueada por 02 |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |
@@ -129,3 +129,7 @@ La etapa 02 continúa abierta por respaldo D1/R2 integral, restauración verific
 **Sin publicar.** [Usuarios y permisos por sede](USER_ACCESS.md) en entorno local, con servidor y formularios de ensayo sobre el PR #11. Altas, roles, suspensión, reactivación, retiro, bitácora y protección del último administrador. Se mantiene la separación del lobby, PWA y administrador. Pendientes el directorio real y las pruebas del proveedor.
 
 La etapa 02 sigue abierta. Protección de ramas verificada el 16 de diciembre. Todavía se necesitan la exportación completa D1/R2, la restauración integral y staging autenticado del proveedor. La etapa 11 permanece sin iniciar.
+
+## Etapa 02 · 16 de diciembre de 2026 · Recuperación
+
+Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta la confirmación de custodia física y sigue bloqueada la publicación. Los estados de las entradas anteriores son históricos. [Pruebas, límites y reversión](RECOVERY_RUN.md).
