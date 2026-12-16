@@ -25,7 +25,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Parcial: código respaldado, recuperación local y consulta aislada probadas; exportación D1/R2 completa, restauración integral, protección efectiva de ramas y staging autenticado pendientes. [Detalle](BACKUP_AND_RECOVERY.md) |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Parcial · Ramas protegidas y código recuperado. Pendientes copia integral D1/R2, restauración y staging autenticado del proveedor. [Detalle](BACKUP_AND_RECOVERY.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en candidata aislada; entrega para revisión, publicación bloqueada por 02 |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |

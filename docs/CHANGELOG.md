@@ -115,3 +115,7 @@ No son nuevas publicaciones ni pruebas repetidas por esta entrada; identifican c
 - Añadidos `scripts/central/{schema.sql,store.mjs,rehearse.mjs}`, `tests/central.test.mjs`, [diseño y reversión](CENTRAL_DATABASE.md) y evidencias en `docs/evidence/etapa-09/`. Actualizados ROADMAP, REQUIREMENTS, CHANGELOG y TESTS.
 - 148/148 casos en cada versión de Node, incluidos 16 nuevos. Reversión en copia local con 132/132. Sin dependencias nuevas, cambios de vistas, despliegue, proveedores, usuarios reales o migraciones.
 - La etapa 02 mantiene bloqueada la publicación. La propuesta requiere revisión y la etapa 10 permanece pendiente.
+
+## 2026-12-16 · Reanudación de la etapa 02
+
+**Sin publicar.** Activadas y verificadas dos reglas de protección sobre tres ramas. Recuperadas fuentes independientes de GitHub y Sites 24. En `scripts/ops` se conserva el inventario de medios y se añade un entorno autenticado de prueba con credenciales aleatorias, solo en loopback. Se reutiliza el adaptador de `tests/support.mjs`. Nuevos casos en `tests/recovery.test.mjs`. La recuperación auténtica de D1/R2 y el staging del proveedor siguen pendientes. [Límites y reversión](BACKUP_AND_RECOVERY.md).

@@ -1,0 +1,45 @@
+{
+  "main": {
+    "sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+    "protected": true
+  },
+  "backup/github-main-2026-12-12": {
+    "sha": "bd40330566f3cd1aa742194c357d9d75d435eb88",
+    "protected": true
+  },
+  "backup/sites-source-2026-12-12": {
+    "sha": "fd688828e6222b0fb2edcb8bf5cefbc462e11ddd",
+    "protected": true
+  },
+  "rulesets": [
+    {
+      "id": 29728507,
+      "enforcement": "active",
+      "refs": [
+        "refs/heads/main"
+      ],
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "pull_request"
+      ],
+      "approvals": 0,
+      "bypasses": 0,
+      "requireConversationResolution": true
+    },
+    {
+      "id": 29728566,
+      "enforcement": "active",
+      "refs": [
+        "refs/heads/backup/github-main-2026-12-12",
+        "refs/heads/backup/sites-source-2026-12-12"
+      ],
+      "rules": [
+        "deletion",
+        "non_fast_forward",
+        "update"
+      ],
+      "bypasses": 0
+    }
+  ]
+}

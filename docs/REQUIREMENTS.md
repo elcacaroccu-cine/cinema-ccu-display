@@ -167,3 +167,7 @@ MUL-01–06. Comprobar en una misma base el catálogo compartido, la programaci�
 | MUL-06 | Hora de México y Hermosillo, detección de huecos y repeticiones en cambios de hora | Confirmar configuración de cada sede y validar dispositivos reales |
 
 Ver [pruebas de la etapa](TESTS.md). El modelo cubre la programación ficticia. La interfaz y el servicio anterior se mantienen sin migraciones.
+
+## Reanudación 02 · 2026-12-16
+
+HIS-10–16, HIS-19 y MUL-04. Protección efectiva comprobada para main y las dos ramas históricas. Copia separada y recuperada de GitHub y Sites 24. Metadatos recuperables y autenticación local con datos de ensayo. Faltan exportación completa, restauración y autenticación independientes en el proveedor. [Controles](BACKUP_AND_RECOVERY.md).

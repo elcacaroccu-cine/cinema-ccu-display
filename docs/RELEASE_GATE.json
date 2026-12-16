@@ -3,9 +3,8 @@
   "stage02Open": true,
   "requiredBeforeRelease": [
     "Integral D1 and R2 backup with verified recovery",
-    "Effective branch protection",
     "Authenticated staging validation",
     "Explicit approval of coordinated release and rollback"
   ],
-  "scope": "Candidate branch only. Existing main and provider settings remain unchanged."
+  "scope": "Release remains blocked. GitHub protections were verified on 2026-12-16 and must be rechecked before release."
 }
