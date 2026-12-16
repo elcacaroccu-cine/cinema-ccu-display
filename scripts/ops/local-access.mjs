@@ -12,7 +12,7 @@ export async function serveLocal(principals,handler,{forms=false}={}){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self'; script-src 'self'; connect-src 'self'");
   res.setHeader('X-Content-Type-Options','nosniff');
-  res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('Referrer-Policy',forms?'same-origin':'no-referrer');
   const end=(status,body='')=>{res.writeHead(status);res.end(body)};
   try{
    const origin=req.headers.origin,site=req.headers['sec-fetch-site'];

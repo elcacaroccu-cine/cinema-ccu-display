@@ -71,8 +71,8 @@ function validateRoom(db,venue,room,dates){
 function insertProgram(db,site,p){
  const venue=site.venue_id;
  check(p&&typeof p==='object'&&(p.venueId===undefined||p.venueId===venue),'Programa de otra sede.');
- const room=db.prepare('SELECT name FROM rooms WHERE venue_id=? AND room_id=?').get(venue,id(p.roomId));
- check(room,'Sala ajena o inexistente.');
+ const room=db.prepare('SELECT name FROM rooms WHERE venue_id=? AND room_id=? AND enabled=1').get(venue,id(p.roomId));
+ check(room,'Sala ajena o inexistente, o fuera de servicio.');
  check(Number.isSafeInteger(p.priceMxnCents)&&p.priceMxnCents>=0&&p.priceMxnCents<=1e10,'Precio inválido.');
  check(Number.isSafeInteger(p.filmRevision)&&p.filmRevision>0,'Revisión editorial inválida.');
  check((p.period!==undefined)!==(p.individual!==undefined),'Elige periodo o funciones individuales.');
@@ -117,7 +117,7 @@ export function initialize(db,{films,editions,venues}){
    check(typeof v.timeZone==='string'&&v.timeZone.length>0,'Falta zona horaria.');
    clock(v.timeZone);
    db.prepare('INSERT INTO venues(venue_id,name,zone) VALUES(?,?,?)').run(key,v.name,v.timeZone);
-   for(const r of v.rooms)db.prepare('INSERT INTO rooms VALUES(?,?,?)').run(key,id(r.roomId),r.name);
+   for(const r of v.rooms)db.prepare('INSERT INTO rooms(venue_id,room_id,name) VALUES(?,?,?)').run(key,id(r.roomId),r.name);
    for(const m of v.members)db.prepare('INSERT INTO memberships VALUES(?,?,?,?)').run(key,id(m.principal),m.role,m.active===true?1:0);
   }
  });
@@ -272,6 +272,8 @@ export function centralStore(db,mediaRoot){
    check(manifest.venueId===key&&manifest.zone===local.zone,'Copia de otra sede.',403);
    const registered=db.prepare('SELECT digest FROM snapshots WHERE venue_id=? AND backup_id=?').get(key,id(manifest.backupId));
    check(registered?.digest===entryHash(manifest),'Copia no registrada o alterada.');
+   const enabled=db.prepare("SELECT 1 FROM rooms WHERE venue_id=? AND room_id=? AND enabled=1");
+   for(const row of manifest.rows.screenings)if(!row.cancelled)check(enabled.get(key,row.room_id),"Reactiva la sala antes de restaurar sus funciones.",409);
    for(const asset of manifest.rows.assets){
     const bytes=media.get(asset.digest);
     check(bytes?.length===asset.size&&sha256(bytes)===asset.digest,'Copia de medios incompleta.');

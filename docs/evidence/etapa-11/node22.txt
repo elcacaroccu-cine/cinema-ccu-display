@@ -1,0 +1,31 @@
+ok 1 - 10 · Membership lifecycle, audit and immediate loss of programming privileges
+ok 2 - 10 · Site admins cannot cross venues, edit themselves, assign network rights or forge an actor
+ok 3 - 10 · A single identity has independent assignments and audit trails
+ok 4 - 10 · Network designates a manager without acquiring local data or overriding the last admin
+ok 5 - 10 · Every non-admin role is denied membership list and mutation
+ok 6 - 10 · A second connection detects stale writes, exact retries, changed retries and duplicates
+ok 7 - 10 · Former admin cannot replay an accepted command after suspension or recover access by restoring a film backup
+ok 8 - 10 · Audit failure rolls back the permission and the access revision
+ok 9 - 10 · Local panel requires authentication and renders forms restricted to the current venue
+ok 10 - 10 · Form flow adds, changes, suspends, enables and withdraws a local grant with confirmation
+ok 11 - 10 · Invalid origins, foreign headers, wrong type, oversized and repeated fields are rejected
+ok 120 - 02 · Inventory preserves declared object metadata and rejects wrong size or hash before packing
+ok 121 - 02 · Restored fixture requires authentication and rechecks membership after suspension
+ok 122 - 02 · Restored media is served to the local administrator only and credentials expire on restart
+ok 151 - 02 · No credential, different principal, foreign origin or expired build cannot read the transport
+ok 152 - 02 · Complete transport restores four SQLite tables, media metadata and an unreferenced object
+ok 153 - 02 · Changed inventory or absent referenced object prevents a verified copy
+ok 154 - 02 · Corruption after ZIP construction is caught during independent reread
+ok 167 - 11 · Create two sites in one club, automatic administrator and isolated programming
+ok 168 - 11 · Duplicate submissions, old revisions and duplicate names are handled atomically
+ok 169 - 11 · Reject forged grants, invalid data and cross-venue changes, including after access withdrawal
+ok 170 - 11 · Protect last room, in-use rooms, cross-site references and disabled rooms
+ok 171 - 11 · HTTP authentication, scoped forms, escaping and single-use success receipt
+# tests 171
+# suites 0
+# pass 171
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1422.911129
