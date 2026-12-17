@@ -14,6 +14,9 @@
     "verifiedRecovery": true,
     "confirmedOnDiskRevision": 153,
     "latestDiskCopyConfirmed": false,
-    "evidence": "RELEASE_11_1.md"
+    "evidence": "RELEASE_11_1.md",
+    "downloadEventObserved": true,
+    "downloadAcknowledged": true,
+    "downloadedFileIndependentlyVerified": false
   }
 }

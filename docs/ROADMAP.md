@@ -25,7 +25,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico y custodia confirmada de 153 · [Corte 164 verificado, guardado en disco pendiente de confirmar](RELEASE_11_1.md) |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico y custodia confirmada de 153 · [Corte 164 verificado en origen y descarga con acuse del titular](RELEASE_11_1.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en Sites 29 |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | [Rendimiento](PERFORMANCE.md) en Sites 29 |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07](ADMINISTRATION.md) en Sites 29 |

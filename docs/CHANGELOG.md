@@ -136,4 +136,4 @@ Herramientas aisladas de exportación y recuperación. Se retiró el acceso temp
 
 ## 2026-12-17 · Entrega intermedia 11.1
 
-Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se confirmó la custodia de 153 y se renovó la verificación hasta 164. Se retiraron las herramientas de prueba y exportación. Se observó una actualización pendiente de la PWA y se probó el botón de actualización. La custodia en disco de 164 está por confirmar. [Decisión, evidencias y reversión](RELEASE_11_1.md). El desarrollo multisede sigue aislado.
+Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se confirmó la custodia de 153 y se renovó la verificación hasta 164. Se retiraron las herramientas de prueba y exportación. Se observó una actualización pendiente de la PWA y se probó el botón de actualización. Chrome notificó posteriormente la descarga de 164 con acuse del titular. Sin relectura del archivo local. [Decisión, evidencias y reversión](RELEASE_11_1.md). El desarrollo multisede sigue aislado.
