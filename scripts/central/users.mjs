@@ -11,6 +11,7 @@ import {accessStore} from './access.mjs';
 import {populate,scenario} from './rehearse.mjs';
 import {venueStore} from './venues.mjs';
 import {venuePanel} from './venues-view.mjs';
+import {venuePages,pageLinks} from './pages.mjs';
 import {check} from './store.mjs';
 
 export const directory={
@@ -50,17 +51,20 @@ function panel(view,actor,form){
   <h2>Actividad reciente</h2><ol>${view.log.map(e=>`<li>${esc(e.created_at)} UTC · ${esc(e.actor)} · ${names[e.action]} de ${esc(e.target)} ${e.role?'· '+esc(e.role):''}</li>`).join('')||'<li>Sin cambios registrados.</li>'}</ol>`;
 }
 
-export async function startUsers(){
+export async function startUsers({now}={}){
  const db=new DatabaseSync(':memory:');
  try{
-  populate(db,null);
+  const program=populate(db,null);
   const access=accessStore(db,directory);
   const settings=venueStore(db,directory);
+  const pages=venuePages(db,program,access,{now});
+  const profile=db.prepare('SELECT alias FROM venue_profiles WHERE venue_id=?');
   const receipts=new Map();
   const server=await serveLocal(directory.principals,async(actor,req)=>{
    const url=new URL(req.url),path=url.pathname;
    if(path==='/users.css'&&req.method==='GET')return new Response(css,{headers:{'content-type':'text/css'}});
    try{
+    if(path.startsWith('/cartelera/'))return pages.handle(actor,req);
     const venues=access.places(actor);
     const coordinator=directory.coordinators.includes(actor);
     const network=path==='/sedes'&&coordinator;
@@ -84,7 +88,7 @@ export async function startUsers(){
      return new Response(null,{status:303,headers:{Location:path+'?guardado='+receipt}});
     }
     const links=venues.map(v=>v.manage?`<a href="/sede/${v.venueId}" ${v===venue?'aria-current="page"':''}>${esc(v.name)}</a>`:
-      `<span>${esc(v.name)} · ${esc(v.role)}</span>`).join('');
+      `<span>${esc(v.name)} · ${esc(v.role)} ${pageLinks({...v,...profile.get(v.venueId)})}</span>`).join('');
     const view=editing?settings.view(actor,scope):venue?access.list(venue.venueId,actor):null;
     const last=receipts.get(actor);
     const confirmed=last&&last.path===path&&last.receipt===url.searchParams.get('guardado')&&view?.revision===last.revision;
@@ -99,6 +103,7 @@ export async function startUsers(){
       '<p>Solo quienes administran una sede pueden gestionar sus accesos.</p>'}`);
    }catch(error){
     if(!(error instanceof InputError))throw error;
+    if(path.startsWith('/cartelera/'))return new Response('Cartelera no disponible.',{status:error.status,headers:{'Content-Type':'text/plain; charset=utf-8'}});
     return html(`<h1>Cambio no disponible</h1><p role="alert">${esc(error.message)}</p><a href="/">Volver a mis sedes</a>`,error.status);
    }
   },{forms:true});
