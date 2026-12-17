@@ -189,3 +189,7 @@ HIS-10–16, HIS-19 y MUL-04. Recuperación lógica de las cuatro tablas y siete
 ## Etapa 11 · 16 de diciembre de 2026
 
 MUL-01–06, HIS-13 y HIS-14. Alta transaccional de cineclub, varias sedes por cineclub, dirección, alias y zona estable por sede. Administración inicial y permisos locales comprobados por identidad. Salas independientes con aforo y disponibilidad. Revisión de formularios separada de roles y de programación. Sin acceso entre sedes por compartir cineclub. Persistencia, migración y directorio institucional pendientes. [Alcance](VENUES.md).
+
+## Estado al 17 de diciembre de 2026 · 11.1
+
+La excepción autorizada cubre una publicación de 03–07 en Sites. Los requisitos anteriores y HIS-01–19 se conservan. UX-03 se observó en el lobby. UX-01 y UX-02 se comprobaron en la PWA tras actualizarla. ADM-01–07 se incluyen en la entrega, con inspección de controles en producción y pruebas de escritura limitadas al ensayo privado. El detalle de cobertura y sus límites figura en [TESTS](TESTS.md) y [11.1](RELEASE_11_1.md). Las pruebas físicas siguen pendientes. Las funciones multisede 08–11 se mantienen aisladas.

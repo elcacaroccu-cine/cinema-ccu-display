@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-16, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-17, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -25,12 +25,12 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico del corte 153 · Custodia en disco por confirmar. [Evidencia](RECOVERY_RUN.md) |
-| 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en candidata aislada; entrega para revisión, publicación bloqueada por 02 |
-| 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | Candidata aislada para revisión · [resultados](PERFORMANCE.md) · publicación bloqueada |
-| 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07 en candidata aislada](ADMINISTRATION.md) · en revisión, publicación bloqueada |
-| 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02 en revisión](PWA_AUDIT.md) · validación física pendiente, publicación bloqueada |
-| 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Probada en aislamiento](SECURITY.md) · en revisión, sin publicación |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico y custodia confirmada de 153 · [Corte 164 verificado, guardado en disco pendiente de confirmar](RELEASE_11_1.md) |
+| 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en Sites 29 |
+| 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | [Rendimiento](PERFORMANCE.md) en Sites 29 |
+| 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07](ADMINISTRATION.md) en Sites 29 |
+| 06 | Auditoría PWA — estabilidad Android/iOS | 1 Diagnóstico / 4 Piloto | [UX-01 y UX-02](PWA_AUDIT.md) en Sites 29 · validación física pendiente |
+| 07 | Seguridad informática — proteger datos | 1 Diagnóstico / 2 Diseño / 3 Implementación | [Seguridad](SECURITY.md) en Sites 29 |
 | 08 | Arquitectura multisede — preparar expansión | 2 Diseño multisede | [Diseño y nueve ensayos aislados](MULTISITE_ARCHITECTURE.md) · sin publicación |
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | [Ensayo local](CENTRAL_DATABASE.md) · sin publicación |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | [Panel y permisos en ensayo local](USER_ACCESS.md) · sin publicación |
@@ -137,3 +137,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## Etapa 11 · 16 de diciembre de 2026
 
 **Sin publicar.** Sobre el PR #13, macroetapa 3. [Gestor de sedes](VENUES.md) comprobado en el entorno de ensayo. Se conserva la agenda 00–20 y se detiene el trabajo antes de 12. La autorización de recuperación del corte 153 no incluye desplegar esta rama.
+
+## Entrega 11.1 · 17 de diciembre de 2026
+
+[Publicación verificada en Sites 29](RELEASE_11_1.md) del alcance 03–07. La tabla recoge el estado vigente y las anotaciones anteriores conservan su contexto histórico. Se mantienen 08–11 en aislamiento y 12 sin iniciar. La autorización puntual se agotó con esta entrega.

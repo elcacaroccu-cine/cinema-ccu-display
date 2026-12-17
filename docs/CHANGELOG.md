@@ -133,3 +133,7 @@ Herramientas aisladas de exportación y recuperación. Se retiró el acceso temp
 ## Etapa 11 · 16 de diciembre de 2026
 
 **Sin publicar.** Rama `feat/etapa-11-2026-12-16` sobre c3ce2ec. [Gestor de cineclubes y salas](VENUES.md) en scripts/central (esquema, store, venues, venues-view y users). Corrección del envío de formularios en scripts/ops/local-access.mjs. Pruebas de datos, HTTP y navegador en tests/venues.test.mjs y tests/venues-browser.py. Actualizados documentos de seguimiento y evidencias. Sin cambios en la aplicación publicada, usuarios reales ni workflows.
+
+## 2026-12-17 · Entrega intermedia 11.1
+
+Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se confirmó la custodia de 153 y se renovó la verificación hasta 164. Se retiraron las herramientas de prueba y exportación. Se observó una actualización pendiente de la PWA y se probó el botón de actualización. La custodia en disco de 164 está por confirmar. [Decisión, evidencias y reversión](RELEASE_11_1.md). El desarrollo multisede sigue aislado.

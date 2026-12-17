@@ -7,5 +7,13 @@
     "Validate the release candidate in authenticated staging with separate roles",
     "Explicit approval of coordinated release and rollback"
   ],
-  "scope": "Technical recovery evidence covers revision 153 only. No release approved."
+  "scope": "General publication remains blocked. One authorized Sites release 11.1 completed for stages 03–07 only. No GitHub Pages or multisite deployment.",
+  "lastSitesRelease": {
+    "version": 29,
+    "catalogRevision": 164,
+    "verifiedRecovery": true,
+    "confirmedOnDiskRevision": 153,
+    "latestDiskCopyConfirmed": false,
+    "evidence": "RELEASE_11_1.md"
+  }
 }
