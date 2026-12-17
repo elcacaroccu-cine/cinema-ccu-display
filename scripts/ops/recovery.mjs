@@ -11,7 +11,7 @@ export const columns={catalog:['id','payload','revision','updated_by','change_ac
 const domains=['catalog','members','catalog_history','audit_log','r2'];
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
 const fail=m=>{throw Error(m)};
-function outsideProject(path){
+export function outsideProject(path){
  const p=resolve(path);let parent=p;
  while(!existsSync(parent))parent=dirname(parent);
  const resolved=resolve(realpathSync(parent),relative(parent,p));
@@ -33,20 +33,27 @@ function filesIn(dir,prefix=''){
  return out;
 }
 export function schemaHashes(){return readdirSync(join(projectRoot,'drizzle')).filter(x=>x.endsWith('.sql')).sort().map(name=>({name,sha256:sha256(readFileSync(join(projectRoot,'drizzle',name)))}));}
+function validateRow(table,row){
+ const cols=columns[table];
+ if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(k=>!cols.includes(k)))fail('Columnas inválidas: '+table);
+ if(cols.some(k=>!Object.hasOwn(row,k)))fail('Columnas incompletas: '+table);
+ if(Object.values(row).some(v=>v!==null&&!['string','number'].includes(typeof v)))fail('Valor no escalar: '+table);
+ if(table==='catalog'||table==='catalog_history'){
+  const payload=JSON.parse(row.payload);for(const k of ['movies','candy','upcoming'])if(!Array.isArray(payload[k]))fail('Catálogo incompleto.');
+  if(!Number.isSafeInteger(row.revision)||row.revision<0)fail('Revisión inválida.');
+ }
+}
+function checkReferences(row,keys){
+ const db=JSON.parse(row.payload),ev=db.specialEvent;
+ for(const key of imageKeys(db))if(!keys.has(key))fail('Faltan bytes de una imagen referenciada.');
+ if(ev?.key&&!keys.has('events/'+ev.key))fail('Faltan bytes de un medio referenciado.');
+}
 export function validateSnapshot(s){
  if(s?.format!=='cinema-ccu-snapshot-v1'||!s.tables||!s.coverage||!Array.isArray(s.gaps)||typeof s.consistent!=='boolean')fail('Snapshot inválido o sin declaración de alcance.');
  if(!s.capturedAt||!s.source||typeof s.source!=='object'||Array.isArray(s.source))fail('Falta procedencia o fecha.');
- for(const [table,cols] of Object.entries(columns)){
+ for(const table of Object.keys(columns)){
   const rows=s.tables[table];if(!Array.isArray(rows))fail('Falta tabla '+table);
-  for(const row of rows){
-   if(!row||typeof row!=='object'||Array.isArray(row)||Object.keys(row).some(k=>!cols.includes(k)))fail('Columnas inválidas: '+table);
-   if(cols.some(k=>!Object.hasOwn(row,k)))fail('Columnas incompletas: '+table);
-   if(Object.values(row).some(v=>v!==null&&!['string','number'].includes(typeof v)))fail('Valor no escalar: '+table);
-   if(table==='catalog'||table==='catalog_history'){
-    const payload=JSON.parse(row.payload);for(const k of ['movies','candy','upcoming'])if(!Array.isArray(payload[k]))fail('Catálogo incompleto.');
-    if(!Number.isSafeInteger(row.revision)||row.revision<0)fail('Revisión inválida.');
-   }
-  }
+  for(const row of rows)validateRow(table,row);
  }
  if(s.tables.catalog.length!==1||s.tables.catalog[0].id!==1)fail('Se requiere un catálogo con id 1.');
  if(s.tables.catalog_history.length>100||s.tables.audit_log.length>1000)fail('Retención incompatible con esquema vigente.');
@@ -58,11 +65,7 @@ export function validateSnapshot(s){
  }
  const complete=domains.every(k=>s.coverage[k]==='complete')&&s.consistent&&s.gaps.length===0;
  if(complete){
-  for(const row of [...s.tables.catalog,...s.tables.catalog_history]){
-   const db=JSON.parse(row.payload),ev=db.specialEvent;
-   for(const key of imageKeys(db))if(!keys.has(key))fail('Faltan bytes de una imagen referenciada.');
-   if(ev?.key&&!keys.has('events/'+ev.key))fail('Faltan bytes de un medio referenciado.');
-  }
+  for(const row of [...s.tables.catalog,...s.tables.catalog_history])checkReferences(row,keys);
  }
  return {complete,counts:Object.fromEntries(Object.keys(columns).map(t=>[t,s.tables[t].length])),media:s.media.length};
 }
@@ -107,31 +110,69 @@ export function verifyBackup(directory,{requireComplete=false}={}){
  return {manifest,snapshot,summary};
 }
 export function restoreLocal(backup,destination,{allowPartial=false}={}){
- const verified=verifyBackup(backup,{requireComplete:!allowPartial}),target=outsideProject(destination);
+ const verified=verifyBackup(backup,{requireComplete:!allowPartial});
+ const hashes=new Map(verified.manifest.files.map(f=>[f.path,f.sha256]));
+ return rebuild(verified,destination,verified.snapshot.tables.catalog_history,(m,f)=>{
+  copyFileSync(join(backup,m.file),f);
+  if(sha256(readFileSync(f))!==hashes.get(m.file))fail('Medio restaurado no coincide.');
+ });
+}
+
+// Validate each historical payload as it is consumed instead of retaining all versions.
+export function restoreTransport(snapshot,count,history,getMedia,destination){
+ const summary=validateSnapshot(snapshot);
+ if(!summary.complete||snapshot.tables.catalog_history.length||!Number.isSafeInteger(count)||count<0||count>100)fail('Historial incompatible.');
+ const keys=new Set(snapshot.media.map(m=>m.key));
+ function* rows(){
+  let n=0;
+  for(const row of history){
+   validateRow('catalog_history',row);checkReferences(row,keys);
+   n++;yield row;
+  }
+  if(n!==count)fail('Historial incompleto.');
+ }
+ summary.counts.catalog_history=count;
+ return rebuild({snapshot,summary},destination,rows(),(m,f)=>{
+  const bytes=getMedia(m.file);
+  if(bytes.length!==m.size||sha256(bytes)!==m.sha256)fail('Medio no coincide con su inventario.');
+  writeFileSync(f,bytes,{flag:'wx',mode:0o600});
+  if(sha256(readFileSync(f))!==m.sha256)fail('Medio restaurado no coincide.');
+ });
+}
+function rebuild(verified,destination,history,copyMedia){
+ const target=outsideProject(destination);
  if(existsSync(target))fail('La restauración requiere un destino nuevo.');
  mkdirSync(target,{mode:0o700});
  writeFileSync(join(target,'RESTORE_INCOMPLETE'),'No usar hasta que exista restore-report.json.\n',{mode:0o600});
  const sql=new DatabaseSync(join(target,'catalog.sqlite'));
  try{
-  for(const item of verified.manifest.schema)sql.exec(readFileSync(join(projectRoot,'drizzle',item.name),'utf8'));
+  for(const item of schemaHashes())sql.exec(readFileSync(join(projectRoot,'drizzle',item.name),'utf8'));
+  const digests=new Map();
+  const digest=(cols,row)=>sha256(JSON.stringify(cols.map(k=>row[k])));
   sql.exec('BEGIN');
   try{for(const [table,cols] of Object.entries(columns)){
    const stmt=sql.prepare(`INSERT INTO ${table} (${cols.join(',')}) VALUES (${cols.map(()=>'?').join(',')})`);
-   for(const row of verified.snapshot.tables[table])stmt.run(...cols.map(k=>row[k]));
+   const expected=[];
+   for(const row of table==='catalog_history'?history:verified.snapshot.tables[table]){
+    stmt.run(...cols.map(k=>row[k]));
+    expected.push(digest(cols,row));
+   }
+   digests.set(table,expected.sort());
   }sql.exec('COMMIT')}catch(e){sql.exec('ROLLBACK');throw e}
   if(sql.prepare('PRAGMA integrity_check').get().integrity_check!=='ok')fail('SQLite integrity_check falló.');
-  for(const [table,rows] of Object.entries(verified.snapshot.tables)){
-   const restored=sql.prepare(`SELECT ${columns[table].join(',')} FROM ${table}`).all();
-   const canonical=list=>list.map(r=>JSON.stringify(columns[table].map(k=>r[k]))).sort();
-   if(JSON.stringify(canonical(restored))!==JSON.stringify(canonical(rows)))fail('Contenido restaurado no coincide: '+table);
+  for(const [table,cols] of Object.entries(columns)){
+   const actual=[];
+   for(const row of sql.prepare(`SELECT ${cols.join(',')} FROM ${table}`).iterate())actual.push(digest(cols,row));
+   if(JSON.stringify(actual.sort())!==JSON.stringify(digests.get(table)))fail('Contenido restaurado no coincide: '+table);
   }
  }finally{sql.close()}
- const hashes=new Map(verified.manifest.files.map(f=>[f.path,f.sha256]));
- for(const m of verified.snapshot.media){const f=join(target,m.file);mkdirSync(dirname(f),{recursive:true,mode:0o700});copyFileSync(join(backup,m.file),f);if(sha256(readFileSync(f))!==hashes.get(m.file))fail('Medio restaurado no coincide.');}
+ for(const m of verified.snapshot.media){
+  const f=join(target,m.file);mkdirSync(dirname(f),{recursive:true,mode:0o700});copyMedia(m,f);
+ }
  const inventory=JSON.stringify(verified.snapshot.media);
  writeFileSync(join(target,'media-inventory.json'),inventory,{flag:'wx',mode:0o600});
  if(readFileSync(join(target,'media-inventory.json'),'utf8')!==inventory)fail('Inventario restaurado incorrecto.');
- const report={inventorySha256:sha256(inventory),format:'cinema-ccu-local-restore-v1',completedAt:new Date().toISOString(),complete:verified.summary.complete,scope:verified.manifest.coverage,counts:verified.summary.counts,media:verified.summary.media,integrity:'ok',network:'none',source:verified.manifest.source};
+ const report={inventorySha256:sha256(inventory),format:'cinema-ccu-local-restore-v1',completedAt:new Date().toISOString(),complete:verified.summary.complete,scope:verified.snapshot.coverage,counts:verified.summary.counts,media:verified.summary.media,integrity:'ok',network:'none',source:verified.snapshot.source};
  writeFileSync(join(target,'restore-report.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx',mode:0o600});
  unlinkSync(join(target,'RESTORE_INCOMPLETE'));
  return report;

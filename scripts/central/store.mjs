@@ -141,6 +141,10 @@ export function localRole(db,venue,actor){
   .get(id(venue),id(actor))?.role;
 }
 
+export function mediaFile(venue,digest){
+ check(/^[a-f0-9]{64}$/.test(digest),'Huella de imagen inválida.');
+ return sha256(venue)+'-'+digest;
+}
 export function centralStore(db,mediaRoot){
  enableKeys(db);
  check(db.prepare('SELECT version FROM central_meta').get()?.version===1,'Esquema incompatible.');
@@ -226,7 +230,7 @@ export function centralStore(db,mediaRoot){
    return db.prepare('SELECT revision,action,principal,result,created_at FROM changes WHERE venue_id=? ORDER BY revision').all(venueId);
   },false);
  }
- const path=(venue,digest)=>join(mediaRoot,sha256(venue)+'-'+digest);
+ const path=(venue,digest)=>join(mediaRoot,mediaFile(venue,digest));
  function readObject(venue,asset){
   const bytes=readFileSync(path(venue,asset.digest));
   check(bytes.length===asset.size&&sha256(bytes)===asset.digest,'Medio incompleto.');
