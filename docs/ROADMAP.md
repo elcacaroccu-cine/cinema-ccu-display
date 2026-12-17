@@ -141,3 +141,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## Entrega 11.1 · 17 de diciembre de 2026
 
 [Publicación verificada en Sites 29](RELEASE_11_1.md) del alcance 03–07. La tabla recoge el estado vigente y las anotaciones anteriores conservan su contexto histórico. Se mantienen 08–11 en aislamiento y 12 sin iniciar. La autorización puntual se agotó con esta entrega.
+
+## 11.2 · Consolidación de la operación · 17 de diciembre de 2026
+
+[Copias y controles de salida](CONSOLIDATION.md) probados en aislamiento, con recuperación diaria de la red local y de transportes entregados al proceso. Sin activación de tareas en Sites. 08–11 siguen sin publicar. Se conservan los 21 puntos originales y la etapa 12 permanece pendiente.

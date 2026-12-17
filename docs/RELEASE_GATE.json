@@ -18,5 +18,19 @@
     "downloadEventObserved": true,
     "downloadAcknowledged": true,
     "downloadedFileIndependentlyVerified": false
+  },
+  "multisiteReadiness": {
+    "stage": "11.2",
+    "published": false,
+    "productionBackupScheduled": false,
+    "isolatedRecoveryTested": true,
+    "evidence": "CONSOLIDATION.md",
+    "pending": [
+      "authorized independent encrypted backup and recovery",
+      "real role separation in authenticated staging",
+      "migration and rollback rehearsal",
+      "physical device tests",
+      "specific publication approval"
+    ]
   }
 }
