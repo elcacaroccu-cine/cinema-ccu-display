@@ -202,3 +202,15 @@ Seguimiento de 11.1. Distinguir entre comprobación de integridad en origen, des
 - MUL-01–04. Respaldar toda la red de prueba, verificar claves, funciones locales y roles después de recuperar. Rechazar sedes sin administrador, cruce de acceso entre sedes y contenido corrupto. La recuperación no activa cuentas en el directorio real.
 - MUL-05–06. Medir tiempo y memoria, programar por fecha de Puebla y comprobar el límite de medianoche. Conservación de los datos de cada zona. Dispositivos físicos pendientes.
 - El [procedimiento 11.2](CONSOLIDATION.md) delimita los pendientes de activación externa, permisos de operador y validación previa a cualquier publicación.
+
+## Etapa 12 · Carteleras por sede · 17 de diciembre de 2026
+
+Aceptación parcial en el [generador de ensayo](VENUE_PAGES.md). La aplicación desplegada conserva sus requisitos históricos.
+
+| Requisitos | Evidencia | Pendiente |
+|---|---|---|
+| MUL-01–03, HIS-01–03, HIS-05–07 | Dos páginas de lectura por alias desde el registro de sede, incluso sin funciones. Se comparten películas y se distinguen salas, ediciones, tarifas, periodos, exclusiones y carteles. Administración separada. | Acceso público, permisos de publicación e identidad institucional configurable en el despliegue multisede |
+| HIS-11–13, HIS-17, HIS-19, MUL-02 | Dos sesiones de prueba verifican cambios y revocación. Se excluyen directorios de usuarios y rutas de medios privados. Se conserva el símbolo de Cinema CCU. | Usuarios reales, staging autenticado y verificación en dispositivos |
+| MUL-05–06 | Pesos y tiempos de lectura locales, zona por sede, navegación por teclado y rotación pausada con movimiento reducido | Carga simultánea, costes del proveedor y pilotos físicos |
+
+Sin migración MUL-04, distribución, admisión de contenido público ni activación de otra PWA. La entrega no sustituye la dulcería, los eventos, los tráilers ni los demás módulos de Cinema CCU.

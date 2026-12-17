@@ -426,3 +426,22 @@ Rama feat/etapa-11-2-2026-12-17, base c1c569e del PR #15. La revisión funcional
 | Node 22 después | 3069 ms | 214 180 KiB |
 
 Lecturas de control. Sites 29, de176786073d004f933cd4c8fc53b839414856b2. main bd40330566f3cd1aa742194c357d9d75d435eb88. Reglas 29728507 y 29728566 activas, sin actores exentos. Sin diferencias contra c1c569e en dist, worker, .openai, drizzle, .github, compilador o dependencias. No hubo prueba de cuentas reales separadas, guardado del ZIP del titular en disco, exportación de producción, dispositivos físicos o ejecución diaria desatendida en infraestructura real. Ver [operación y pendientes](CONSOLIDATION.md).
+
+## Etapa 12 · 17 de diciembre de 2026
+
+**Sin publicar.** Linux, base d4414a0, plan 2b7fcff y código 84a2b27 en GitHub. SQLite en memoria, medios de prueba temporales y servidor en 127.0.0.1. Datos de ensayo con reloj inyectado del 18 de enero de 2027. Sin conexión a servicios de producción.
+
+| Comando o comprobación | Resultado observado |
+|---|---|
+| `node --test tests/pages.test.mjs` | 7/7 en Node 24. Salas, horarios y precios, zonas y año nuevo, alta en un mismo club, carteles, cancelación, reprogramación, revocación, autenticación, consultas inválidas, muestra determinista |
+| `node --test --test-reporter=tap tests/*.test.mjs` | 193/193 en Node 22.24.0 y 193/193 en 24.24.0. Cero fallos y cero omitidas |
+| `node scripts/build-worker.mjs` en ambos entornos | Mismo SHA-256 que la base, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `python tests/venues-browser.py` | Chromium 141.0.7390.0. Alta de sede, navegación, salas, restricción de acceso y gestión de usuarios |
+| `python tests/pages-browser.py` | Chromium 141.0.7390.0 y WebKit 26.5. Anchos 320, 390, 768 y 1280 sin desplazamiento horizontal. Lobby 1280 × 720, 1366 × 768 y 1920 × 1080 sin desplazamiento vertical con el contenido probado. Controles de al menos 44 px de alto. Dos sesiones, cambio de dirección, rotación y suspensión con temporizadores adelantados mediante Playwright |
+| Muestra sin conexión | En ambos motores, acceso local con solicitudes externas bloqueadas, después modo desconectado. Logotipo, teclado, cambio de sede y fecha, día vacío y movimiento reducido. Dos generaciones con Node 22 y 24 comparadas con `cmp`. 35 151 bytes, SHA-256 `d16453061a090ff2048bdd78bd62f9b621ed2b1d5820a5eef9ee42d7e99ae506` |
+
+**Incidencias.** El lanzador de Chromium del sistema carecía de ejecutable. Se reutilizaron motores locales mediante `CHROMIUM_PATH` y `WEBKIT_PATH`, sin agregar dependencias. Al repetirse la ejecución se había limpiado el binario temporal de Chromium. Se volvió a extraer del paquete local y se repitieron ambas pruebas de navegador con éxito. En WebKit al redimensionar a 1280 × 720 la página llegó a 752 px de alto. Se ajustaron márgenes y altura del cartel proporcional al área visible y se repitieron ambos motores. WebKit impedía abrir incluso el archivo local con la desconexión simulada desde el inicio. Se permitió solo el archivo al cargar y se desconectó a continuación. Las versiones de Node emitieron avisos experimentales de proxy y SQLite al ejecutar herramientas en 22.
+
+**Lectura local.** Node 24 con `startUsers`, reloj de ensayo a las 18 h UTC, sesión de administración de demo-a, `fetch` secuencial y `performance.now()` hasta consumir el cuerpo. Cuatro recursos por vista sin carteles externos. CSS 6 226 B, JS 3 331 B, PNG 5 291 B. Primer HTML de cartelera 2 353 B en 8,78 ms y lobby 2 581 B en 3,62 ms. Totales respectivos 17 201 y 17 429 B de cuerpos, sin cabeceras ni compresión. Con la versión inicial, 30 solicitudes adicionales por vista devolvieron 204 con cero bytes de cuerpo. Mediana y p95 de 1,16 y 3,11 ms en cartelera, 1,15 y 1,95 ms en lobby. Un sondeo cada 30 segundos equivale a 120 por hora visible, sin contar reconexiones ni cambios de visibilidad. Es una estimación. Estas cifras no miden red pública, concurrencia, dispositivos físicos ni costes del proveedor.
+
+Reversión y uso en [VENUE_PAGES.md](VENUE_PAGES.md). Siguen pendientes las pruebas físicas, de escala y de publicación con acceso real.

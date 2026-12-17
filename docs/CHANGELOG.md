@@ -144,3 +144,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 - Copia diaria privada de la base local de ensayo y procesamiento diario de transportes ya disponibles. Control de fecha, duplicados, interrupciones, huellas e integridad al restaurar. Se conservaron los modos anteriores.
 - Recuperación gradual del historial y verificación por fila. Se redujo el máximo de memoria en la muestra grande. Consulta [evidencia y límites](TESTS.md) y [reversión](CONSOLIDATION.md).
 - Sin activación de servicios, conexión productiva de los observadores, migración de datos ni publicación de la red.
+
+## 2026-12-17 · 12 · Carteleras automáticas por sede
+
+**Sin publicar.** Desde la revisión d4414a0 del PR #16. Se agregan enlaces desde la gestión local, lectura por alias con permisos, día según zona, cartelera y lobby con actualización por versión. Se corrige el alto de los carteles al redimensionar en WebKit. La muestra reproducible funciona sin conexión con dos sedes ficticias. [Instrucciones y reversión](VENUE_PAGES.md) y [evidencias](TESTS.md). Sin cambios de datos reales, esquema, dependencias, Worker, automatizaciones ni publicación.
