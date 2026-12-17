@@ -35,7 +35,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 09 | Base de datos central — evitar duplicación | 2 Diseño / 3 Implementación | [Ensayo local](CENTRAL_DATABASE.md) · sin publicación |
 | 10 | Administración de usuarios — permisos | 2 Diseño / 3 Implementación | [Panel y permisos en ensayo local](USER_ACCESS.md) · sin publicación |
 | 11 | Gestor de sedes — crear cineclubes | 3 Implementación | [Gestor local de cineclubes, sedes y salas](VENUES.md) · En revisión, sin publicar |
-| 12 | Generador de páginas — carteleras automáticas | 3 Implementación | Pendiente |
+| 12 | Generador de páginas — carteleras automáticas | 3 Implementación | [Carteleras por sede](VENUE_PAGES.md) · En revisión, sin publicar |
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | Pendiente |
 | 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | Pendiente |
 | 15 | Aplicación multisede — red de consulta | 3 Implementación | Pendiente |
@@ -145,3 +145,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 11.2 · Consolidación de la operación · 17 de diciembre de 2026
 
 [Copias y controles de salida](CONSOLIDATION.md) probados en aislamiento, con recuperación diaria de la red local y de transportes entregados al proceso. Sin activación de tareas en Sites. 08–11 siguen sin publicar. Se conservan los 21 puntos originales y la etapa 12 permanece pendiente.
+
+## 12 · Carteleras automáticas por sede · 17 de diciembre de 2026
+
+**Sin publicar.** La administración de ensayo enlaza las páginas de consulta y lobby de cada sede. La muestra HTML permite comparar dos sedes ficticias sin iniciar un servidor. [Alcance y reversión](VENUE_PAGES.md). Las etapas 08–12 permanecen aisladas. Se mantienen los controles de [11.2](CONSOLIDATION.md) y los 21 puntos de la agenda. Detenerse antes de 13.

@@ -84,5 +84,8 @@ export function accessStore(db,{principals,coordinators=[]}){
    return {venue,revision:revision+1};
   });
  }
- return {places,list,change};
+ function canReadPage(venue,actor){
+  return directory.has(actor)&&(network.has(actor)||Boolean(localRole(db,venue,actor)));
+ }
+ return {places,list,change,canReadPage};
 }

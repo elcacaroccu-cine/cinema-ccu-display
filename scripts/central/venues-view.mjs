@@ -1,3 +1,4 @@
+import {pageLinks} from './pages.mjs';
 import {esc} from '../../dist/scripts/util.js';
 
 const input=(label,name,limit,value='',extra='')=>`<label>${label}<input required name="${name}" maxlength="${limit}" value="${esc(value)}" ${extra}></label>`;
@@ -15,7 +16,7 @@ export function venuePanel(view,form,coordinator){
   <nav><a href="/">Usuarios por sede</a><a href="#crear">Crear sede</a></nav>
   <h2>Red de exhibición</h2>
   <div class="team">${view.sites.map(s=>`<article><small>${esc(s.club)}</small><h3>${esc(s.name)}</h3>
-  <p>${esc(s.alias)} · ${esc(s.zone)}</p><a href="/sedes/${s.venue_id}" aria-label="Gestionar sede · ${esc(s.name)} · ${esc(s.alias)}">Gestionar sede</a></article>`).join('')}</div>
+  <p>${esc(s.alias)} · ${esc(s.zone)}</p><a href="/sedes/${s.venue_id}" aria-label="Gestionar sede · ${esc(s.name)} · ${esc(s.alias)}">Gestionar sede</a><nav>${pageLinks(s)}</nav></article>`).join('')}</div>
   <h2 id="crear">Crear sede</h2>
   <p>Para estrenar un cineclub, escribe su nombre. Para añadir otra sede, elige el cineclub de la lista y deja el nombre nuevo vacío.</p>
   ${form('Crear sede',`<fieldset><legend>1 · Cineclub</legend>
@@ -31,7 +32,7 @@ export function venuePanel(view,form,coordinator){
     <small>Prueba con apoyo o visitante. Usa solo datos ficticios.</small></fieldset>
    <button name="action" value="create">Guardar sede</button>`)}`;
  return `<h1>${esc(v.name)}</h1><nav>${coordinator?'<a href="/sedes">Cineclubes y sedes</a>':''}
-  <a href="/sede/${v.venue_id}">Usuarios de esta sede</a><a href="/">Inicio</a></nav>
+  <a href="/sede/${v.venue_id}">Usuarios de esta sede</a><a href="/">Inicio</a>${pageLinks(v)}</nav>
   <p>${esc(v.club)} · ${esc(v.alias)} · ${esc(v.zone)}</p>
   <h2>Datos de la sede</h2>${form('Editar sede',profile(v)+'<button name="action" value="profile">Guardar datos</button>')}
   <h2>Salas</h2><div class="team">${view.rooms.map(r=>{
