@@ -2,10 +2,10 @@
 import {readFileSync,writeFileSync,lstatSync,readdirSync,mkdirSync,realpathSync} from 'node:fs';
 import {join,resolve,basename,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {createBackup,restoreLocal,sha256,projectRoot,validateSnapshot} from '../recovery.mjs';
+import {createBackup,restoreLocal,restoreTransport,sha256,projectRoot,validateSnapshot} from '../recovery.mjs';
 
 function ensure(ok){if(!ok)throw Error('Inventario, huella o ubicación incorrecta. No se certificó la recuperación.')}
-export function unpack(source,expected,output){
+export function unpack(source,expected,output,{direct=false}={}){
  const input=realpathSync(source),parent=realpathSync(resolve(output,'..'));
  ensure(parent!==projectRoot&&!parent.startsWith(projectRoot+sep));
  const destination=join(parent,basename(resolve(output)));
@@ -13,7 +13,7 @@ export function unpack(source,expected,output){
  const manifest=get('inventario.json');
  ensure(sha256(manifest)===expected);
  const info=JSON.parse(manifest);
- ensure(info.format==='cinema-ccu-transport-v1'&&['sites-24','ensayo'].includes(info.source));
+ ensure(info.format==='cinema-ccu-transport-v1'&&['sites-24','sites-29','ensayo'].includes(info.source));
  const names=new Map();
  for(const f of info.files){
   ensure(/^(datos\/(catalog(-\d+|_history-\d+)|members|audit_log)\.json|media\/objeto-\d+)$/.test(f.name)&&!names.has(f.name));
@@ -29,18 +29,29 @@ export function unpack(source,expected,output){
   if(rev!==undefined)ensure(obj.revision===rev);
   return obj;
  };
- const tables={catalog:[row('catalog',info.revision)],catalog_history:info.history.map(v=>row('catalog_history',v)),members:row('members'),audit_log:row('audit_log')};
+ ensure(Number.isSafeInteger(info.revision)&&info.revision>=0);
+ ensure(Array.isArray(info.history)&&info.history.length<=100&&info.history.every(n=>Number.isSafeInteger(n)&&n>=0&&n<info.revision));
+ ensure(new Set(info.history).size===info.history.length);
+ function* history(){for(const v of info.history)yield row('catalog_history',v)}
+ const tables={catalog:[row('catalog',info.revision)],catalog_history:direct?[]:[...history()],members:row('members'),audit_log:row('audit_log')};
  const snapshot={format:'cinema-ccu-snapshot-v1',source:{kind:info.source,manifestSha256:expected},capturedAt:info.capturedAt,
   consistent:true,coverage:{catalog:'complete',catalog_history:'complete',members:'complete',audit_log:'complete',r2:'complete'},gaps:[],tables,media:info.media};
  const check=validateSnapshot(snapshot);
+ check.counts.catalog_history=info.history.length;
+ ensure(info.media.every(m=>/^media\/objeto-\d+$/.test(m.file)));
+ ensure(info.files.length===3+info.history.length+info.media.length);
  for(const [key,n] of Object.entries({...check.counts,r2:check.media}))ensure(n===info.counts[key]);
  const inventory=readdirSync(input,{recursive:true,withFileTypes:true});
  ensure(inventory.every(f=>f.isFile()||f.isDirectory())&&inventory.filter(f=>f.isFile()).length===info.files.length+1);
  mkdirSync(destination,{mode:0o700});
  const temp=join(destination,'entrada'),backup=join(destination,'respaldo'),restored=join(destination,'recuperado');
+ if(direct){
+  const result=restoreTransport(snapshot,info.history.length,history(),checked,restored);
+  ensure(names.size===0);
+  return result;
+ }
  mkdirSync(temp,{mode:0o700});mkdirSync(join(temp,'media'),{mode:0o700});
  for(const m of info.media){
-  ensure(/^media\/objeto-\d+$/.test(m.file));
   const body=checked(m.file);
   ensure(m.size===body.length&&m.sha256===sha256(body));
   writeFileSync(join(temp,m.file),body,{flag:'wx',mode:0o600});

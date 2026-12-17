@@ -25,7 +25,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
 | 01 | Auditoría integral — conocer el estado real | 1 Diagnóstico | Entregada para revisión: [AUDIT.md](AUDIT.md); cierre sin implementación |
-| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico y custodia confirmada de 153 · [Corte 164 verificado, guardado en disco pendiente de confirmar](RELEASE_11_1.md) |
+| 02 | Respaldo y entorno de desarrollo — proteger la operación | 1 Diagnóstico; soporte 3 Implementación | Cierre técnico y custodia confirmada de 153 · [Corte 164 verificado en origen y descarga con acuse del titular](RELEASE_11_1.md) |
 | 03 | Corrección de errores pendientes — estabilizar página y app | 1 Diagnóstico / 3 Implementación | Conciliación y UX-03 en Sites 29 |
 | 04 | Optimización de rendimiento — reducir carga y consumo | 1 Diagnóstico / 3 Implementación | [Rendimiento](PERFORMANCE.md) en Sites 29 |
 | 05 | Optimización del administrador — reducir trabajo operativo | 1 Diagnóstico / 3 Implementación | [ADM-01–07](ADMINISTRATION.md) en Sites 29 |
@@ -141,3 +141,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## Entrega 11.1 · 17 de diciembre de 2026
 
 [Publicación verificada en Sites 29](RELEASE_11_1.md) del alcance 03–07. La tabla recoge el estado vigente y las anotaciones anteriores conservan su contexto histórico. Se mantienen 08–11 en aislamiento y 12 sin iniciar. La autorización puntual se agotó con esta entrega.
+
+## 11.2 · Consolidación de la operación · 17 de diciembre de 2026
+
+[Copias y controles de salida](CONSOLIDATION.md) probados en aislamiento, con recuperación diaria de la red local y de transportes entregados al proceso. Sin activación de tareas en Sites. 08–11 siguen sin publicar. Se conservan los 21 puntos originales y la etapa 12 permanece pendiente.

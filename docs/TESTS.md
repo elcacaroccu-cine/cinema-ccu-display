@@ -403,3 +403,26 @@ Sobre c3ce2ec, `node --test --test-reporter=tap tests/*.test.mjs` en [Node 22.24
 - Copia final 164. Se controlaron versiones del inventario y se restauraron 63 entradas en una base local temporal. Historial de interrupciones, límites y resultado de descarga en [11.1](RELEASE_11_1.md). Se revisó que el archivo final tenga el Worker esperado y carezca de herramientas de ensayo o recuperación.
 - Sites 29 en Chrome. Vista de 1786 × 801 píxeles CSS. Tres paneles con altura visible y de contenido de 562 px, documento de 1786 × 801 y estado en línea. Se comprobaron los controles de imagen por archivo y URL, siete fondos, imagen propia, redes y patrocinadores sin guardar en producción. La PWA mostró primero la versión anterior. Al pulsar «Actualizar aplicación» aparecieron ambos enlaces a Facebook con imágenes cargadas y «Renta de salas de cine». Al abrirlo se mostraron el Asesor de Espacios y 2617, 2645 y 2514. Se observó la programación actual y ausencia de controles de administración y pantalla completa en la PWA. La ruta de resguardo dejó de servir la utilidad. Sin pruebas físicas ni alta de cuentas reales.
 - Tras actualizar la documentación se repitió la batería completa en ambas versiones de Node con 171/171 en cada una. Ambas compilaciones reprodujeron el servidor publicado. Se cotejó la secuencia de las 21 filas originales y se ejecutó git diff --cached --check.
+
+### Seguimiento del ZIP 164
+
+En Chrome se distinguieron los archivos 153, 162 y 164 por nombre y tamaño. El enlace de 164 correspondía a 182 272 856 bytes y 63 entradas comprobadas en origen. La descarga directa del enlace temporal no informó una ruta. Al activar el enlace con el teclado se recibió el evento de descarga y el titular dio acuse. Sin ruta disponible para leer de nuevo el archivo. Se comprobó la consistencia del registro JSON, el bloqueo de nuevas publicaciones, la agenda completa 00–20 y la ausencia de cambios fuera de la documentación.
+Regresión del seguimiento con node --test --test-reporter=tap tests/*.test.mjs. Node 22.24.0 y 24.24.0 pasaron 171/171 cada uno. El resultado de estas pruebas no certifica el ZIP local.
+
+## 2026-12-17 · Etapa 11.2 sin publicación
+
+Rama feat/etapa-11-2-2026-12-17, base c1c569e del PR #15. La revisión funcional tiene árbol e90fba08bd4d54ccedfddf26cf147907e508e033. Todo el ensayo se hizo con datos sintéticos y carpetas temporales. Sin archivos del titular.
+
+1. Node 24, pruebas de transporte, recuperación y base central tras extraer utilidades comunes, 33/33. El primer ensayo de continuidad dio 7/9. Una expectativa confundía el indicador de creación con el recibo persistido y el escenario intentaba duplicar una sala antes de comprobar las claves externas. Corregidos ambos casos, 9/9.
+2. Se ejecutaron los observadores con temporizador controlado, comprobando reintento tras error, espera de huella independiente y ausencia de duplicados. Sin esperar un día de reloj ni instalar servicios. Ensayos de permisos con dos sedes, suspensión preservada, imágenes, huella incorrecta, corrupción, enlace simbólico, esquema inesperado, referencias perdidas, carreras y cambios de inventario. Primera regresión completa 185/185 en cada versión.
+3. Durante la optimización el informe buscaba dos campos en el manifiesto anterior. Fallaron los casos de transporte directo y una medición. Se corrigió la lectura de alcance y procedencia desde la instantánea validada. Recuperación, continuidad y transporte 31/31. Se agregó compatibilidad de generaciones y rechazo de historial duplicado, transporte 10/10.
+4. Ejecución final con `node --test --test-reporter=tap tests/*.test.mjs` y `node scripts/build-worker.mjs` en Node 22.24.0 y 24.24.0. 186/186 en cada uno, cero fallos, cancelaciones u omisiones. La versión 22 advirtió sobre API experimentales. Ambos Workers coinciden con 11.1, SHA-256 9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c.
+5. `node scripts/ops/measure-continuity.mjs`. Muestra de 63 entradas y 182 124 780 bytes con 52 revisiones anteriores, dos cuentas ficticias, 52 registros y siete objetos de relleno que no son videos reproducibles. Una ejecución local por configuración, sin red, importes de memoria de todo el proceso. Se verificaron las cuatro tablas y siete objetos.
+
+| Ejecución | Tiempo | Máximo de memoria residente |
+| --- | ---: | ---: |
+| Node 24 antes de procesar por fila | 6661 ms | 1 962 116 KiB |
+| Node 24 después | 2710 ms | 234 144 KiB |
+| Node 22 después | 3069 ms | 214 180 KiB |
+
+Lecturas de control. Sites 29, de176786073d004f933cd4c8fc53b839414856b2. main bd40330566f3cd1aa742194c357d9d75d435eb88. Reglas 29728507 y 29728566 activas, sin actores exentos. Sin diferencias contra c1c569e en dist, worker, .openai, drizzle, .github, compilador o dependencias. No hubo prueba de cuentas reales separadas, guardado del ZIP del titular en disco, exportación de producción, dispositivos físicos o ejecución diaria desatendida en infraestructura real. Ver [operación y pendientes](CONSOLIDATION.md).

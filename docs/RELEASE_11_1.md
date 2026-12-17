@@ -29,3 +29,9 @@ El titular autorizó publicar las correcciones 03–07 tras los controles y conf
 ### Reversión operativa
 
 Si hay fallos de acceso o lectura, volver a la versión 26 de Sites, commit 0d9ac60f0fdea38f41782d50cf2309359dc6a125. Evitar 25, 27 y 28, que incluyen herramientas temporales. Antes de reanudar ediciones con el administrador anterior, comprobar la compatibilidad de los datos nuevos de presentación y preservar el último corte. Verificar la revisión actual, los medios, la sesión y las tres vistas, incluida la caché instalada. El retroceso de código conserva D1 y R2. No se ejecutó una reversión de 29 ni una prueba física de TV, Android o iPhone.
+
+## Seguimiento de la descarga · 17 de diciembre de 2026
+
+Objetivo y límites. Recuperar la copia ya verificada del corte 164 desde la pestaña privada original. Evitar confundirla con 153 o 162 y conservar el archivo fuera del repositorio. Sin nueva exportación, cambios de producción, compras ni permisos adicionales. Para corregir este registro, revertir únicamente el commit documental mediante otro commit en la rama.
+
+Resultado posterior al punto 3. Se identificó Cinema_CCU_D1_R2_rev164.zip por revisión, 63 entradas y 182 272 856 bytes. Chrome notificó el evento de descarga y el titular dio acuse. Se registra la descarga por separado de una verificación del archivo en disco. Chrome no proporcionó la ruta final. No se hizo una nueva lectura del ZIP descargado. La comprobación de integridad corresponde al archivo generado en la pestaña privada.

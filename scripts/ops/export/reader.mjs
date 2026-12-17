@@ -1,5 +1,5 @@
 // Data stay in the owner's browser. Verify each record after restoring the generated archive.
-export async function exportAndCheck(post,archive,temporary,progress,source){
+export async function exportAndCheck(post,archive,temporary,progress,source,writeEntry){
  const enc=new TextEncoder(),dec=new TextDecoder();
  const requireOK=(ok,msg)=>{if(!ok)throw Error(msg)};
  const hash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -19,7 +19,9 @@ export async function exportAndCheck(post,archive,temporary,progress,source){
  const add=async (name,bytes)=>{
   requireOK(!seen.has(name),'Archivo duplicado.');seen.add(name);
   const entry={name,size:bytes.length,sha256:await hash(bytes)};
-  proof.push(entry);records.push({name,bytes});
+  proof.push(entry);
+  if(writeEntry)await writeEntry(name,bytes);
+  else records.push({name,bytes});
   return entry;
  };
  const json=(name,value)=>add(name,enc.encode(JSON.stringify(value)));
@@ -53,6 +55,8 @@ export async function exportAndCheck(post,archive,temporary,progress,source){
  const info={format:'cinema-ccu-transport-v1',capturedAt:new Date().toISOString(),source,counts,revision:index.current[0].revision,
   history:index.history.map(x=>x.revision),media,files:[...proof]};
  const manifest=await json('inventario.json',info);
+ // Offline runner persists each entry and checks it through unpack + restoreLocal.
+ if(writeEntry)return {revision:info.revision,sha256:manifest.sha256};
  progress('Creando ZIP verificado',0,1);
  const {zip,read}=await archive(records);
  for(const record of records)record.bytes=null;

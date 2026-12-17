@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {mkdtempSync,mkdirSync,rmSync,readdirSync,readFileSync,writeFileSync,symlinkSync,existsSync,chmodSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {daily,watch,recoverCopy} from '../scripts/ops/continuity.mjs';
+import {populate,day} from '../scripts/central/rehearse.mjs';
+import {centralStore} from '../scripts/central/store.mjs';
+import {accessStore} from '../scripts/central/access.mjs';
+import {directory} from '../scripts/central/users.mjs';
+import {projectRoot,sha256} from '../scripts/ops/recovery.mjs';
+import {pueblaDay} from '../dist/app/branding.js';
+
+function sandbox(t){
+ const dir=mkdtempSync(join(tmpdir(),'ccu112-'));
+ const folder=name=>{const p=join(dir,name);mkdirSync(p,{mode:0o700});return p};
+ const opts={kind:'central',root:folder('copies'),media:folder('objects'),database:join(dir,'source.sqlite')};
+ const db=new DatabaseSync(opts.database);
+ t.after(()=>{db.close();rmSync(dir,{recursive:true,force:true})});
+ const store=populate(db,opts.media),access=accessStore(db,directory);
+ const place=join(opts.root,'central-'+pueblaDay()),restore=join(dir,'recovered');
+ return {opts,db,store,access,place,restore,dir};
+}
+const icon=readFileSync(new URL('../dist/app/cinema-icon-180.png',import.meta.url));
+const a='demo-a',b='demo-b',operator='operador';
+function add(store,venueId,revision){
+ store.addImage({venueId,principal:'admin-'+venueId,requestId:'add',revision},'poster','image/png',icon);
+}
+
+test('11.2 · One daily cut captures both venues, images, roles, logs and suspensions',async t=>{
+ const {opts,store,access,place,restore}=sandbox(t);
+ add(store,a,2);add(store,b,1);
+ access.change(a,'admin-demo-a',{action:'suspend',revision:0,target:operator,requestId:'suspend'});
+ const copy=await daily(opts);
+ assert.deepEqual(copy.report,{venues:2,media:2});
+ assert.equal(copy.created,true);
+ assert.deepEqual(await daily(opts),{...copy,created:false});
+ assert.equal(readdirSync(opts.root).length,1);
+ assert.throws(()=>recoverCopy(place,'0'.repeat(64),restore));
+ assert.equal(existsSync(restore),false);
+ const {created,...stored}=copy;assert.deepEqual(recoverCopy(place,copy.sha256,restore),stored);
+ assert.throws(()=>recoverCopy(place,copy.sha256,restore));
+ const db=new DatabaseSync(join(restore,'central.sqlite'));
+ try{
+  const recovered=centralStore(db,join(restore,'media')),users=accessStore(db,directory);
+  for(const venue of [a,b]){
+   assert.deepEqual(recovered.state(venue,day),store.state(venue,day));
+   assert.deepEqual(recovered.image(venue,'admin-'+venue,'poster'),icon);
+  }
+  assert.deepEqual(users.list(a,'admin-demo-a'),access.list(a,'admin-demo-a'));
+  assert.deepEqual(users.places(operator).map(v=>v.venueId),[b]);
+  assert.throws(()=>recovered.image(a,operator,'poster'),{status:403});
+  assert.throws(()=>recovered.image(b,'admin-demo-a','poster'),{status:403});
+  assert.deepEqual(db.prepare('PRAGMA foreign_key_check').all(),[]);
+ }finally{db.close()}
+});
+test('11.2 · Missing administrator, unrecognized schema or FK drift cannot pass recovery',async t=>{
+ const {db,opts}=sandbox(t);
+ db.exec("UPDATE memberships SET active=0 WHERE role='Administrador'");
+ await assert.rejects(daily(opts),/administrador/);
+ db.exec("UPDATE memberships SET active=1 WHERE role='Administrador'; CREATE TABLE surprise(x)");
+ await assert.rejects(daily(opts),/Esquema/);
+ db.exec("DROP TABLE surprise; PRAGMA foreign_keys=OFF; UPDATE rooms SET venue_id='wrong' WHERE venue_id='demo-a'");
+ await assert.rejects(daily(opts),/Integridad/);
+ assert.deepEqual(readdirSync(opts.root),[]);
+});
+test('11.2 · Bad bytes, links and missing images leave no successful cut',async t=>{
+ const {store,opts}=sandbox(t);add(store,a,2);
+ const path=join(opts.media,readdirSync(opts.media)[0]);
+ writeFileSync(path,'bad');await assert.rejects(daily(opts),/dañada/);
+ rmSync(path);await assert.rejects(daily(opts),/ENOENT/);
+ symlinkSync(opts.database,path);await assert.rejects(daily(opts),/enlaces/);
+ assert.deepEqual(readdirSync(opts.root),[]);
+});
+test('11.2 · Damaged archive is never silently reused or overwritten',async t=>{
+ const {opts,place,restore}=sandbox(t);
+ const copy=await daily(opts),file=join(place,'data','central.sqlite');
+ writeFileSync(file,'damage');
+ await assert.rejects(daily(opts),/Huella/);
+ assert.throws(()=>recoverCopy(place,copy.sha256,restore),/Huella/);
+ assert.equal(readFileSync(file,'utf8'),'damage');
+ assert.equal(readdirSync(opts.root).length,1);
+});
+test('11.2 · Output must stay outside Git, private and link-free',async t=>{
+ const {opts,dir}=sandbox(t);
+ await assert.rejects(daily({...opts,root:projectRoot}),/repositorio/);
+ const link=join(dir,'link');symlinkSync(opts.root,link,'dir');
+ await assert.rejects(daily({...opts,root:link}),/enlaces/);
+ if(process.platform!=='win32'){
+  chmodSync(opts.root,0o755);await assert.rejects(daily(opts),/0700/);
+ }
+});
+test('11.2 · Simultaneous runs produce only one complete backup',async t=>{
+ const {opts,place,restore}=sandbox(t);
+ const results=await Promise.allSettled([daily(opts),daily(opts)]);
+ assert.equal(results.filter(r=>r.value?.created).length,1);
+ assert.equal(readdirSync(opts.root).length,1);
+ const receipt=results.find(r=>r.value?.created).value;
+ assert.equal(recoverCopy(place,receipt.sha256,restore).report.venues,2);
+});
+test('11.2 · Scheduler retries a failed cut, stops, and does not overwrite a success',async t=>{
+ const {opts,store}=sandbox(t);add(store,a,2);
+ const image=join(opts.media,readdirSync(opts.media)[0]);rmSync(image);
+ let next,first,cleared=false;
+ const called=new Promise(resolve=>{first=resolve}),events=[];
+ const stop=watch(opts,event=>{events.push(event);first()},{
+  timer:(fn,ms)=>{assert.equal(ms,900000);next=fn;return 1},clear:key=>{cleared=key===1}
+ });
+ await called;
+ assert.equal(events[0].ok,false);
+ assert.equal(JSON.stringify(events[0]).includes(opts.root),false);
+ writeFileSync(image,icon);
+ await next();await next();
+ assert.deepEqual(events.map(e=>e.ok),[false,true]);stop();assert.ok(cleared);
+});
+test('11.2 · Day rolls over at Puebla midnight, not UTC midnight',()=>{
+ assert.equal(pueblaDay(new Date('2026-12-18T05:59:59Z')),'2026-12-17');
+ assert.equal(pueblaDay(new Date('2026-12-18T06:00:00Z')),'2026-12-18');
+});
+test('11.2 · CLI avoids private names on failure and reopens the stored database',t=>{
+ const {opts,place,restore}=sandbox(t);
+ const cli=(...args)=>spawnSync(process.execPath,['scripts/ops/continuity.mjs',...args],{cwd:projectRoot,encoding:'utf8'});
+ const r=cli('central',opts.database,opts.media,opts.root);
+ assert.equal(r.status,0);const {sha256:hash}=JSON.parse(r.stdout);
+ assert.equal(hash,sha256(readFileSync(join(place,'data','central.sqlite'))));
+ assert.equal(cli('restore',place,hash,restore).status,0);
+ const bad=cli('restore',place,hash,restore);
+ assert.equal(bad.status,1);assert.equal(bad.stderr.includes(restore),false);
+});

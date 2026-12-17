@@ -193,3 +193,12 @@ MUL-01–06, HIS-13 y HIS-14. Alta transaccional de cineclub, varias sedes por c
 ## Estado al 17 de diciembre de 2026 · 11.1
 
 La excepción autorizada cubre una publicación de 03–07 en Sites. Los requisitos anteriores y HIS-01–19 se conservan. UX-03 se observó en el lobby. UX-01 y UX-02 se comprobaron en la PWA tras actualizarla. ADM-01–07 se incluyen en la entrega, con inspección de controles en producción y pruebas de escritura limitadas al ensayo privado. El detalle de cobertura y sus límites figura en [TESTS](TESTS.md) y [11.1](RELEASE_11_1.md). Las pruebas físicas siguen pendientes. Las funciones multisede 08–11 se mantienen aisladas.
+
+Seguimiento de 11.1. Distinguir entre comprobación de integridad en origen, descarga con acuse del titular y relectura independiente en disco. Para 164 se observaron las dos primeras. [Evidencia](RELEASE_11_1.md).
+
+## Etapa 11.2 · 17 de diciembre de 2026
+
+- HIS-10–14 y HIS-19. Conservar el lector anterior y controlar antigüedad, integridad de medios, historial y restauración por versión. Un día sin entrada comprobable debe generar fallo y conservar el corte anterior.
+- MUL-01–04. Respaldar toda la red de prueba, verificar claves, funciones locales y roles después de recuperar. Rechazar sedes sin administrador, cruce de acceso entre sedes y contenido corrupto. La recuperación no activa cuentas en el directorio real.
+- MUL-05–06. Medir tiempo y memoria, programar por fecha de Puebla y comprobar el límite de medianoche. Conservación de los datos de cada zona. Dispositivos físicos pendientes.
+- El [procedimiento 11.2](CONSOLIDATION.md) delimita los pendientes de activación externa, permisos de operador y validación previa a cualquier publicación.
