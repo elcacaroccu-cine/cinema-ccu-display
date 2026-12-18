@@ -5,7 +5,7 @@ import {sha256} from '../ops/recovery.mjs';
 import {atomic,check,enableKeys,id,localRole} from './store.mjs';
 
 const normalized=s=>s.normalize('NFC').toLowerCase();
-function clean(value,limit){
+export function clean(value,limit){
  check(typeof value==='string'&&!/[\p{Cc}\p{Cf}]/u.test(value),'Texto no válido.');
  const text=value.normalize('NFC').trim().replace(/\s+/g,' ');
  check(text.length>0&&text.length<=limit,'Falta un dato o excede el límite.');

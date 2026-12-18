@@ -12,6 +12,8 @@ import {populate,scenario} from './rehearse.mjs';
 import {venueStore} from './venues.mjs';
 import {venuePanel} from './venues-view.mjs';
 import {venuePages,pageLinks} from './pages.mjs';
+import {distributionStore} from './distribution.mjs';
+import {distributionPanel} from './distribution-view.mjs';
 import {check} from './store.mjs';
 
 export const directory={
@@ -57,6 +59,7 @@ export async function startUsers({now}={}){
   const program=populate(db,null);
   const access=accessStore(db,directory);
   const settings=venueStore(db,directory);
+  const distribution=distributionStore(db,directory);
   const pages=venuePages(db,program,access,{now});
   const profile=db.prepare('SELECT alias FROM venue_profiles WHERE venue_id=?');
   const receipts=new Map();
@@ -67,37 +70,49 @@ export async function startUsers({now}={}){
     if(path.startsWith('/cartelera/'))return pages.handle(actor,req);
     const venues=access.places(actor);
     const coordinator=directory.coordinators.includes(actor);
+    const distributionRoute=/^\/distribucion(?:\/([a-zA-Z0-9_-]+))?$/.exec(path);
     const network=path==='/sedes'&&coordinator;
     const site=venues.find(v=>path==='/sedes/'+v.venueId&&v.manage);
-    const editing=network||Boolean(site),scope=site?.venueId??'';
+    const editing=network||Boolean(site),scope=distributionRoute?.[1]??site?.venueId??'';
     const venue=venues.find(v=>path==='/sede/'+v.venueId&&v.manage);
-    check(editing||venue||path==='/'&&req.method==='GET','Esta sede no está disponible para tu cuenta.',403);
+    check(distributionRoute||editing||venue||path==='/'&&req.method==='GET','Esta sede no está disponible para tu cuenta.',403);
     if(req.method==='POST'){
      const form=await req.formData();
-     for(const key of form.keys())check(form.getAll(key).length===1,'Campo repetido.');
      const command=Object.fromEntries(form);
-     if(!editing&&command.action==='remove'){
+     for(const key of new Set(form.keys())){
+      if(distributionRoute&&command.action==='send'&&['films','venues'].includes(key)){
+       command[key]=form.getAll(key).filter(v=>key!=='films'||v!=='');
+      }else check(form.getAll(key).length===1,'Campo repetido.');
+     }
+     if(!distributionRoute&&!editing&&command.action==='remove'){
       check(command.confirm==='yes','Confirma la baja antes de continuar.');
       delete command.confirm;
      }
      check(/^(0|[1-9][0-9]*)$/.test(command.revision),'Revisión no válida.');
      command.revision=Number(command.revision);
-     const saved=editing?settings.change(actor,scope,command):access.change(venue.venueId,actor,command);
+     const saved=distributionRoute?distribution.change(actor,scope,command):editing?settings.change(actor,scope,command):access.change(venue.venueId,actor,command);
      const receipt=randomUUID();
      receipts.set(actor,{path,receipt,revision:saved.revision});
      return new Response(null,{status:303,headers:{Location:path+'?guardado='+receipt}});
     }
-    const links=venues.map(v=>v.manage?`<a href="/sede/${v.venueId}" ${v===venue?'aria-current="page"':''}>${esc(v.name)}</a>`:
-      `<span>${esc(v.name)} · ${esc(v.role)} ${pageLinks({...v,...profile.get(v.venueId)})}</span>`).join('');
-    const view=editing?settings.view(actor,scope):venue?access.list(venue.venueId,actor):null;
+    const links=venues.map(v=>{
+     const venueLink=v.manage?`<a href="/sede/${v.venueId}" ${v===venue?'aria-current="page"':''}>${esc(v.name)}</a>`:
+      `${esc(v.name)} · ${esc(v.role)} ${pageLinks({...v,...profile.get(v.venueId)})}`;
+     const inbox=['Administrador','Programación'].includes(v.role)?
+      ` <a href="/distribucion/${v.venueId}" aria-label="Propuestas de ${esc(v.name)}">Propuestas</a>`:'';
+     return `<span>${venueLink}${inbox}</span>`;
+    }).join('');
+    const view=distributionRoute?distribution.view(actor,scope):editing?settings.view(actor,scope):venue?access.list(venue.venueId,actor):null;
     const last=receipts.get(actor);
     const confirmed=last&&last.path===path&&last.receipt===url.searchParams.get('guardado')&&view?.revision===last.revision;
     if(confirmed)receipts.delete(actor);
     const intro=`<p>Sesión de prueba · ${esc(actor)}</p>`;
+    if(distributionRoute)return html(intro+(confirmed?'<p role="status">Cambio registrado en el ensayo editorial.</p>':'')+
+     distributionPanel(view,forms(path,view)));
     if(editing)return html(intro+(confirmed?'<p role="status">Cambios guardados en el ensayo.</p>':'')+
      venuePanel(view,forms(path,view),coordinator));
     return html(intro+`<h1>Usuarios por sede</h1>
-     ${coordinator?'<a href="/sedes">Cineclubes y sedes</a>':''}
+     ${coordinator?'<a href="/sedes">Cineclubes y sedes</a> <a href="/distribucion">Distribución cinematográfica</a>':''}
      <nav aria-label="Sedes">${links||'Sin sedes asignadas.'}</nav>
      ${view?`<h2>${esc(venue.name)}</h2>${confirmed?'<p role="status">Cambio guardado en esta sede de prueba.</p>':''}<a href="/sedes/${venue.venueId}">Datos de la sede y salas</a>${panel(view,actor,forms(path,view))}`:
       '<p>Solo quienes administran una sede pueden gestionar sus accesos.</p>'}`);

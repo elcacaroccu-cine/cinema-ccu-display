@@ -30,3 +30,7 @@ legend{color:#94182b;font-weight:700;padding-right:1rem}
 fieldset small{flex-basis:100%}
 .team article{min-width:0}
 select{min-width:0}
+.destination{padding:.7rem 0;border-top:1px solid #cdc2b5}
+.destination b{color:#891326}
+fieldset details{flex:1 1 100%;min-width:0}
+fieldset details label{display:block;margin-top:.6rem}
