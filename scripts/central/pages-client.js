@@ -52,6 +52,15 @@
  mount();
  let pending=false;
  const status=document.querySelector('[role=status]');
+ const licensed=document.body.hasAttribute('data-licensed');
+ function hideProgram(){
+  if(!licensed)return;
+  document.querySelector('.cards').hidden=true;
+  const controls=document.querySelector('.rotation');
+  if(controls)controls.hidden=true;
+  document.querySelector('.heading').hidden=true;
+  status.textContent='Verificando disponibilidad de la cartelera';
+ }
  async function refresh(){
   if(document.hidden||pending)return;
   pending=true;
@@ -60,17 +69,22 @@
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{
    const result=await fetch(url,{cache:'no-store',signal:controller.signal,redirect:'error'});
-   if(result.status===204){status.textContent='';return}
+   if(result.status===204){
+    if(licensed&&document.querySelector('.cards').hidden)location.reload();
+    status.textContent='';return;
+   }
    if([401,403,404].includes(result.status)){
     dispose();document.body.textContent='Esta cartelera ya no está disponible.';clearInterval(poll);return;
    }
    if(result.status!==200)throw Error();
-   if(document.activeElement?.closest('form')){status.textContent='Actualización pendiente';return}
+   hideProgram();
+   if(!licensed&&document.activeElement?.closest('form')){status.textContent='Actualización pendiente';return}
    location.reload();
-  }catch{status.textContent='Sin conexión · Última cartelera disponible'}
+  }catch{hideProgram();status.textContent=licensed?'Sin conexión · Cartelera pendiente de verificación':'Sin conexión · Última cartelera disponible'}
   finally{clearTimeout(timeout);pending=false}
  }
  const poll=setInterval(refresh,30000);
  document.addEventListener('visibilitychange',refresh);
  window.addEventListener('online',refresh);
+ if(licensed)window.addEventListener('offline',hideProgram);
 })();

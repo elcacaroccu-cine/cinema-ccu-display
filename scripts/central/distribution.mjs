@@ -132,5 +132,5 @@ export function distributionStore(db,{principals,coordinators=[]}){
    return {revision:next};
   });
  }
- return {view,change};
+ return {view,change,authorize};
 }
