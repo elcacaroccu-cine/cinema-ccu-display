@@ -234,3 +234,15 @@ Criterios de la [prueba de derechos](RIGHTS.md). Se conservan los requisitos ant
 | MUL-01–03, HIS-01–03 | Propuesta aceptada, permiso por título y revisión, versión, sede y sala. Fechas inclusivas, hasta cinco horarios por día, cupo limitado o ilimitado y modalidad de entrada | Acuerdos que compartan límites entre obras o sedes, excepciones contractuales, revisión documental |
 | HIS-05–07, HIS-11–13, MUL-02 | Revalidación de pantalla, sala, cartel, cupo, siguiente fecha, retiro y revocación. Separación entre coordinación y programación. Ocultación al detectar desconexión en la pantalla de ensayo | Identidad institucional, aplicaciones desplegadas y pruebas físicas |
 | HIS-14, MUL-05–06 | Bitácora, reversión de una reserva incompleta y restauración integral de permisos, consumos y revocaciones | Carga concurrente, escala, reconciliación con convenios y cortes externos antes de iniciar un piloto |
+
+## 15 · Aplicación multisede · 18 de diciembre de 2026
+
+Criterios de [consulta en red](NETWORK_APP.md) para el ensayo. Siguen vigentes HIS-01–19.
+
+| Requisitos | Probado en aislamiento | Pendiente |
+|---|---|---|
+| MUL-01 y MUL-03, HIS-01–03 | Comparar y elegir sede, buscar título sin acentos, filtrar entrada libre, ver horarios por sala, versión y precio. Fechas relativas en cada zona y fecha concreta en el servidor | Identidad por institución, aprobación del directorio real y catálogo de imágenes públicas |
+| MUL-02, HIS-11–13 y HIS-17–19 | Solo lectura. Lista explícita en servidor, revocación, datos mínimos, iconos oficiales y manifiesto limitado a la ruta de ensayo. El visitante carece de acceso a carteleras privadas | Dominio, acceso público, integración con la PWA y decisión de instalación |
+| MUL-05–06 | Cambio de día, teclado, controles de 44 px, respuesta tardía, desconexión y retorno en dos motores. Mediciones locales reproducibles | Dispositivos físicos, lectores de pantalla, concurrencia y costes en el proveedor |
+
+Sin migración MUL-04. La aplicación informativa de ensayo nunca sustituye el lobby o el administrador.

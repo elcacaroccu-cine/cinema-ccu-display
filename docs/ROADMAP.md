@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-17, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-18, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -38,7 +38,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 12 | Generador de páginas — carteleras automáticas | 3 Implementación | [Carteleras por sede](VENUE_PAGES.md) · En revisión, sin publicar |
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | [Distribución editorial](DISTRIBUTION.md) · En revisión local, sin publicar |
 | 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | [Control de derechos](RIGHTS.md) · En revisión local, sin publicar |
-| 15 | Aplicación multisede — red de consulta | 3 Implementación | Pendiente |
+| 15 | Aplicación multisede — red de consulta | 3 Implementación | [Aplicación de consulta](NETWORK_APP.md) · En revisión local, sin publicar |
 | 16 | Cultura cinematográfica — contenidos | 3 Implementación | Pendiente |
 | 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | Pendiente |
 | 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | Pendiente |
@@ -157,3 +157,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 14 · Control de derechos · 18 de diciembre de 2026
 
 **Sin publicar.** [Autorizaciones por obra, revisión, sede, sala y versión](RIGHTS.md) en el servidor de ensayo. La aceptación editorial sigue separada del permiso. Se conservan los controles de 11.2 y los 21 puntos de la agenda. No se inicia 15.
+
+## 15 · Aplicación multisede · 18 de diciembre de 2026
+
+**Sin publicar.** Se comparan funciones autorizadas de dos sedes ficticias en una [consulta de red](NETWORK_APP.md) independiente. Se conserva la agenda 00–20, los controles de 11.2 y la aplicación pública actual. Quedan pendientes el alta de sedes para consulta real, la validación en dispositivos y una decisión de integración. La etapa 16 sigue sin iniciar.

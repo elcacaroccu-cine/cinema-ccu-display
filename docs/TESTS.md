@@ -482,3 +482,22 @@ El recorrido HTML de 17 062 bytes se comprobó por separado antes de la interrup
 Incidencia. El primer selector de sala de la prueba de navegador agotó el tiempo. Se localizaron sala y entrada por rol y nombre accesible y se repitió todo el recorrido. Se usaron CHROMIUM_PATH y WEBKIT_PATH con motores externos al repositorio. Node 22 emitió advertencias experimentales de proxy y SQLite al generar el ejemplo. Tras las pruebas completas el entorno quedó desconectado durante la sincronización de documentación. Al reconectarse se verificó el árbol de 1442ff3 y se repitió la suite completa. Pasaron 216 de 216 en Node 22.24.0 y 216 de 216 en Node 24.24.0, sin omisiones.
 
 Medición de lectura con Node 24, reloj del servidor en el 18 de enero de 2027 y estado inicial antes de nuevas propuestas. Se hicieron 30 consultas HTTP locales seguidas por ruta, desde fetch hasta consumir el cuerpo. Coordinación usó 1 034 bytes de HTML, mediana 4,36 ms y p95 11,18 ms. Sede A usó 850 bytes, mediana 3,19 ms y p95 6,57 ms. Lobby A usó 2 595 bytes, mediana 5,79 ms y p95 9,49 ms. No incluye CSS, JavaScript, imágenes, renderizado ni red externa. No se midieron concurrencia ni dispositivos físicos. No se utilizaron licencias, contratos ni cuentas reales.
+
+## 15 · Consulta de la red · 18 de diciembre de 2026
+
+**Sin publicar.** Base 7d6b2e3, plan 725d8a1, aplicación 3735ff0 y corrección con pruebas 3409e79. El árbol de trabajo comprobado coincide con GitHub en 8c52874486762d13556b94ccc780a417c86c42a3. Servidor en bucle local, SQLite en memoria y datos ficticios. [Instrucciones y reversión](NETWORK_APP.md).
+
+| Comando o prueba | Resultado |
+|---|---|
+| `node --test tests/{pages,rights,access}.test.mjs` | 31/31 tras implementar la consulta |
+| `node --test tests/network.test.mjs` | 9/9 nuevos. Sedes explícitas, día y zona local, permisos obligatorios, retiro, cancelación, salas suspendidas, filtros de campos, controles HTTP, manifiesto y muestra |
+| `node --test --test-reporter=tap tests/*.test.mjs` | 225/225 en Node 22.24.0 y 225/225 en 24.24.0, sin omisiones ni fallos. Repetido tras corregir foco y marca |
+| `node scripts/build-worker.mjs` | Mismo SHA-256 en ambas versiones y en 14, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `python tests/network-browser.py` | Chromium 141.0.7390.0 y WebKit 26.5. Teclado, 320, 390, 768 y 1280 px, controles de 44 px de alto o más, filtros, retorno por enlace, siguiente función, respuesta tardía, comprobación 204 al avanzar el reloj, desconexión y recuperación. Muestra sin red y reinicio de filtros |
+| `python tests/venues-browser.py` | Chromium. Orden de foco, alta, salas, accesos y rechazo entre sedes |
+| `python tests/distribution-browser.py`, `python tests/pages-browser.py` y `python tests/rights-browser.py` | Ambos motores. Ciclos, retirada, administración, lobby, permisos, sincronización simulada y muestras |
+| `node scripts/central/network-sample.mjs ../Cinema_CCU_Red_15.html` | 23 119 bytes idénticos en ambos Node. SHA-256 `e2c314f9570de43c9ce68d887e0572709b4f87837e048d51a40c96cb36314287` |
+
+Incidencias corregidas. Faltaba el ámbito central explícito al generar la muestra. El enlace de la red desplazó el primer acceso de teclado de Coordinación y se movió detrás de la navegación. Se ajustó la separación del encabezado móvil. El binario temporal de Chromium se recuperó desde la instalación de pruebas. Se sustituyó una espera que requería evaluación prohibida por CSP por un atributo de prueba. Se usaron CHROMIUM_PATH y WEBKIT_PATH externos. Node 22 advirtió del carácter experimental de proxy y SQLite. Tras una desconexión del entorno se recuperaron los registros y se cotejó el árbol en GitHub.
+
+Medición con Node 24, 30 GET secuenciales por ruta en el ensayo con dos sedes, cinco funciones y reloj de servidor el 18 de enero de 2027. Se midió desde fetch hasta consumir el cuerpo. El HTML de 1 823 bytes tardó 1,64 ms de mediana y 9,35 ms p95. La agenda JSON de 802 bytes tardó 5,17 ms de mediana y 9,46 ms p95. La validación 204 de cero bytes tardó 6,31 ms de mediana y 12,95 ms p95. El cliente ocupa 6 639 bytes, la hoja final 4 967, el símbolo 5 291 y el manifiesto 520. Son tamaños sin cabeceras. La medición de latencia precede al ajuste de CSS y al cambio de orden en administración. El 204 conserva el coste de lectura. Sin medición de concurrencia, dispositivos físicos, instalación, lectores de pantalla, red pública o costes de proveedor.
