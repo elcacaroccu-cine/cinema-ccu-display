@@ -156,3 +156,37 @@ test('13 · A network backup restores proposals and responses and rejects a part
  mkdirSync(root,{mode:0o700});
  await assert.rejects(daily({...opts,root}),/incompatible/);
 });
+
+test('14 · Network recovery preserves a revoked grant, reserved quota and private history',async t=>{
+ const {db,opts,place,store,restore}=sandbox(t);
+ const {venueStore}=await import('../scripts/central/venues.mjs');
+ const {distributionStore}=await import('../scripts/central/distribution.mjs');
+ const {rightsStore}=await import('../scripts/central/rights.mjs');
+ const {venuePages}=await import('../scripts/central/pages.mjs');
+ const now=()=>new Date(day+'T18:00:00Z'),net='coordinacion';
+ venueStore(db,directory);
+ const d=distributionStore(db,directory),r=rightsStore(db,d,store,{now});
+ d.change(net,'',{action:'send',films:['film-01'],cycle:'',venues:[a],revision:0,requestId:'s'});
+ const offer=d.view(operator,a).offers[0].offer;
+ d.change(operator,a,{action:'accept',offer,revision:1,requestId:'a'});
+ r.change(net,'',{action:'issue',venue:a,offer,film:'film-01',room:'r1',edition:'Subtitulada',start:day,end:day,
+  admission:'free',quota:'2',holder:'Prueba',reference:'E-14',confirm:'yes',revision:0,requestId:'grant'});
+ const grant=r.view(operator,a).grants[0].grant;
+ r.change(operator,a,{action:'schedule',grant,start:day,end:day,times:'11:00',price:'0',revision:1,requestId:'reserve'});
+ r.change(net,'',{action:'revoke',grant,reason:'Ensayo',confirm:'yes',revision:2,requestId:'revoke'});
+ const copy=await daily(opts);
+ recoverCopy(place,copy.sha256,restore);
+ const restored=new DatabaseSync(join(restore,'central.sqlite'));
+ try{
+  const p=centralStore(restored,join(restore,'media'));
+  const back=rightsStore(restored,distributionStore(restored,directory),p,{now});
+  assert.deepEqual(back.view(net,''),r.view(net,''));
+  assert.equal(back.view(operator,a).grants[0].used,1);
+  assert.equal(back.view(operator,a).grants[0].state,'Revocada');
+  assert.deepEqual(venuePages(restored,p,accessStore(restored,directory),{now}).read(operator,a,day).cards,[]);
+ }finally{restored.close()}
+ db.exec('DROP VIEW licensed_slots');
+ const root=join(opts.root,'partial14');
+ mkdirSync(root,{mode:0o700});
+ await assert.rejects(daily({...opts,root}),/incompatible/);
+});

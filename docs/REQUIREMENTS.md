@@ -224,3 +224,13 @@ Alcance de [ensayo editorial](DISTRIBUTION.md) derivado de las etapas 08–12. L
 | MUL-01–03, HIS-01–03 | Ficha central de título y año con revisiones. Una película o un ciclo ordenado para destinos explícitos. Se conservan los envíos previos y la programación de las sedes | Condiciones de exhibición, versiones de copia, autorizaciones y entrega de materiales |
 | MUL-02, HIS-11–13 | Coordinación propone y retira por destino. Administración o Programación responden localmente. Permisos vigentes, revisión, registro y reintentos. El lobby y la PWA quedan independientes | Usuarios y carga en entorno autenticado. La bandeja se actualiza por solicitud |
 | HIS-14, MUL-05–06 | Copia de red anterior o ampliada, restauración aislada y rechazo de esquema incompleto. Pruebas y mediciones locales | Piloto físico, continuidad del proveedor, escala y paginación |
+
+## 14 · Autorizaciones de exhibición · 18 de diciembre de 2026
+
+Criterios de la [prueba de derechos](RIGHTS.md). Se conservan los requisitos anteriores. Las condiciones elegidas son criterios de ensayo pendientes de cotejar con convenios reales.
+
+| Referencias | Verificado en aislamiento | Pendiente |
+|---|---|---|
+| MUL-01–03, HIS-01–03 | Propuesta aceptada, permiso por título y revisión, versión, sede y sala. Fechas inclusivas, hasta cinco horarios por día, cupo limitado o ilimitado y modalidad de entrada | Acuerdos que compartan límites entre obras o sedes, excepciones contractuales, revisión documental |
+| HIS-05–07, HIS-11–13, MUL-02 | Revalidación de pantalla, sala, cartel, cupo, siguiente fecha, retiro y revocación. Separación entre coordinación y programación. Ocultación al detectar desconexión en la pantalla de ensayo | Identidad institucional, aplicaciones desplegadas y pruebas físicas |
+| HIS-14, MUL-05–06 | Bitácora, reversión de una reserva incompleta y restauración integral de permisos, consumos y revocaciones | Carga concurrente, escala, reconciliación con convenios y cortes externos antes de iniciar un piloto |

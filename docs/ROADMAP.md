@@ -37,7 +37,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 11 | Gestor de sedes — crear cineclubes | 3 Implementación | [Gestor local de cineclubes, sedes y salas](VENUES.md) · En revisión, sin publicar |
 | 12 | Generador de páginas — carteleras automáticas | 3 Implementación | [Carteleras por sede](VENUE_PAGES.md) · En revisión, sin publicar |
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | [Distribución editorial](DISTRIBUTION.md) · En revisión local, sin publicar |
-| 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | Pendiente |
+| 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | [Control de derechos](RIGHTS.md) · En revisión local, sin publicar |
 | 15 | Aplicación multisede — red de consulta | 3 Implementación | Pendiente |
 | 16 | Cultura cinematográfica — contenidos | 3 Implementación | Pendiente |
 | 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | Pendiente |
@@ -153,3 +153,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 13 · Distribución cinematográfica · 18 de diciembre de 2026
 
 **Sin publicar.** [Propuestas de películas y ciclos](DISTRIBUTION.md) entre coordinación y sedes de ensayo. La aceptación es editorial. Se mantiene la agenda 00–20 y el bloqueo de publicación multisede. La autorización de exhibición y la entrega de copias audiovisuales quedan fuera de la entrega. Se detiene el trabajo antes de la etapa 14.
+
+## 14 · Control de derechos · 18 de diciembre de 2026
+
+**Sin publicar.** [Autorizaciones por obra, revisión, sede, sala y versión](RIGHTS.md) en el servidor de ensayo. La aceptación editorial sigue separada del permiso. Se conservan los controles de 11.2 y los 21 puntos de la agenda. No se inicia 15.

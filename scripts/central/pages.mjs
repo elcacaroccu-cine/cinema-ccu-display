@@ -17,7 +17,7 @@ const text=(data,type='text/html; charset=utf-8',status=200)=>new Response(data,
 const route=/^\/cartelera\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(lobby\/|poster\/([a-f0-9]{64}))?$/;
 const nextDay=(date,offset)=>new Date(Date.parse(date+'T12:00:00Z')+offset*86400000).toISOString().slice(0,10);
 const weekday=d=>new Intl.DateTimeFormat('es-MX',{weekday:'long',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
-function localDay(zone,now){
+export function localDay(zone,now){
  const date=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
  const parts=Object.fromEntries(date.formatToParts(now).map(t=>[t.type,t.value]));
  return [parts.year,parts.month,parts.day].join('-');
@@ -33,7 +33,9 @@ export function pageLinks(v){
 export function venuePages(db,program,access,{now=()=>new Date()}={}){
  const byAlias=db.prepare(`SELECT v.venue_id,v.name,v.zone,p.address,p.alias,c.name club FROM venue_profiles p
   JOIN venues v USING(venue_id) JOIN clubs c USING(club_id) WHERE p.alias=?`);
- const following=db.prepare(`SELECT s.local_day day FROM screenings s JOIN rooms r USING(venue_id,room_id)
+ const licensed=db.prepare("SELECT 1 FROM sqlite_schema WHERE name='exhibition_grants'").get();
+ const slots=licensed&&db.prepare('SELECT screening_id FROM licensed_slots WHERE venue_id=? AND local_day=? AND ends>=?');
+ const following=licensed?db.prepare('SELECT min(local_day) day FROM licensed_slots WHERE venue_id=? AND local_day>? AND ends>=?'):db.prepare(`SELECT s.local_day day FROM screenings s JOIN rooms r USING(venue_id,room_id)
   WHERE s.venue_id=? AND s.cancelled=0 AND r.enabled=1 AND s.local_day>? ORDER BY s.local_day LIMIT 1`);
  const asset=db.prepare('SELECT digest,mime FROM assets WHERE venue_id=? AND asset_id=?');
  function read(actor,alias,date,posterKey){
@@ -44,6 +46,10 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
   const selected=date??today;
   check(screeningDate(selected)&&selected>='1900-01-01'&&selected<='2199-12-31','Fecha inválida.');
   const {movies}=program.state(key,selected);
+  if(licensed){
+   const permitted=new Set(slots.all(key,selected,today).map(s=>s.screening_id));
+   for(const film of movies)film.screenings=film.screenings.filter(s=>permitted.has(s.screeningId));
+  }
   const canViewImages=['Administrador','Programación'].includes(localRole(db,key,actor));
   const cards=new Map();
   for(const movie of groupScreenings(movies,selected)){
@@ -63,7 +69,7 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
    card.times=[...new Set([...card.times,...times])].sort();
   }
   check(!posterKey,'Cartel no disponible.',404);
-  const next=cards.size?null:following.get(key,selected)?.day??null;
+  const next=cards.size?null:following.get(key,selected,...(licensed?[today]:[]))?.day??null;
   return {profile,today,days,selected,next,cards:[...cards.values()]};
  }
  function handle(actor,request){
@@ -79,7 +85,7 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
   const version=sha256(JSON.stringify([match[2],result]));
   if(q.get('version')===version)return new Response(null,{status:204});
   const lobby=match[2]==='lobby/';
-  return text(documentFor(result,lobby,version));
+  return text(documentFor(result,lobby,version,licensed));
  }
  return {read,handle};
 }
@@ -115,9 +121,9 @@ export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector=''
   ${lobby&&cards.length>1?`<div class="rotation" hidden><button id="prev" aria-label="Función anterior">←</button><span id="counter"></span><button id="next" aria-label="Función siguiente">→</button><button id="pause">Pausar</button></div>`:''}
   </main><footer><span>${link?'Demostración sin conexión · Fechas simuladas':'Ensayo local · Datos ficticios'}</span><span role="status"></span></footer></div>`;
 }
-function documentFor(model,lobby,version){
+function documentFor(model,lobby,version,licensed){
  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${esc(model.profile.name)} · ${lobby?'Lobby':'Cartelera'}</title>
   <link rel="stylesheet" href="/cartelera/estilo.css"><script src="/cartelera/pantalla.js" defer></script></head>
-  <body data-version="${version}">${pageBody(model,lobby)}</body></html>`;
+  <body data-version="${version}" ${licensed?'data-licensed':''}>${pageBody(model,lobby)}</body></html>`;
 }

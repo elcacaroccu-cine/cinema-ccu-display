@@ -15,13 +15,14 @@ export function id(value){
  return value;
 }
 export function atomic(db,fn,write=true){
- db.exec(write?'BEGIN IMMEDIATE':'BEGIN');
+ const nested=db.isTransaction;
+ db.exec(nested?'SAVEPOINT ccu_inner':write?'BEGIN IMMEDIATE':'BEGIN');
  try{
   const result=fn();
-  db.exec('COMMIT');
+  db.exec(nested?'RELEASE ccu_inner':'COMMIT');
   return result;
  }catch(error){
-  db.exec('ROLLBACK');
+  db.exec(nested?'ROLLBACK TO ccu_inner; RELEASE ccu_inner':'ROLLBACK');
   if(error.errcode===2067||error.errcode===1555)throw new InputError('Registro u horario duplicado.',409);
   if(error.errcode===787)throw new InputError('Referencia ajena o inexistente.',400);
   throw error;
