@@ -16,6 +16,7 @@ import {distributionStore} from './distribution.mjs';
 import {distributionPanel} from './distribution-view.mjs';
 import {rightsStore,seedExampleRights} from './rights.mjs';
 import {rightsPanel} from './rights-view.mjs';
+import {networkApp} from './network.mjs';
 import {check} from './store.mjs';
 
 export const directory={
@@ -65,12 +66,14 @@ export async function startUsers({now}={}){
   const rights=rightsStore(db,distribution,program,{now});
   seedExampleRights(db);
   const pages=venuePages(db,program,access,{now});
+  const consultation=networkApp(db,program,{now,published:['demo-a','demo-b']});
   const profile=db.prepare('SELECT alias FROM venue_profiles WHERE venue_id=?');
   const receipts=new Map();
   const server=await serveLocal(directory.principals,async(actor,req)=>{
    const url=new URL(req.url),path=url.pathname;
    if(path==='/users.css'&&req.method==='GET')return new Response(css,{headers:{'content-type':'text/css'}});
    try{
+    if(path.startsWith('/red/'))return consultation.handle(req);
     if(path.startsWith('/cartelera/'))return pages.handle(actor,req);
     const venues=access.places(actor);
     const coordinator=directory.coordinators.includes(actor);
@@ -123,13 +126,14 @@ export async function startUsers({now}={}){
     if(editing)return html(intro+(confirmed?'<p role="status">Cambios guardados en el ensayo.</p>':'')+
      venuePanel(view,forms(path,view),coordinator));
     return html(intro+`<h1>Usuarios por sede</h1>
+     <a href="/red/">Consultar la red de cineclubes</a>
      ${coordinator?'<a href="/sedes">Cineclubes y sedes</a> <a href="/distribucion">Distribución cinematográfica</a> <a href="/derechos">Derechos de exhibición</a>':''}
      <nav aria-label="Sedes">${links||'Sin sedes asignadas.'}</nav>
      ${view?`<h2>${esc(venue.name)}</h2>${confirmed?'<p role="status">Cambio guardado en esta sede de prueba.</p>':''}<a href="/sedes/${venue.venueId}">Datos de la sede y salas</a>${panel(view,actor,forms(path,view))}`:
       '<p>Solo quienes administran una sede pueden gestionar sus accesos.</p>'}`);
    }catch(error){
     if(!(error instanceof InputError))throw error;
-    if(path.startsWith('/cartelera/'))return new Response('Cartelera no disponible.',{status:error.status,headers:{'Content-Type':'text/plain; charset=utf-8'}});
+    if(path.startsWith('/red/')||path.startsWith('/cartelera/'))return new Response('Cartelera no disponible.',{status:error.status,headers:{'Content-Type':'text/plain; charset=utf-8'}});
     return html(`<h1>Cambio no disponible</h1><p role="alert">${esc(error.message)}</p><a href="/">Volver a mis sedes</a>`,error.status);
    }
   },{forms:true});

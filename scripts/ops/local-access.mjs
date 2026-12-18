@@ -10,7 +10,7 @@ export async function serveLocal(principals,handler,{forms=false}={}){
  let url;
  const server=createServer(async(req,res)=>{
   res.setHeader('Cache-Control','no-store');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self'; script-src 'self'; connect-src 'self'"+(forms?"; img-src 'self'":""));
+  res.setHeader('Content-Security-Policy',"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; style-src 'self'; script-src 'self'; connect-src 'self'"+(forms?"; img-src 'self'":"")+(forms&&req.url==='/red/'?"; manifest-src 'self'":""));
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy',forms?'same-origin':'no-referrer');
   const end=(status,body='')=>{res.writeHead(status);res.end(body)};

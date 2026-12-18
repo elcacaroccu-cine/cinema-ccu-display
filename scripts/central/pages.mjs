@@ -15,7 +15,7 @@ const shared=new Map([
 ]);
 const text=(data,type='text/html; charset=utf-8',status=200)=>new Response(data,{status,headers:{'Content-Type':type}});
 const route=/^\/cartelera\/([a-z0-9]+(?:-[a-z0-9]+)*)\/(lobby\/|poster\/([a-f0-9]{64}))?$/;
-const nextDay=(date,offset)=>new Date(Date.parse(date+'T12:00:00Z')+offset*86400000).toISOString().slice(0,10);
+export const nextDay=(date,offset)=>new Date(Date.parse(date+'T12:00:00Z')+offset*86400000).toISOString().slice(0,10);
 const weekday=d=>new Intl.DateTimeFormat('es-MX',{weekday:'long',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
 export function localDay(zone,now){
  const date=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
@@ -38,11 +38,11 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
  const following=licensed?db.prepare('SELECT min(local_day) day FROM licensed_slots WHERE venue_id=? AND local_day>? AND ends>=?'):db.prepare(`SELECT s.local_day day FROM screenings s JOIN rooms r USING(venue_id,room_id)
   WHERE s.venue_id=? AND s.cancelled=0 AND r.enabled=1 AND s.local_day>? ORDER BY s.local_day LIMIT 1`);
  const asset=db.prepare('SELECT digest,mime FROM assets WHERE venue_id=? AND asset_id=?');
- function read(actor,alias,date,posterKey){
+ function read(actor,alias,date,posterKey,instant=now()){
   const venue=byAlias.get(alias);
   check(venue&&access.canReadPage(venue.venue_id,actor),'Cartelera no disponible.',404);
   const {venue_id:key,...profile}=venue;
-  const today=localDay(profile.zone,now()),days=[today,nextDay(today,1),nextDay(today,2)];
+  const today=localDay(profile.zone,instant),days=[today,nextDay(today,1),nextDay(today,2)];
   const selected=date??today;
   check(screeningDate(selected)&&selected>='1900-01-01'&&selected<='2199-12-31','Fecha inválida.');
   const {movies}=program.state(key,selected);
@@ -50,7 +50,7 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
    const permitted=new Set(slots.all(key,selected,today).map(s=>s.screening_id));
    for(const film of movies)film.screenings=film.screenings.filter(s=>permitted.has(s.screeningId));
   }
-  const canViewImages=['Administrador','Programación'].includes(localRole(db,key,actor));
+  const canViewImages=actor!==null&&['Administrador','Programación'].includes(localRole(db,key,actor));
   const cards=new Map();
   for(const movie of groupScreenings(movies,selected)){
    const {filmId,filmRevision,room,version,title,year,minutes,price,times,assetId}=movie;
