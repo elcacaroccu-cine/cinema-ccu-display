@@ -156,3 +156,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 2026-12-18 · 14 · Autorizaciones de exhibición
 
 **Sin publicar.** Sobre cce54e9 del PR #18. Coordinación registra y revoca permisos de ensayo. Las sedes reservan funciones por día o periodo dentro de la cobertura. Se verifica la cartelera, el lobby, la próxima fecha y el acceso al cartel. Se amplía la comprobación de copias de red y se incluye una muestra sin conexión. [Alcance y reversión](RIGHTS.md) y [pruebas](TESTS.md). Sin cambios en código desplegable, flujos, dependencias ni datos reales.
+
+## 2026-12-18 · 15 · Aplicación multisede
+
+**Sin publicar.** Sobre el PR #19 en 7d6b2e3. Se añade una [cartelera de red](NETWORK_APP.md) de solo lectura y una muestra portátil. Las sedes conservan sus zonas y permisos. Se mantiene el orden inicial de navegación de Coordinación. La política permite el manifiesto en la entrada de ensayo. Sin cuentas, datos reales, cambios en Sites, Worker, infraestructura, dependencias ni automatizaciones. [Pruebas y límites](TESTS.md).
