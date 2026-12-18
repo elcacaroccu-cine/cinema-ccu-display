@@ -214,3 +214,13 @@ Aceptación parcial en el [generador de ensayo](VENUE_PAGES.md). La aplicación 
 | MUL-05–06 | Pesos y tiempos de lectura locales, zona por sede, navegación por teclado y rotación pausada con movimiento reducido | Carga simultánea, costes del proveedor y pilotos físicos |
 
 Sin migración MUL-04, distribución, admisión de contenido público ni activación de otra PWA. La entrega no sustituye la dulcería, los eventos, los tráilers ni los demás módulos de Cinema CCU.
+
+## 13 · Distribución de películas y ciclos · 18 de diciembre de 2026
+
+Alcance de [ensayo editorial](DISTRIBUTION.md) derivado de las etapas 08–12. Los límites de tamaño son decisiones de implementación para esta prueba.
+
+| Referencia | Comportamiento en aislamiento | Pendiente |
+|---|---|---|
+| MUL-01–03, HIS-01–03 | Ficha central de título y año con revisiones. Una película o un ciclo ordenado para destinos explícitos. Se conservan los envíos previos y la programación de las sedes | Condiciones de exhibición, versiones de copia, autorizaciones y entrega de materiales |
+| MUL-02, HIS-11–13 | Coordinación propone y retira por destino. Administración o Programación responden localmente. Permisos vigentes, revisión, registro y reintentos. El lobby y la PWA quedan independientes | Usuarios y carga en entorno autenticado. La bandeja se actualiza por solicitud |
+| HIS-14, MUL-05–06 | Copia de red anterior o ampliada, restauración aislada y rechazo de esquema incompleto. Pruebas y mediciones locales | Piloto físico, continuidad del proveedor, escala y paginación |
