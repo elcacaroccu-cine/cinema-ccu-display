@@ -148,3 +148,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 2026-12-17 · 12 · Carteleras automáticas por sede
 
 **Sin publicar.** Desde la revisión d4414a0 del PR #16. Se agregan enlaces desde la gestión local, lectura por alias con permisos, día según zona, cartelera y lobby con actualización por versión. Se corrige el alto de los carteles al redimensionar en WebKit. La muestra reproducible funciona sin conexión con dos sedes ficticias. [Instrucciones y reversión](VENUE_PAGES.md) y [evidencias](TESTS.md). Sin cambios de datos reales, esquema, dependencias, Worker, automatizaciones ni publicación.
+
+## 2026-12-18 · 13 · Distribución de películas y ciclos
+
+**Sin publicar.** Sobre 871663b del PR #17. Se incorpora la [distribución editorial](DISTRIBUTION.md) al servidor temporal con alta y revisión de fichas, selección ordenada, seguimiento, decisión y retiro por sede. La comprobación de copias de red reconoce ambas variantes del esquema. [Resultados y límites](TESTS.md). Sin infraestructura, acceso real, contenido audiovisual, publicaciones ni dependencias nuevas del proyecto.

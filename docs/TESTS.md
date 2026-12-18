@@ -445,3 +445,22 @@ Lecturas de control. Sites 29, de176786073d004f933cd4c8fc53b839414856b2. main bd
 **Lectura local.** Node 24 con `startUsers`, reloj de ensayo a las 18 h UTC, sesión de administración de demo-a, `fetch` secuencial y `performance.now()` hasta consumir el cuerpo. Cuatro recursos por vista sin carteles externos. CSS 6 226 B, JS 3 331 B, PNG 5 291 B. Primer HTML de cartelera 2 353 B en 8,78 ms y lobby 2 581 B en 3,62 ms. Totales respectivos 17 201 y 17 429 B de cuerpos, sin cabeceras ni compresión. Con la versión inicial, 30 solicitudes adicionales por vista devolvieron 204 con cero bytes de cuerpo. Mediana y p95 de 1,16 y 3,11 ms en cartelera, 1,15 y 1,95 ms en lobby. Un sondeo cada 30 segundos equivale a 120 por hora visible, sin contar reconexiones ni cambios de visibilidad. Es una estimación. Estas cifras no miden red pública, concurrencia, dispositivos físicos ni costes del proveedor.
 
 Reversión y uso en [VENUE_PAGES.md](VENUE_PAGES.md). Siguen pendientes las pruebas físicas, de escala y de publicación con acceso real.
+
+## 13 · Distribución editorial · 18 de diciembre de 2026
+
+**Sin publicación.** Base 871663b del PR #17. Plan c641844 y código de ensayo 093f99f. Tras una interrupción del entorno se volvió a obtener la base desde GitHub, se reconstruyó la implementación y se repitieron las pruebas con SQLite local, cuentas temporales y películas ficticias. Los resultados siguientes corresponden a esta nueva ejecución.
+
+| Comprobación | Resultado observado |
+|---|---|
+| `node --test tests/{distribution,continuity}.test.mjs` | 18/18. Ocho casos de distribución y diez de continuidad. Orden, ciclo de diez películas, envío de una película a veinte sedes, versiones fijadas, sedes del mismo club, rechazo entre sedes, cuenta suspendida, reenvío, conflicto, retiro, HTML escapado y cartelera inalterada |
+| Copia integral ficticia | Recuperación en otro directorio de fichas, ciclo, destinatarios, respuesta y bitácora. La copia previa sin extensión siguió funcionando. Se rechazó el esquema ampliado al quitar un índice en una base desechable |
+| `node --test --test-reporter=tap tests/*.test.mjs` | Node 22.24.0 y 24.24.0, 202/202 por versión, cero omitidas y cero fallos |
+| `node scripts/build-worker.mjs` | SHA-256 igual a la etapa 12 en ambas versiones, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `python tests/distribution-browser.py` | Chromium 141.0.7390.0 y WebKit 26.5. Tres sesiones, envío de tres títulos, aceptación y rechazo independientes, retiro individual, corrección y envío de una película a un único destino. Foco inicial, anchos de 320, 390, 768 y 1280 px sin desbordamiento horizontal y controles visibles de al menos 44 px de alto |
+| `python tests/venues-browser.py` y `python tests/pages-browser.py` | Sedes y usuarios en Chromium. Cartelera, rotación, actualización entre sesiones, revocación y muestra de la etapa 12 en Chromium y WebKit |
+
+Medición con `startUsers` y `fetch` de Node 24 sobre bucle local. Un ciclo, dos películas y dos sedes. Treinta lecturas secuenciales por vista, medidas hasta consumir el cuerpo con `performance.now()`. Coordinación usó 5 954 bytes de HTML, mediana de 2,14 ms y p95 de 4,54 ms. Bandeja local de Programación, 1 400 bytes, mediana de 5,37 ms y p95 de 13,66 ms. CSS compartido de 2 212 bytes por separado. No incluye cabeceras, renderizado, concurrencia ni red pública.
+
+Incidencias del desarrollo. Una prueba inicial omitió cargar los perfiles de 11. Se inicializaron antes de distribuir. El selector de película se ajustó a su nombre y rol accesibles y el enlace de propuestas se agrupó con la sede para evitar ambigüedad. El lanzador de Chromium del sistema carecía de binario y un origen de WebKit devolvió 403. Se ejecutaron los motores instalados fuera del proyecto mediante `CHROMIUM_PATH` y `WEBKIT_PATH`. Node 22 avisó del uso experimental de proxy. No se modificaron las dependencias del repositorio.
+
+El recorrido HTML de 17 062 bytes se comprobó por separado antes de la interrupción, con navegación sin conexión en ambos motores. Es una simulación. No se probaron equipos físicos, identidades de producción ni derechos reales. [Uso, límites y reversión](DISTRIBUTION.md).

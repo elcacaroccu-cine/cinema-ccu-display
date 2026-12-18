@@ -42,6 +42,9 @@ function checkNetwork(db){
  try{
   model.exec(readFileSync(new URL('../central/schema.sql',import.meta.url),'utf8'));
   accessStore(model,{principals:[]});
+  if(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='offers'").get()){
+   model.exec(readFileSync(new URL('../central/distribution.sql',import.meta.url),'utf8'));
+  }
   requireOK(JSON.stringify(inventory(db))===JSON.stringify(inventory(model)),'Esquema de red incompatible.');
  }finally{model.close()}
  requireOK(db.prepare('PRAGMA integrity_check').get().integrity_check==='ok'&&

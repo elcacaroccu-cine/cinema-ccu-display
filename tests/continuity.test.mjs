@@ -129,3 +129,30 @@ test('11.2 · CLI avoids private names on failure and reopens the stored databas
  const bad=cli('restore',place,hash,restore);
  assert.equal(bad.status,1);assert.equal(bad.stderr.includes(restore),false);
 });
+
+test('13 · A network backup restores proposals and responses and rejects a partial schema',async t=>{
+ const {db,opts,place,restore}=sandbox(t);
+ const {venueStore}=await import('../scripts/central/venues.mjs');
+ const {distributionStore}=await import('../scripts/central/distribution.mjs');
+ venueStore(db,directory);
+ const s=distributionStore(db,directory);
+ s.change('coordinacion','',{revision:0,requestId:'f',action:'register',title:'Niebla',year:'2026'});
+ const key=s.view('coordinacion','').catalog.find(c=>c.title==='Niebla').film;
+ s.change('coordinacion','',{revision:1,requestId:'o',action:'send',cycle:'Agua',films:[key,'film-01'],venues:[a,b]});
+ const offer=s.view(operator,a).offers[0].offer;
+ s.change(operator,a,{revision:1,requestId:'accept',action:'accept',offer});
+ const copy=await daily(opts);
+ recoverCopy(place,copy.sha256,restore);
+ const recovered=new DatabaseSync(join(restore,'central.sqlite'));
+ try{
+  const back=distributionStore(recovered,directory);
+  assert.deepEqual(back.view(operator,a),s.view(operator,a));
+  assert.deepEqual(back.view('coordinacion',''),s.view('coordinacion',''));
+  assert.deepEqual(recovered.prepare('SELECT * FROM distribution_log ORDER BY seq').all(),
+   db.prepare('SELECT * FROM distribution_log ORDER BY seq').all());
+ }finally{recovered.close()}
+ db.exec('DROP INDEX deliveries_by_venue');
+ const root=join(opts.root,'partial');
+ mkdirSync(root,{mode:0o700});
+ await assert.rejects(daily({...opts,root}),/incompatible/);
+});
