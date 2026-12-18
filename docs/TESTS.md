@@ -464,3 +464,21 @@ Medición con `startUsers` y `fetch` de Node 24 sobre bucle local. Un ciclo, dos
 Incidencias del desarrollo. Una prueba inicial omitió cargar los perfiles de 11. Se inicializaron antes de distribuir. El selector de película se ajustó a su nombre y rol accesibles y el enlace de propuestas se agrupó con la sede para evitar ambigüedad. El lanzador de Chromium del sistema carecía de binario y un origen de WebKit devolvió 403. Se ejecutaron los motores instalados fuera del proyecto mediante `CHROMIUM_PATH` y `WEBKIT_PATH`. Node 22 avisó del uso experimental de proxy. No se modificaron las dependencias del repositorio.
 
 El recorrido HTML de 17 062 bytes se comprobó por separado antes de la interrupción, con navegación sin conexión en ambos motores. Es una simulación. No se probaron equipos físicos, identidades de producción ni derechos reales. [Uso, límites y reversión](DISTRIBUTION.md).
+
+## 14 · Control de derechos · 18 de diciembre de 2026
+
+**Sin publicar.** Base cce54e9, plan 5916cce, implementación ab48b25 y pruebas 9bca008. Linux, SQLite local, fechas simuladas y datos ficticios. [Procedimiento y reversión](RIGHTS.md).
+
+| Prueba ejecutada | Resultado |
+|---|---|
+| `node --test --test-reporter=tap tests/*.test.mjs` | Node 22.24.0 y 24.24.0, 216/216 por versión sin fallos ni omitidas. Catorce casos nuevos |
+| `node scripts/build-worker.mjs` | Mismo SHA-256 en ambos entornos y en 13, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c` |
+| `tests/rights.test.mjs` | Aceptación, versión, sala, aislamiento, suspensión, precio, fechas, cambio de día local, cupo, repetición, conflicto, retiro, restauración de programación, revocación, enlace del cartel con lector simulado, revisión, error forzado de consumo y muestra determinista |
+| `tests/continuity.test.mjs` | Copias de esquemas anteriores y ampliado. Se recuperaron permiso revocado, historial y saldo en una carpeta nueva. Se rechazó una base de ensayo sin la vista de cobertura |
+| `python tests/rights-browser.py` | Chromium 141.0.7390.0 y WebKit 26.5. Tres sesiones, propuesta, aceptación, registro, dos funciones, cupo agotado, desconexión, recuperación, revocación y actualización del lobby avanzando el reloj de prueba. Anchos 320, 390, 768 y 1280, foco inicial y controles de al menos 44 px de alto |
+| `python tests/venues-browser.py`, `python tests/pages-browser.py` y `python tests/distribution-browser.py` | Sedes y accesos en Chromium. Cartelera y distribución en ambos motores |
+| Muestra HTML | Cinco pasos y reinicio con red bloqueada en ambos motores. Node 22 y 24 produjeron 13 179 bytes iguales. SHA-256 `96f8156fb6cee1b330407ee1f832f3f6912759a0485355d5cfc60b7ef3e3c2a4` |
+
+Incidencia. El primer selector de sala de la prueba de navegador agotó el tiempo. Se localizaron sala y entrada por rol y nombre accesible y se repitió todo el recorrido. Se usaron CHROMIUM_PATH y WEBKIT_PATH con motores externos al repositorio. Node 22 emitió advertencias experimentales de proxy y SQLite al generar el ejemplo. Tras las pruebas completas el entorno quedó desconectado durante la sincronización de documentación. No se contabiliza otra ejecución posterior a los documentos.
+
+Medición de lectura con Node 24, reloj del servidor en el 18 de enero de 2027 y estado inicial antes de nuevas propuestas. Se hicieron 30 consultas HTTP locales seguidas por ruta, desde fetch hasta consumir el cuerpo. Coordinación usó 1 034 bytes de HTML, mediana 4,36 ms y p95 11,18 ms. Sede A usó 850 bytes, mediana 3,19 ms y p95 6,57 ms. Lobby A usó 2 595 bytes, mediana 5,79 ms y p95 9,49 ms. No incluye CSS, JavaScript, imágenes, renderizado ni red externa. No se midieron concurrencia ni dispositivos físicos. No se utilizaron licencias, contratos ni cuentas reales.

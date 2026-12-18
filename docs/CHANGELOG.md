@@ -152,3 +152,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 2026-12-18 · 13 · Distribución de películas y ciclos
 
 **Sin publicar.** Sobre 871663b del PR #17. Se incorpora la [distribución editorial](DISTRIBUTION.md) al servidor temporal con alta y revisión de fichas, selección ordenada, seguimiento, decisión y retiro por sede. La comprobación de copias de red reconoce ambas variantes del esquema. [Resultados y límites](TESTS.md). Sin infraestructura, acceso real, contenido audiovisual, publicaciones ni dependencias nuevas del proyecto.
+
+## 2026-12-18 · 14 · Autorizaciones de exhibición
+
+**Sin publicar.** Sobre cce54e9 del PR #18. Coordinación registra y revoca permisos de ensayo. Las sedes reservan funciones por día o periodo dentro de la cobertura. Se verifica la cartelera, el lobby, la próxima fecha y el acceso al cartel. Se amplía la comprobación de copias de red y se incluye una muestra sin conexión. [Alcance y reversión](RIGHTS.md) y [pruebas](TESTS.md). Sin cambios en código desplegable, flujos, dependencias ni datos reales.
