@@ -126,9 +126,9 @@ export async function startUsers({now}={}){
     if(editing)return html(intro+(confirmed?'<p role="status">Cambios guardados en el ensayo.</p>':'')+
      venuePanel(view,forms(path,view),coordinator));
     return html(intro+`<h1>Usuarios por sede</h1>
-     <a href="/red/">Consultar la red de cineclubes</a>
      ${coordinator?'<a href="/sedes">Cineclubes y sedes</a> <a href="/distribucion">Distribución cinematográfica</a> <a href="/derechos">Derechos de exhibición</a>':''}
      <nav aria-label="Sedes">${links||'Sin sedes asignadas.'}</nav>
+     <a href="/red/">Consultar la red de cineclubes</a>
      ${view?`<h2>${esc(venue.name)}</h2>${confirmed?'<p role="status">Cambio guardado en esta sede de prueba.</p>':''}<a href="/sedes/${venue.venueId}">Datos de la sede y salas</a>${panel(view,actor,forms(path,view))}`:
       '<p>Solo quienes administran una sede pueden gestionar sus accesos.</p>'}`);
    }catch(error){

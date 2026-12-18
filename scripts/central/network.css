@@ -64,7 +64,8 @@ footer{border-top:1px solid var(--line);line-height:1.55;margin:28px 0}
 .brand img{mix-blend-mode:multiply}
 input::placeholder{color:#636763;opacity:1}
 @media(max-width:520px){
- header{padding:8px 0;gap:0}
+ header{padding:8px 0;gap:4px 12px}
+ header>span{max-width:136px;text-align:right;line-height:1.4}
  .hero{padding:16px 0}
  h1{font-size:clamp(1.82rem,8.5vw,2.25rem);margin:0}
  .hero .eyebrow{font-size:.63rem}
@@ -79,3 +80,4 @@ input::placeholder{color:#636763;opacity:1}
  .head,article{padding:14px}
  .local{font-size:.86rem}
 }
+@media(max-width:350px){header>span{max-width:none;text-align:left}}
