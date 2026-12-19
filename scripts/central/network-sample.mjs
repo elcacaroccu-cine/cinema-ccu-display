@@ -9,9 +9,10 @@ import {venueStore} from './venues.mjs';
 import {distributionStore} from './distribution.mjs';
 import {rightsStore,seedExampleRights} from './rights.mjs';
 import {populate,day} from './rehearse.mjs';
+import {sampleReadings} from './culture-sample.mjs';
 import {networkApp,networkDocument} from './network.mjs';
 
-export function networkSample(){
+export function networkSample({culture=false}={}){
  const db=new DatabaseSync(':memory:');
  try{
   const instant=day+'T18:00:00Z',now=()=>new Date(instant);
@@ -40,10 +41,12 @@ export function networkSample(){
    change(r,venue,{action:'schedule',grant,start,end,times:'13:00',price:i?'0':'30'});
   }
   const app=networkApp(db,program,{published,now});
-  return networkDocument({instant,days:['0','1','2'].map(value=>app.snapshot(value))});
+  const readings=culture?sampleReadings(db,d,film,change,now,published):undefined;
+  return networkDocument({instant,culture:readings,days:['0','1','2'].map(value=>app.snapshot(value))});
  }finally{db.close()}
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- if(process.argv.length!==3)throw Error('Indica un HTML nuevo fuera del repositorio.');
- writeFileSync(outsideProject(process.argv[2]),networkSample(),{flag:'wx',mode:0o600});
+ const culture=process.argv[3]==='--cultura';
+ if(process.argv.length!==(culture?4:3))throw Error('Indica un HTML nuevo fuera del repositorio.');
+ writeFileSync(outsideProject(process.argv[2]),networkSample({culture}),{flag:'wx',mode:0o600});
 }

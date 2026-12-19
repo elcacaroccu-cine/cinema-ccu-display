@@ -17,7 +17,7 @@ const files=new Map([
 ]);
 const send=(data,type='text/html',status=200)=>new Response(data,{status,headers:{'Content-Type':type,'Cache-Control':'no-store'}});
 
-export function networkApp(db,program,{published=[],now=()=>new Date()}={}){
+export function networkApp(db,program,{published=[],culture,now=()=>new Date()}={}){
  check(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='view' AND name='licensed_slots'").get()&&
   db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='exhibition_grants'").get(),'Se requiere control de derechos.',503);
  const allowed=new Set(published);
@@ -47,10 +47,12 @@ export function networkApp(db,program,{published=[],now=()=>new Date()}={}){
  function handle(req){
   if(req.method!=='GET')return send('Solo consulta.','text/plain',405);
   const {pathname,searchParams:q}=new URL(req.url);
-  if(pathname==='/red/agenda.json'){
+  const editorial=pathname==='/red/cultura.json'&&culture;
+  if(pathname==='/red/agenda.json'||editorial){
    check([...q.keys()].every(k=>['dia','version'].includes(k)&&q.getAll(k).length===1)&&
     (!q.has('version')||/^[a-f0-9]{64}$/.test(q.get('version'))),'Consulta no válida.');
-   const model=snapshot(q.get('dia')??'0');
+   check(!editorial||!q.has('dia'),'Consulta no válida.');
+   const model=editorial?culture.audience(allowed):snapshot(q.get('dia')??'0');
    const version=sha256(JSON.stringify(model));
    if(version===q.get('version'))return send(null,'application/json',204);
    return send(JSON.stringify({...model,version}),'application/json');
@@ -74,7 +76,7 @@ export function networkDocument(sample){
  <span>${demo?'Muestra sin conexión':'Ensayo local'} · Datos ficticios</span></header>
  <main><div class="hero"><div><p class="eyebrow">Expansión Cinematográfica BUAP</p>
  <h1>Red de cineclubes<span>.</span></h1></div><div class="print" aria-hidden="true"></div></div>
- <section aria-label="Filtros"><div class="filters">
+ <section id="schedule" aria-label="Filtros"><div class="filters">
  <label>Sede<select id="site"><option value="">Todas las sedes</option></select></label>
  <label>Buscar película<input id="query" type="search" maxlength="100" placeholder="Título de la película"></label>
  <label class="free"><input type="checkbox" id="free"> Entrada libre</label><button id="clear">Limpiar filtros</button></div>
@@ -82,9 +84,14 @@ export function networkDocument(sample){
  <button data-day="1" aria-pressed="false">Mañana</button><button data-day="2" aria-pressed="false">Pasado mañana</button></div>
  ${demo?'<span>Fecha simulada · 18 ene 2027</span>':'<label>Otra fecha <input id="date" type="date" min="1900-01-01" max="2199-12-31"></label>'}
  </div></section>
- <div class="summary"><h2 id="count" role="status">Consultando funciones…</h2><button id="retry" hidden>Reintentar</button></div>
+ <section id="editorial" hidden aria-label="Buscar lecturas"><div class="filters">
+ <label>Sede<select id="destination"></select></label>
+ <label>Buscar lecturas<input id="search" type="search" placeholder="Título, tema o autor" maxlength="100"></label>
+ <label>Formato<select id="format"></select></label><button id="reset">Mostrar todo</button></div></section>
+ <div class="summary"><h2 id="count" role="status">Consultando funciones…</h2><button id="retry" hidden>Reintentar</button>
+ <button id="switch" ${demo&&!sample.culture?'hidden':''}>Cultura cinematográfica →</button></div>
  <div id="results"></div><noscript>Activa JavaScript para consultar la cartelera.</noscript></main>
- <footer>Cinema CCU · Los horarios corresponden a la hora local de cada sede.</footer>
+ <footer id="foot">Cinema CCU · Los horarios corresponden a la hora local de cada sede.</footer>
  ${demo?`<script type="application/json" id="sample">${JSON.stringify(sample).replaceAll('<','\\u003c')}</script><script>${js}</script>`:'<script src="consulta.js"></script>'}
  </body></html>`;
 }

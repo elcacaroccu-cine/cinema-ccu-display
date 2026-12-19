@@ -39,7 +39,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 13 | Distribución cinematográfica — películas y ciclos | 2 Diseño / 3 Implementación | [Distribución editorial](DISTRIBUTION.md) · En revisión local, sin publicar |
 | 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | [Control de derechos](RIGHTS.md) · En revisión local, sin publicar |
 | 15 | Aplicación multisede — red de consulta | 3 Implementación | [Aplicación de consulta](NETWORK_APP.md) · En revisión local, sin publicar |
-| 16 | Cultura cinematográfica — contenidos | 3 Implementación | Pendiente |
+| 16 | Cultura cinematográfica — contenidos | 3 Implementación | [Cultura cinematográfica](CULTURE.md) · En revisión local, sin publicar |
 | 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | Pendiente |
 | 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | Pendiente |
 | 19 | Prueba piloto — validación | 4 Piloto | Pendiente |
@@ -161,3 +161,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 15 · Aplicación multisede · 18 de diciembre de 2026
 
 **Sin publicar.** Se comparan funciones autorizadas de dos sedes ficticias en una [consulta de red](NETWORK_APP.md) independiente. Se conserva la agenda 00–20, los controles de 11.2 y la aplicación pública actual. Quedan pendientes el alta de sedes para consulta real, la validación en dispositivos y una decisión de integración. La etapa 16 sigue sin iniciar.
+
+## 16 · Cultura cinematográfica · 18 de diciembre de 2026
+
+**Sin publicar.** La red de ensayo incorpora lecturas, actividades y un editor para Coordinación. [Guía y reversión](CULTURE.md). Se comprobaron versiones, vigencia por sede, retiro y recuperación de contenidos. La aplicación pública vigente, el lobby y los controles de 11.2 permanecen sin cambios. Se conservan los 21 puntos y se detiene el trabajo antes de 17.

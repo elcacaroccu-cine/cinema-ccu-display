@@ -501,3 +501,30 @@ Medición de lectura con Node 24, reloj del servidor en el 18 de enero de 2027 y
 Incidencias corregidas. Faltaba el ámbito central explícito al generar la muestra. El enlace de la red desplazó el primer acceso de teclado de Coordinación y se movió detrás de la navegación. Se ajustó la separación del encabezado móvil. El binario temporal de Chromium se recuperó desde la instalación de pruebas. Se sustituyó una espera que requería evaluación prohibida por CSP por un atributo de prueba. Se usaron CHROMIUM_PATH y WEBKIT_PATH externos. Node 22 advirtió del carácter experimental de proxy y SQLite. Tras una desconexión del entorno se recuperaron los registros y se cotejó el árbol en GitHub.
 
 Medición con Node 24, 30 GET secuenciales por ruta en el ensayo con dos sedes, cinco funciones y reloj de servidor el 18 de enero de 2027. Se midió desde fetch hasta consumir el cuerpo. El HTML de 1 823 bytes tardó 1,64 ms de mediana y 9,35 ms p95. La agenda JSON de 802 bytes tardó 5,17 ms de mediana y 9,46 ms p95. La validación 204 de cero bytes tardó 6,31 ms de mediana y 12,95 ms p95. El cliente ocupa 6 639 bytes, la hoja final 4 967, el símbolo 5 291 y el manifiesto 520. Son tamaños sin cabeceras. La medición de latencia precede al ajuste de CSS y al cambio de orden en administración. El 204 conserva el coste de lectura. Sin medición de concurrencia, dispositivos físicos, instalación, lectores de pantalla, red pública o costes de proveedor.
+
+## 16 · Cultura cinematográfica · 18 de diciembre de 2026
+
+**Sin publicar.** PR #20 en 7d3a761, plan 7c284e6, código b41e489 y pruebas 589d88b. Linux, SQLite local y datos ficticios. [Guía, límites y reversión](CULTURE.md).
+
+| Prueba ejecutada | Resultado observado |
+|---|---|
+| `node --test tests/{culture,continuity}.test.mjs` | 22/22, incluidos los siete formatos, reintentos, edición obsoleta, fechas y zonas, aceptación y retiro de ciclos, control de acceso, HTML como texto, límites HTTP, fallo forzado y recuperación. Se rechazó un esquema sin la vista de publicaciones. |
+| `node --test --test-reporter=tap tests/*.test.mjs` | 236/236 en Node 22.24.0 y 236/236 en Node 24.24.0. Once pruebas nuevas. Cero fallos, cancelaciones u omisiones. |
+| `node scripts/build-worker.mjs` | Mismo SHA-256 en ambas versiones y en la etapa 15, `9e138db230bace087bf2eef652d560c10c791eea2374c815919e7a252353788c`. |
+| `python tests/culture-browser.py` | Chromium 141.0.7390.0 y WebKit 26.5. Dos sesiones. Se comprobó que el borrador no se ve, que la publicación aparece, que la edición privada conserva la versión anterior y que la sustitución y el retiro llegan al visitante. Reloj de prueba adelantado 31 segundos, respuesta 204, reconexión, teclado, anchos 320, 390, 768 y 1280 px y altura mínima de 44 px en los controles comprobados. Muestra desconectada, búsqueda sin acentos, filtro de formato, salto a la película y regreso. |
+| `python tests/network-browser.py`, `python tests/pages-browser.py`, `python tests/rights-browser.py` y `python tests/distribution-browser.py` | Ambos motores. Agenda, respuestas demoradas, lobby, rotación, modificaciones entre sesiones, licencias, ciclos y permisos. |
+| `python tests/venues-browser.py` | Chromium. Registro por teclado, salas, acceso cruzado, suspensión y reactivación. |
+| `node scripts/central/network-sample.mjs ../Cinema_CCU_Cultura_16.html --cultura` | Los dos Node produjeron 32 322 bytes idénticos. El HTML recuperado tenía la misma huella SHA-256, `8345ac45ec26727a941b5a608572393b672ae45737cbd8278f97a0ccf9d54772`. |
+
+Incidencia resuelta. El entorno se desconectó durante la primera sincronización. Tras recuperarlo se repitieron las pruebas y se compararon los árboles de GitHub con los locales antes de actualizar la rama. Los motores se indicaron con CHROMIUM_PATH y WEBKIT_PATH fuera del proyecto. Node 22 emitió advertencias experimentales de proxy y SQLite.
+
+Lecturas con Node 24.24.0, 30 solicitudes HTTP locales consecutivas por ruta, desde fetch hasta consumir el cuerpo. Dos sedes, una publicación de 1 799 caracteres y reloj del ensayo el 18 de enero de 2027. Mediana de los tiempos centrales y p95 de rango 29.
+
+| Respuesta | Bytes de cuerpo | Mediana en ms | p95 en ms |
+|---|---:|---:|---:|
+| Editor de Coordinación | 9 641 | 5,92 | 23,70 |
+| Lecturas vigentes | 2 249 | 3,80 | 6,50 |
+| Lecturas sin cambios, 204 | 0 | 2,70 | 4,88 |
+| Agenda, cinco funciones | 802 | 5,70 | 10,48 |
+
+El cliente de red pasa de 6 639 a 10 143 bytes y el CSS de 4 967 a 6 555. La agenda inicial sigue en 802 bytes. WebKit es un motor de prueba. Quedan pendientes dispositivos físicos, lectores de pantalla, concurrencia, rendimiento en red pública y operación con textos institucionales. Sin pruebas de despliegue.
