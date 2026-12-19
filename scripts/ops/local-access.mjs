@@ -32,8 +32,9 @@ export async function serveLocal(principals,handler,{forms=false}={}){
     if(forms?!/^application\/x-www-form-urlencoded(?:;\s*charset=utf-8)?$/i.test(type):!/^application\/json(?:;\s*charset=utf-8)?$/i.test(type))return end(415);
     headers.set('Content-Type',type);
     headers.set('Origin',url);
+    const limit=forms&&new URL(req.url,url).pathname==='/cultura'?65536:4096;
     let size=0;
-    for await(const c of req){size+=c.length;if(size>4096)return end(413);chunks.push(c)}
+    for await(const c of req){size+=c.length;if(size>limit)return end(413);chunks.push(c)}
    }
    const request=new Request(new URL(req.url,url),{method:req.method,headers,body:req.method==='POST'?Buffer.concat(chunks):undefined});
    const result=await handler(account.name,request);

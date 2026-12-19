@@ -30,8 +30,50 @@
   article.append(body,element('strong',film.room),times,element('b',price,film.price?'price':'price gratis'));
   return article;
  }
+ const format=$('format'),destination=$('destination'),search=$('search'),toggle=$('switch');
+ const agendaFooter=$('foot').textContent;
+ let lastDay='0';
+ function read(){
+  const term=fold(search.value),fragment=document.createDocumentFragment();
+  const items=model.readings.filter(t=>(!alias||t.sites.includes(alias))&&(!format.value||format.value===t.kind)&&
+   fold([t.title,t.author,t.tags,t.credits,t.film,t.cycle,t.body].join(' ')).includes(term));
+  for(const t of items){
+   const box=element('details',undefined,'story'),summary=element('summary');
+   const byline=element('div'),copy=element('div',undefined,'copy');
+   const names=model.sites.filter(s=>t.sites.includes(s.alias)).map(s=>s.name).join(' · ');
+   byline.append(element('p',t.kind,'eyebrow'),element('h3',t.title),element('span',t.author));
+   summary.append(byline,element('span','Leer','expand'));
+   const related=[t.cycle,t.film&&[t.film,t.year].filter(Boolean).join(' · ')].filter(Boolean);
+   if(related.length)copy.append(element('b',related.join(' / ')));
+   for(const paragraph of t.body.split(/\n{2,}/))copy.append(element('p',paragraph));
+   for(const [label,value] of [['Créditos',t.credits],['Fuentes',t.sources],['Temas',t.tags],['En',names]]){
+    if(value){
+     const meta=element('div');
+     meta.append(element('strong',label+' '),document.createTextNode(value));
+     copy.append(meta);
+    }
+   }
+   if(t.film){
+    const button=element('button','Buscar en cartelera');
+    button.onclick=()=>{
+     query.value=t.film;free.checked=false;
+     if(!alias&&t.sites.length===1)alias=t.sites[0];
+     selectDay(lastDay);query.focus();
+    };
+    copy.append(button);
+   }
+   box.append(summary,copy);
+   summary.lastChild.setAttribute('aria-hidden','true');
+   box.ontoggle=()=>{summary.lastChild.textContent=box.open?'Cerrar':'Leer'};
+   fragment.append(box);
+  }
+  count.textContent=items.length?items.length+(items.length===1?' lectura':' lecturas'):
+   model.readings.length?'Sin coincidencias. Prueba con otros filtros.':'No hay lecturas vigentes.';
+  results.replaceChildren(fragment);
+ }
  function render(){
   if(!model)return;
+  if(when==='cultura')return read();
   const filter=fold(query.value),fragment=document.createDocumentFragment();
   clocks=[];
   let total=0,venues=0;
@@ -72,8 +114,15 @@
   model=data;
   const options=[new Option('Todas las sedes',''),...data.sites.map(v=>new Option(v.name,v.alias))];
   if(alias&&!data.sites.some(v=>v.alias===alias))options.push(new Option('Sede no disponible',alias));
-  site.replaceChildren(...options);
-  site.value=alias;
+  const select=when==='cultura'?destination:site;
+  select.replaceChildren(...options);
+  select.value=alias;
+  if(when==='cultura'){
+   const kind=format.value;
+   const types=[...new Set(data.readings.map(t=>t.kind))].sort();
+   format.replaceChildren(new Option('Todos los formatos',''),...types.map(v=>new Option(v,v)));
+   if(types.includes(kind))format.value=kind;
+  }
   retry.hidden=true;
   render();
  }
@@ -83,17 +132,17 @@
   results.replaceChildren();count.textContent=message;
  }
  function unavailable(){
-  clear('No se pudo verificar la cartelera. Comprueba la conexión.');
+  clear('Comprueba la conexión para consultar la red.');
   retry.hidden=false;
  }
  async function load(replace=false){
-  if(replace){clear('Consultando funciones…');retry.hidden=true}
-  if(sample){display(sample.days[Number(when)]);return}
+  if(replace){clear(when==='cultura'?'Consultando lecturas…':'Consultando funciones…');retry.hidden=true}
+  if(sample){display(when==='cultura'?sample.culture:sample.days[Number(when)]);return}
   if(document.hidden||pending)return;
   const request=pending=new AbortController();
   const timeout=setTimeout(()=>request.abort(),12000);
-  const url=new URL('agenda.json',location.href);
-  url.searchParams.set('dia',when);
+  const url=new URL(when==='cultura'?'cultura.json':'agenda.json',location.href);
+  if(when!=='cultura')url.searchParams.set('dia',when);
   if(model)url.searchParams.set('version',model.version);
   try{
    const res=await fetch(url,{cache:'no-store',redirect:'error',signal:request.signal});
@@ -115,6 +164,15 @@
  }
  function selectDay(value){
   when=value;
+  const culture=when==='cultura';
+  if(!culture)lastDay=when;
+  $('schedule').hidden=culture;
+  $('editorial').hidden=!culture;
+  document.body.classList.toggle('culture',culture);
+  toggle.textContent=culture?'← Cartelera':'Cultura cinematográfica →';
+  $('foot').textContent=culture?'Cinema CCU · Formación de públicos':agendaFooter;
+  document.querySelector('h1').firstChild.textContent=culture?'Cultura cinematográfica':'Red de cineclubes';
+  document.title=document.querySelector('h1').firstChild.textContent+' · Cinema CCU';
   if(date)date.value=when.length===10?when:'';
   for(const b of days)b.setAttribute('aria-pressed',String(b.dataset.day===when));
   bookmark();
@@ -124,8 +182,13 @@
   const hash=new URLSearchParams(location.hash.slice(1));
   const day=hash.get('dia')||'0',key=hash.get('sede')||'';
   alias=/^[a-z0-9-]{1,50}$/.test(key)?key:'';
+  if((!sample&&day==='cultura')||sample?.culture)return selectDay('cultura');
   selectDay(/^[012]$/.test(day)||(!sample&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(day))?day:'0');
  }
+ toggle.onclick=()=>{selectDay(when==='cultura'?lastDay:'cultura');(when==='cultura'?search:query).focus()};
+ destination.onchange=()=>{alias=destination.value;bookmark();render()};
+ search.oninput=format.onchange=render;
+ $('reset').onclick=()=>{alias=destination.value=search.value=format.value='';bookmark();render()};
  site.onchange=()=>{alias=site.value;bookmark();render()};
  query.oninput=free.onchange=render;
  for(const b of days)b.onclick=()=>selectDay(b.dataset.day);

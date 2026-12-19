@@ -44,6 +44,9 @@ function checkNetwork(db){
   accessStore(model,{principals:[]});
   if(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='offers'").get()){
    model.exec(readFileSync(new URL('../central/distribution.sql',import.meta.url),'utf8'));
+   if(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='culture_texts'").get()){
+    model.exec(readFileSync(new URL('../central/culture.sql',import.meta.url),'utf8'));
+   }
    if(db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name='exhibition_grants'").get()){
     model.exec(readFileSync(new URL('../central/rights.sql',import.meta.url),'utf8'));
    }

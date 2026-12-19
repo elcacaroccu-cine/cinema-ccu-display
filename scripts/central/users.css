@@ -34,3 +34,6 @@ select{min-width:0}
 .destination b{color:#891326}
 fieldset details{flex:1 1 100%;min-width:0}
 fieldset details label{display:block;margin-top:.6rem}
+.wide{flex-basis:100%}
+textarea{display:block;width:100%;font:inherit;font-weight:400;resize:vertical;padding:.8rem;border-radius:.35rem}
+.reading{white-space:pre-wrap;max-width:68ch;line-height:1.7}
