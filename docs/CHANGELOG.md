@@ -160,3 +160,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 2026-12-18 · 15 · Aplicación multisede
 
 **Sin publicar.** Sobre el PR #19 en 7d6b2e3. Se añade una [cartelera de red](NETWORK_APP.md) de solo lectura y una muestra portátil. Las sedes conservan sus zonas y permisos. Se mantiene el orden inicial de navegación de Coordinación. La política permite el manifiesto en la entrada de ensayo. Sin cuentas, datos reales, cambios en Sites, Worker, infraestructura, dependencias ni automatizaciones. [Pruebas y límites](TESTS.md).
+
+## 2026-12-18 · 16 · Cultura cinematográfica y formación de públicos
+
+**Sin publicar.** Desde el PR #20 en 7d3a761. [Editor y sección de lectura](CULTURE.md) en el servidor local con borrador, vista previa, programación, sustitución y retiro. Búsqueda y filtros por sede y formato. Se comprueba la recuperación de textos y se conserva el lector de copias anteriores. La muestra añade cuatro piezas originales a dos películas y un ciclo ficticio. [Resultados y limitaciones](TESTS.md). Sin servicios adicionales, integración productiva ni recopilación de datos de asistencia.

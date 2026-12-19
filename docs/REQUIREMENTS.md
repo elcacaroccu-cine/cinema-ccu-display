@@ -246,3 +246,15 @@ Criterios de [consulta en red](NETWORK_APP.md) para el ensayo. Siguen vigentes H
 | MUL-05–06 | Cambio de día, teclado, controles de 44 px, respuesta tardía, desconexión y retorno en dos motores. Mediciones locales reproducibles | Dispositivos físicos, lectores de pantalla, concurrencia y costes en el proveedor |
 
 Sin migración MUL-04. La aplicación informativa de ensayo nunca sustituye el lobby o el administrador.
+
+## 16 · Cultura cinematográfica y formación de públicos · 18 de diciembre de 2026
+
+Criterios aplicados en el [ensayo editorial](CULTURE.md). Los permisos y límites de esta prueba quedan sujetos a validación institucional. Continúan vigentes HIS-01–19 y MUL-01–06.
+
+| Referencia | Verificado en aislamiento | Pendiente |
+|---|---|---|
+| MUL-01–03, HIS-04, HIS-11–13 | Siete formatos, firma, créditos, fuentes, etiquetas y asociación opcional a una ficha concreta, un ciclo y una sede. Coordinación edita y retira. Los borradores se mantienen privados. El lector solo recibe los destinos habilitados y vigentes. | Designación de responsables editoriales reales y validación de derechos de los textos |
+| HIS-14, HIS-19, MUL-02 y MUL-04 | Control de revisión, repetición segura de peticiones, bitácora y recuperación de copias anteriores y ampliadas. Un fallo de registro revierte la edición. | Migración y recuperación con infraestructura autorizada |
+| HIS-15–18, MUL-03, MUL-05–06 | Consulta informativa con búsqueda, filtros, navegación a cartelera y hora local por sede para vigencias. Mediciones locales, teclado, anchos móviles y reconexión. | Validación física, accesibilidad con lector de pantalla, paginación y evaluación con lectores reales |
+
+Las lecturas complementan la cartelera. Las autorizaciones de exhibición, las referencias externas existentes y los datos de programación conservan sus mecanismos originales. La muestra descargable funciona con datos ficticios. Se excluyen perfiles de público, seguimiento de personas y transmisión de películas.
