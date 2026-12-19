@@ -190,3 +190,40 @@ test('14 · Network recovery preserves a revoked grant, reserved quota and priva
  mkdirSync(root,{mode:0o700});
  await assert.rejects(daily({...opts,root}),/incompatible/);
 });
+
+test('16 · Full recovery retains publication, private draft and removal without changing older backups',async t=>{
+ const {db,opts,place,restore}=sandbox(t);
+ const {venueStore}=await import('../scripts/central/venues.mjs');
+ const {distributionStore}=await import('../scripts/central/distribution.mjs');
+ const {cultureStore}=await import('../scripts/central/culture.mjs');
+ const now=()=>new Date(day+'T18:00:00Z'),net='coordinacion';
+ venueStore(db,directory);
+ const open=database=>cultureStore(database,distributionStore(database,directory),{now});
+ const editor=open(db);
+ const send=cmd=>{
+  const revision=editor.view(net,'').revision;
+  editor.change(net,'',{revision,requestId:'t'+revision,...cmd});
+  return editor.view(net,'').items[0].entry;
+ };
+ const text={action:'save',entry:'',kind:'Entrevista',title:'Encuentro',author:'Equipo',credits:'',sources:'',
+  tags:'',body:'Texto de prueba',starts:day,ends:day,venue:a,film:'',offer:''};
+ const first=send(text);
+ send({action:'publish',entry:first,confirm:'yes'});
+ send({...text,entry:first,body:'Borrador pendiente'});
+ const second=send({...text,title:'Retirado'});
+ send({action:'publish',entry:second,confirm:'yes'});
+ send({action:'withdraw',entry:second,confirm:'yes'});
+ const copy=await daily(opts);
+ recoverCopy(place,copy.sha256,restore);
+ const restored=new DatabaseSync(join(restore,'central.sqlite'));
+ try{
+  const back=open(restored);
+  assert.deepEqual(back.view(net,''),editor.view(net,''));
+  assert.deepEqual(back.audience([a]).readings.map(r=>r.body),['Texto de prueba']);
+  assert.deepEqual(back.audience([b]).readings,[]);
+ }finally{restored.close()}
+ db.exec('DROP VIEW culture_live');
+ const root=join(opts.root,'partial16');
+ mkdirSync(root,{mode:0o700});
+ await assert.rejects(daily({...opts,root}),/incompatible/);
+});
