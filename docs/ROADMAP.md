@@ -165,3 +165,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 16 · Cultura cinematográfica · 18 de diciembre de 2026
 
 **Sin publicar.** La red de ensayo incorpora lecturas, actividades y un editor para Coordinación. [Guía y reversión](CULTURE.md). Se comprobaron versiones, vigencia por sede, retiro y recuperación de contenidos. La aplicación pública vigente, el lobby y los controles de 11.2 permanecen sin cambios. Se conservan los 21 puntos y se detiene el trabajo antes de 17.
+
+## 16.1 · Laboratorio privado de cartelera · 18 de diciembre de 2026
+
+Ensayar la programación y las lecturas entre dispositivos en dos sedes ficticias. [Alcance y vuelta atrás](LABORATORY.md). Deriva de 08–16 y no adelanta 17. Se conserva la agenda original 00–20 y la separación de 11.2.
