@@ -37,3 +37,11 @@ El Worker usa la tabla propia `lab_v1` y una revisión global por identidad. Dos
 ## Reproducibilidad y recuperación
 
 Para reconstruir fuera de producción, ejecutar `node scripts/lab/build.mjs /tmp/ccu-lab.mjs` desde la raíz del repositorio. Comparar la huella con [TESTS.md](TESTS.md). La salida es un módulo para Worker. El simulador SQLite se usa solo en pruebas. Conservar el identificador y la base del sitio privado separados de los de producción. La versión 1 es la primera publicación privada. Si hay que retirarla, mantener el acceso restringido y preservar D1. Una reversión del código en GitHub no despublica Sites ni recupera datos modificados. No se ensayó una restauración alojada en este corte.
+
+## 17.1 · Decisiones previas al alta
+
+El formulario de v2 edita dos fichas y el Worker reconoce únicamente dos rutas. La compilación del PR #23 coincide byte a byte con la fuente privada 3c17199. Reutilizar documentos por titular, revisión condicional, páginas y permisos del laboratorio. Conservar la zona de Puebla y las salas numeradas del ensayo. La administración institucional de la etapa 11 continúa en el prototipo local. No trasladar cuentas, permisos ni credenciales.
+
+Prevenir duplicados y colisiones de rutas, altas simultáneas, acceso a una sala inexistente y filtración de datos de aforo. Mantener los enlaces al cambiar el nombre, aceptar documentos antiguos sin aforo y conservar intacta la muestra separada. Sin dependencias o servicios adicionales. Cada sede consume espacio del límite conjunto de 400 000 bytes. El workflow de Pages está bloqueado y esta rama no lo dispara.
+
+Para revertir, usar un commit inverso en otra rama. Si se autoriza retirar el cambio alojado, recuperar la versión privada 2, conservar la base y evitar nuevas ediciones desde esa versión porque sus rutas solo reconocen dos sedes. Volver a la versión compatible para recuperar el acceso a todas las sedes. No borrar datos ni sustituir producción.
