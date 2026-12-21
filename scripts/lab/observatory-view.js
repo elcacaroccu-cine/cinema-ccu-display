@@ -12,7 +12,7 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  ${field('desde','Desde',start,'date','required max="'+today+'"')}${field('hasta','Hasta',end,'date','required max="'+today+'"')}
  ${select('obra','Película',choices('film',r=>r.title+' · '+r.year),film)}
  ${select('ciclo','Ciclo',choices('cycle',r=>r.cycle),cycle)}
- ${select('sala','Sala',choices('room',r=>r.room),room)}
+ ${select('sala','Sala',choices('room',r=>scope==='all'?r.room:r.roomName||r.room),room)}
  <button class="primary">Aplicar</button>${link(fresh(sample),'Limpiar','text')}</form>`;
  const number=n=>n.toLocaleString('es-MX');
  const stat=(label,value,note)=>`<div><span>${label}</span><strong>${value}</strong><span>${note}</span></div>`;
@@ -36,16 +36,16 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  }
  const pageSize=15,pages=Math.max(1,Math.ceil(selected.length/pageSize)),page=Math.min(pages,integer(q.get('pagina')||'1',100000,1));
  const sorted=selected.slice().sort((a,b)=>Number(b.status==='pending')-Number(a.status==='pending'));
- const target=selected.find(r=>obsKey(r)===q.get('captura'));
+ const target=matchReport(selected,q.get('captura'));
  let editor='';
  if(target){
   const r=target;
   const venue=s.sites.find(x=>x.alias===r.alias);
-  const suggested=venue.capacities?.[halls.indexOf(r.room)];
+  const suggested=allRooms(venue).find(x=>x.id===r.room)?.capacity;
   const base=Object.entries({id:obsKey(r),op:'attendance',alias:r.alias,role:central?'central':site,rev,tab:'observatorio'}).map(([k,x])=>hidden(k,x)).join('');
   const action='/guardar'+url({pagina:page}).slice(1);
   editor=`<section id="captura" tabindex="-1" class="box recording"><small>${r.status==='pending'?'Capturar asistencia':'Corregir reporte · Revisión '+r.revision}</small>
-   <h2>${esc(r.title)}</h2><p>${esc(names[r.alias])} · ${r.room} · ${r.date} · ${r.time} · ${obsLabels[r.status]}</p>
+   <h2>${esc(r.title)}</h2><p>${esc(names[r.alias])} · ${esc(r.roomName||r.room)} · ${r.date} · ${r.time} · ${obsLabels[r.status]}</p>
    <form method="post" action="${action}">${base}${hidden('status','held')}
    ${field('capacity','Aforo disponible',r.capacity??suggested??'','number','min="1" max="100000" required')}
    ${field('count','Asistencias',r.count??'','number','min="0" max="100000" required')}
@@ -56,7 +56,7 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
    </section>`;
  }
  const detail=sorted.slice((page-1)*pageSize,page*pageSize).map(r=>`<tr><td>${r.date}<br><b>${r.time}</b></td>
- <td><b>${esc(r.title)}</b><br>${esc(r.cycle)}</td><td>${esc(names[r.alias])}<br>${r.room}</td>
+ <td><b>${esc(r.title)}</b><br>${esc(r.cycle)}</td><td>${esc(names[r.alias])}<br>${esc(r.roomName||r.room)}</td>
  <td><span class="${r.status}">${obsLabels[r.status]}</span></td><td>${r.status==='held'?r.count+' / '+r.capacity:'—'}</td>
  <td>${link(url({captura:obsKey(r),pagina:page})+'#captura',r.status==='pending'?'Capturar':'Corregir','outline')}</td></tr>`).join('');
  const paging=pages>1?`<div class="bar">${page>1?link(url({pagina:page-1})+'#detalle','← Anterior'):''} Página ${page} de ${pages} ${page<pages?link(url({pagina:page+1})+'#detalle','Siguiente →'):''}</div>`:'';

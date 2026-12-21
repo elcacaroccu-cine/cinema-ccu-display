@@ -1,0 +1,19 @@
+.shelf{display:flex;gap:6px;flex-wrap:wrap;border:0;margin-bottom:20px}
+.shelf a{border:1px solid var(--line);padding:10px 14px;border-radius:7px;background:#fffefa;font-size:15px;color:var(--ink)}
+.shelf .selected{background:var(--ink);color:white;border-color:var(--ink)}
+.entryCard,.catSearch{display:flex;align-items:center;gap:18px}
+.entryCard[hidden]{display:none}
+.entryCard img{width:88px;height:124px;object-fit:contain}
+.entryCard .bar{margin-top:12px}
+.entryCard .remove{margin-left:4px}
+.catSearch label{margin:0;flex:1}
+.catSearch p{margin:22px 0 0}
+details{margin:14px 0}
+summary{font-weight:bold;color:var(--red);cursor:pointer;padding:10px 0}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:15px 0;padding:8px 12px;min-width:0}
+legend{font-weight:bold;font-size:14px}
+label.check,.repeat label{display:inline-flex;align-items:center;gap:6px;padding:8px 5px;margin:0;overflow-wrap:anywhere}
+.check input,.repeat input{width:18px;height:18px;flex:none;accent-color:var(--red)}
+.list .bar form{margin:0}
+.poster img{width:100%;height:100%;object-fit:contain}
+@media(max-width:650px){.shelf a{padding:11px 8px;font-size:14px}.entryCard img{width:62px;height:94px}.entryCard{gap:10px;align-items:flex-start}.catSearch{gap:8px}.entryCard .bar{gap:9px}}

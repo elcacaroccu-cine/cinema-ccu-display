@@ -1,10 +1,17 @@
-// All calculations use the two rehearsal venues' local time in Puebla.
+// The rehearsal uses Puebla time.
 function obsClock(now){
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'America/Mexico_City',hourCycle:'h23',hour:'2-digit',minute:'2-digit'}).formatToParts(now);
  const read=k=>Number(parts.find(x=>x.type===k).value);
  return read('hour')*60+read('minute');
 }
-function obsKey(r){return [r.alias,r.room,r.date,r.time].join('|')}
+function legacySlot(r){return [r.alias,r.room,r.date,r.time].join('|')}
+function obsKey(r){return [legacySlot(r),r.run,r.permit].join('|')}
+function matchReport(rows,id){
+ const exact=rows.find(r=>obsKey(r)===id);
+ if(exact)return exact;
+ const previous=rows.filter(r=>legacySlot(r)===id);
+ return previous.length===1?previous[0]:null;
+}
 
 function obsRows(s,alias,start,end,today,minute){
  const rows=new Map();
@@ -20,10 +27,10 @@ function obsRows(s,alias,start,end,today,minute){
   const {site,film,offer}=details(s,g);
   if(!offer.accepted||(alias&&alias!==site.alias))continue;
   const dates=exhibitionDates({...show,start:show.start>start?show.start:start,end:show.end<end?show.end:end});
-  for(const date of dates)for(const time of show.times){
+  for(const date of dates)for(const time of timesOn(show,date)){
    const finish=Number(time.slice(0,2))*60+Number(time.slice(3))+film.minutes;
    if(date>today||(date===today&&finish>minute)||date<g.start||date>g.end)continue;
-   const row={alias:site.alias,room:show.room,date,time,title:film.title,film:film.id,year:film.year,
+   const row={run:show.id,permit:g.id,roomName:roomTitle(site,show.room),alias:site.alias,room:show.room,date,time,title:film.title,film:film.id,year:film.year,
     cycle:offer.cycle,free:show.price===0,status:'pending'};
    const key=obsKey(row);
    if(!rows.has(key))rows.set(key,row);
@@ -38,7 +45,7 @@ function obsSave(s,p,today,minute){
  requireLab(typeof id==='string'&&id.split('|')[0]===alias,'La función pertenece a otra sede.',403);
  const date=id.split('|')[2];
  requireLab(screeningDate(date)&&date<=today,'Fecha incorrecta.');
- const row=obsRows(s,alias,date,date,today,minute).find(r=>obsKey(r)===id);
+ const row=matchReport(obsRows(s,alias,date,date,today,minute),id);
  requireLab(row,'La función todavía no termina o ya no está disponible.');
  requireLab(['held','cancelled'].includes(status),'Selecciona el resultado de la función.');
  let capacity=null,count=null;
@@ -49,7 +56,7 @@ function obsSave(s,p,today,minute){
  }
  const record={...row,status,count,capacity,revision:(row.revision||0)+1};
  const records=s.attendance??=[];
- const index=records.findIndex(r=>obsKey(r)===id);
+ const index=records.findIndex(r=>obsKey(r)===obsKey(row));
  if(index<0)records.push(record);else records[index]=record;
 }
 function obsExample(today){
@@ -94,7 +101,7 @@ function obsCsv(view){
   return '"'+safe.replaceAll('"','""')+'"';
  };
  const table=[['Sede','Fecha','Hora','Sala','Película','Año','Ciclo','Acceso anunciado','Estado','Asistencias','Aforo disponible','Ocupación (%)','Revisión']];
- for(const r of view.selected)table.push([view.names[r.alias],r.date,r.time,r.room,r.title,r.year,r.cycle,r.free?'Libre':'Con tarifa',
+ for(const r of view.selected)table.push([view.names[r.alias],r.date,r.time,r.roomName||r.room,r.title,r.year,r.cycle,r.free?'Libre':'Con tarifa',
   obsLabels[r.status],r.count,r.capacity,r.capacity?(100*r.count/r.capacity).toFixed(1):'',r.revision]);
  return new Response('\ufeff'+table.map(line=>line.map(cell).join(',')).join('\r\n')+'\r\n',{headers:{
   'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="ensayo-asistencia-'+view.start+'-'+view.end+'.csv"',
