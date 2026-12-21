@@ -171,3 +171,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 Ensayar la programación y las lecturas entre dispositivos en dos sedes ficticias. [Alcance y vuelta atrás](LABORATORY.md). Deriva de 08–16 y no adelanta 17. Se conserva la agenda original 00–20 y la separación de 11.2.
 
 **Corte del 20 de diciembre.** Sites publicó la versión 1 de 16.1 el 19 de diciembre, privada para la persona titular. El laboratorio reúne un subconjunto de los módulos de 08–16. Las referencias a ensayos locales anteriores describen esas entregas originales. La aplicación pública continúa aparte. Se verificó la actualización automática entre pestañas en la vista previa. Sigue pendiente el ensayo en dos equipos físicos con la misma cuenta. [Evidencias](TESTS.md). La etapa 17 permanece sin iniciar.
+
+## 17 · Observatorio de públicos · 20 de diciembre de 2026
+
+Sobre el PR #22 en fc6f0e8. Ensayo de medición agregada por función y sede. [Decisiones, riesgos y reversión](OBSERVATORY.md). La autorización de publicación se limita al laboratorio privado tras las pruebas. Se conserva el pendiente físico de 16.1.

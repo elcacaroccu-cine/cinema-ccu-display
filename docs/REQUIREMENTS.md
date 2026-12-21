@@ -265,3 +265,11 @@ LAB-01. Entorno privado propio con sesión de Sites, operador de prueba y perfil
 LAB-02. Probar programación por sala y periodo, consulta por sede, lobby, red y cultura. Mantener los componentes compartidos de exhibición, sin conectar el catálogo ni modificar permisos reales.
 
 **Comprobación del 20 de diciembre de 2026.** LAB-01 y LAB-02 se entregan para ensayo privado. Cada identidad dispone de un conjunto de datos independiente. La selección de perfil sirve para simular operaciones del mismo titular. Compartir el enlace no habilita la colaboración entre cuentas. Se comprobó el cambio automático entre vistas en el navegador local. Falta acreditar la sincronización en dos dispositivos físicos sobre la versión alojada. [Procedimiento](LABORATORY.md).
+
+## 17 · Observatorio de públicos · 20 de diciembre de 2026
+
+Alcance de ensayo derivado del punto 17 de la agenda. Se conserva la separación LAB-01/02 y la consulta de red de solo lectura.
+
+- OBS-01. Capturar y corregir totales por función ya terminada, con aforo disponible, sin identificar asistentes. Distinguir cero, pendiente y cancelación. Conservar registros históricos ante cambios de programación.
+- OBS-02. Consultar asistencias, ocupación ponderada, funciones realizadas, pendientes, canceladas y cobertura por periodo. Comparar sedes, obras, salas y ciclos. Separar funciones gratuitas de las de tarifa anunciada.
+- OBS-03. Exportar detalle filtrado para hoja de cálculo, limitar alcance en servidor y ofrecer una muestra ficticia separada. Sin estadísticas en lobby ni en la PWA informativa.
