@@ -10,7 +10,7 @@ async function digestLab(value){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
  return [...new Uint8Array(bytes)].map(b=>b.toString(16).padStart(2,'0')).join('');
 }
-async function readLab(db,owner,today){
+async function readLab(db,owner,today,sample){
  const read=()=>db.prepare('SELECT rev, payload FROM lab_v1 WHERE owner=?').bind(owner).first();
  let row;
  try{row=await read()}catch(error){
@@ -18,7 +18,7 @@ async function readLab(db,owner,today){
   await db.prepare('CREATE TABLE IF NOT EXISTS lab_v1 (owner TEXT PRIMARY KEY,rev INTEGER NOT NULL,payload TEXT NOT NULL)').run();
  }
  if(!row){
-  await db.prepare('INSERT OR IGNORE INTO lab_v1(owner,rev,payload) VALUES (?,1,?)').bind(owner,JSON.stringify(initial(today))).run();
+  await db.prepare('INSERT OR IGNORE INTO lab_v1(owner,rev,payload) VALUES (?,1,?)').bind(owner,JSON.stringify(sample?obsExample(today):initial(today))).run();
   row=await read();
  }
  return {rev:row.rev,s:JSON.parse(row.payload)};
@@ -40,23 +40,37 @@ async function handleLab(req,env){
  }
  const match=path.match(/^\/cartelera\/(horizonte|valle)\/(lobby\/)?$/);
  requireLab(write||match||['/','/red/agenda.json','/red/cultura.json'].includes(path),'Página no disponible.',404);
- const owner=await digestLab(user),today=localDay('America/Mexico_City',new Date());
- const {rev,s}=await readLab(env.DB,owner,today);
+ const observing=q.get('vista')==='observatorio'&&(write||path==='/');
+ const sample=observing&&q.get('muestra')==='1',now=new Date();
+ const owner=(sample?'example17:':'')+await digestLab(user),today=localDay('America/Mexico_City',now);
+ const {rev,s}=await readLab(env.DB,owner,today,sample);
  if(write){
   const raw=await req.text();
   requireLab(raw.length<=65536,'Formulario demasiado largo.',413);
   const p=Object.fromEntries(new URLSearchParams(raw));
   const stale='La cartelera cambió desde otra ventana. Actualiza la página antes de volver a editar.';
   requireLab(String(rev)===p.rev,stale,409);
-  requireLab(['agenda','venues','licenses','offers','culture'].includes(p.tab)&&(p.op!=='show'||typeof p.times==='string'));
-  saveLab(s,p,today);
+  if(observing){
+   requireLab(p.tab==='observatorio'&&p.op==='attendance');
+   const view=obsView(s,q,today,obsClock(now));
+   requireLab(p.role===(view.central?'central':view.site)&&view.selected.some(r=>obsKey(r)===p.id),'Fuera del reporte seleccionado.',403);
+   obsSave(s,p,today,obsClock(now));
+  }else{
+   requireLab(['agenda','venues','licenses','offers','culture'].includes(p.tab)&&(p.op!=='show'||typeof p.times==='string'));
+   saveLab(s,p,today);
+  }
   const payload=JSON.stringify(s);
   requireLab(new TextEncoder().encode(payload).length<=400000,'Se alcanzó la capacidad de este ensayo.',413);
   const result=await env.DB.prepare('UPDATE lab_v1 SET rev=rev+1,payload=? WHERE owner=? AND rev=?').bind(payload,owner,rev).run();
   requireLab(result.meta.changes===1,stale,409);
+  if(observing){
+   q.set('guardado','1');q.delete('captura');q.delete('csv');
+   return jsonLab({url:'/?'+q.toString()});
+  }
   return jsonLab({url:'/?'+new URLSearchParams({sede:p.alias,perfil:p.role==='central'?'central':'sede',vista:p.tab,guardado:'1'})});
  }
- if(path==='/')return sendLab(adminLab(s,rev,today,q));
+ if(observing&&q.get('csv')==='1')return obsCsv(obsView(s,q,today,obsClock(now)));
+ if(path==='/')return sendLab(adminLab(s,rev,today,q,obsClock(now)));
  const selected=q.get('fecha')??today;
  requireLab(screeningDate(selected)&&selected>='1900-01-01'&&selected<='2199-12-31','Fecha no válida.');
  const lobby=!!match?.[2];

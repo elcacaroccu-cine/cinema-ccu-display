@@ -3,7 +3,7 @@ if(extra){
  const toggle=()=>{extra.hidden=!!film.value};
  film.addEventListener('change',toggle);toggle();
 }
-for(const form of document.forms)form.addEventListener('submit',async event=>{
+for(const form of document.querySelectorAll('form[method="post"]'))form.addEventListener('submit',async event=>{
  event.preventDefault();
  if(form.dataset.confirm&&!confirm(form.dataset.confirm))return;
  const button=form.querySelector('button');
@@ -12,7 +12,7 @@ for(const form of document.forms)form.addEventListener('submit',async event=>{
  if(!message){message=document.createElement('p');message.setAttribute('role','alert');form.append(message)}
  message.textContent='Guardando…';
  try{
-  const r=await fetch('/guardar',{method:'POST',body:new URLSearchParams(new FormData(form)),headers:{'X-CCU':'ensayo'},redirect:'error'});
+  const r=await fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form)),headers:{'X-CCU':'ensayo'},redirect:'error'});
   const data=await r.json();
   if(!r.ok){message.textContent=data.error;return}
   location.assign(data.url);

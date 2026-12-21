@@ -12,7 +12,7 @@ function fixture(){
   headers:{'oai-authenticated-user-id':user,Origin:host,'X-CCU':'ensayo'},
   ...form&&{method:'POST',body:new URLSearchParams({role:'central',alias:'horizonte',rev:1,tab:'agenda',...form})}
  }),{DB:db});
- return {get:(path,user)=>call(path,null,user),post:(data,user,host)=>call('/guardar',data,user,host),
+ return {get:(path,user)=>call(path,null,user),post:(data,user,host,query='')=>call('/guardar'+query,data,user,host),
   data:async(user='a')=>(await call('/red/agenda.json',null,user)).json()};
 }
 test('Lab · identidad, origen y límites de sede',async()=>{
@@ -89,4 +89,86 @@ test('Lab · recursos, formularios y escape de nombres',async()=>{
  assert.equal((await post({op:'venue',name:'<b>Ensayo</b>',address:'Puebla'})).status,200);
  assert.match(await (await get('/')).text(),/&lt;b&gt;Ensayo/);
  assert.doesNotMatch(code,/workers\.dev|node:sqlite|github\.io|chatgpt\.site/);
+});
+
+const obs='?vista=observatorio',demo=obs+'&muestra=1',firstDate=nextDay(today,-1);
+const countRow={op:'attendance',tab:'observatorio',alias:'valle',id:'valle|Sala 1|'+firstDate+'|16:30',status:'held',capacity:100,count:42};
+const csvRows=async(get,query=demo,user)=> (await (await get('/'+query+'&csv=1',user)).text()).trim().split('\r\n').slice(1);
+test('OBS · exactitud de la muestra, pendientes, cancelaciones y ocupación ponderada',async()=>{
+ const {get}=fixture();
+ const html=await (await get('/'+demo)).text();
+ for(const value of ['1,798','55.5 %','91.4 %','1 cancelada · 3 pendientes','32 de 35'])assert.ok(html.includes(value),value);
+ const rows=await csvRows(get);
+ assert.equal(rows.length,35);
+ assert.equal(rows.filter(r=>r.includes('"Realizada"')).length,31);
+ assert.equal(rows.filter(r=>r.includes('"Realizada","0"')).length,1);
+ assert.equal(rows.filter(r=>r.includes('"Cancelada","",""')).length,1);
+ assert.equal(rows.filter(r=>r.includes('"Pendiente","",""')).length,3);
+ assert.equal((await get('/'+demo,'')).status,401);
+});
+test('OBS · filtros, periodos, CSV y alcance de sede',async()=>{
+ const {get,post}=fixture();
+ const q=demo+'&perfil=sede&sede=horizonte';
+ assert.equal((await get('/'+q+'&scope=all&csv=1')).status,403);
+ assert.equal((await get('/'+q+'&scope=valle')).status,403);
+ const rows=await csvRows(get,q);
+ assert.equal(rows.length,21);assert.ok(rows.every(r=>r.includes('Horizonte')));
+ assert.equal((await csvRows(get,q+'&obra=rio&sala=Sala+1&ciclo=Miradas+de+agua')).length,14);
+ assert.equal((await csvRows(get,q+'&desde='+firstDate+'&hasta='+firstDate)).length,3);
+ assert.equal((await csvRows(get,q+'&obra=rio&sala=Sala+2')).length,0);
+ assert.equal((await get('/'+q+'&desde=2000-01-01&hasta=2022-01-01')).status,400);
+ assert.equal((await get('/'+q+'&hasta='+nextDay(today,1))).status,400);
+ assert.equal((await post({...countRow,role:'horizonte'},'a',origin,q)).status,403);
+ const csv=await get('/'+q+'&csv=1');
+ assert.match(csv.headers.get('Content-Disposition'),/attachment.*csv/);
+ assert.match(csv.headers.get('Cache-Control'),/no-store/);
+});
+test('OBS · corrección, revisión obsoleta, cancelación y aislamiento por titular y por muestra',async()=>{
+ const {get,post,data}=fixture(),base=await data(),before=await csvRows(get,obs);
+ const save=overrides=>post({...countRow,...overrides},'a',origin,demo);
+ for(const p of [{capacity:0},{count:101},{count:-1},{count:''},{count:'1.1'},{status:'otro'}])assert.equal((await save(p)).status,400);
+ const pair=await Promise.all([save({count:0}),save({count:0})]);
+ assert.deepEqual(pair.map(r=>r.status).sort(),[200,409]);
+ assert.match((await csvRows(get))[0],/"Realizada","0","100","0.0","1"/);
+ assert.equal((await save({rev:2})).status,200);
+ const after=await csvRows(get);assert.equal(after.length,35);assert.match(after[0],/"42","100","42.0","2"/);
+ assert.equal((await save({rev:3,status:'cancelled'})).status,200);
+ assert.match((await csvRows(get))[0],/"Cancelada","","","","3"/);
+ assert.match((await csvRows(get,demo,'b'))[0],/Pendiente/);
+ assert.deepEqual(await csvRows(get,obs),before);
+ assert.deepEqual(await data(),base);
+});
+test('OBS · compatibilidad con la agenda previa, conservación histórica y salida segura',async()=>{
+ const early=nextDay(today,-2);
+ const lab=localD1(),call=async(path,fields)=>worker.fetch(new Request(origin+path,{headers:{'oai-authenticated-user-id':'a',Origin:origin,'X-CCU':'ensayo'},...fields&&{method:'POST',body:new URLSearchParams(fields)}}),{DB:lab});
+ await call('/');
+ const state=await lab.prepare('SELECT owner,payload FROM lab_v1').first();
+ const s=JSON.parse(state.payload);
+ assert.ok(!s.attendance);
+ const slot=s.shows[0];slot.start=early;s.grants[0].start=early;
+ s.films[0].title='=SUM(1,2) "prueba"';s.sites[0].name=' +nombre';
+ await lab.prepare('UPDATE lab_v1 SET payload=? WHERE owner=?').bind(JSON.stringify(s),state.owner).run();
+ const capture={...countRow,alias:'horizonte',id:'horizonte|Sala 1|'+early+'|17:00',role:'horizonte',rev:1};
+ const query=obs+'&perfil=sede&sede=horizonte';
+ assert.equal((await call('/guardar'+query,capture)).status,200);
+ const network=await (await call('/red/agenda.json')).text();
+ const lobby=await (await call('/cartelera/horizonte/lobby/')).text();
+ for(const output of [network,lobby])assert.doesNotMatch(output,/attendance|capacity|Asistencias|observatorio|Pendiente/);
+ assert.equal((await call('/guardar',{op:'remove',id:slot.id,alias:'horizonte',role:'central',rev:2,tab:'agenda'})).status,200);
+ const csv=await (await call('/'+query+'&csv=1')).text();
+ assert.ok(csv.includes(`"'=SUM(1,2) ""prueba"""`));assert.ok(csv.includes(`"' +nombre"`));
+ assert.match(csv,/"42","100"/);
+ assert.equal((await call('/guardar'+query,{...capture,rev:3,count:44})).status,200);
+});
+test('OBS · una función en curso no admite reporte hasta su fin en Puebla',async()=>{
+ const {post}=fixture();
+ const q=obs+'&desde='+today+'&hasta='+today;
+ const tomorrow=nextDay(today,1);
+ assert.equal((await post({...countRow,id:'valle|Sala 1|'+tomorrow+'|16:30'},'a',origin,q)).status,403);
+ const mod=await import('data:text/javascript;base64,'+Buffer.from(code+'\nexport {initial,obsRows,obsTotals,obsClock};').toString('base64'));
+ const s=mod.initial(today);
+ assert.equal(mod.obsRows(s,'horizonte',today,today,today,18*60+31).length,0);
+ assert.equal(mod.obsRows(s,'horizonte',today,today,today,18*60+32).length,1);
+ assert.equal(mod.obsTotals([]).occupancy,null);assert.equal(mod.obsTotals([]).coverage,null);
+ assert.equal(mod.obsClock(new Date('2026-12-20T06:01:00Z')),1);
 });

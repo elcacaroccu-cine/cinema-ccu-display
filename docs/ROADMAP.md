@@ -40,7 +40,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 14 | Control de derechos — autorizaciones | 2 Diseño / 3 Implementación | [Control de derechos](RIGHTS.md) · En revisión local, sin publicar |
 | 15 | Aplicación multisede — red de consulta | 3 Implementación | [Aplicación de consulta](NETWORK_APP.md) · En revisión local, sin publicar |
 | 16 | Cultura cinematográfica — contenidos | 3 Implementación | [Cultura cinematográfica](CULTURE.md) · En revisión local, sin publicar |
-| 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | Pendiente |
+| 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | [Laboratorio privado v2](OBSERVATORY.md) |
 | 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | Pendiente |
 | 19 | Prueba piloto — validación | 4 Piloto | Pendiente |
 | 20 | Producción y documentación — liberación | 5 Expansión gradual | Pendiente; requiere autorización de publicación |
@@ -170,4 +170,10 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 
 Ensayar la programación y las lecturas entre dispositivos en dos sedes ficticias. [Alcance y vuelta atrás](LABORATORY.md). Deriva de 08–16 y no adelanta 17. Se conserva la agenda original 00–20 y la separación de 11.2.
 
-**Corte del 20 de diciembre.** Sites publicó la versión 1 de 16.1 el 19 de diciembre, privada para la persona titular. El laboratorio reúne un subconjunto de los módulos de 08–16. Las referencias a ensayos locales anteriores describen esas entregas originales. La aplicación pública continúa aparte. Se verificó la actualización automática entre pestañas en la vista previa. Sigue pendiente el ensayo en dos equipos físicos con la misma cuenta. [Evidencias](TESTS.md). La etapa 17 permanece sin iniciar.
+**Corte del 20 de diciembre.** Sites publicó la versión 1 de 16.1 el 19 de diciembre, privada para la persona titular. El laboratorio reúne un subconjunto de los módulos de 08–16. Las referencias a ensayos locales anteriores describen esas entregas originales. La aplicación pública continúa aparte. Se verificó la actualización automática entre pestañas en la vista previa. Sigue pendiente el ensayo en dos equipos físicos con la misma cuenta. [Evidencias](TESTS.md). En ese corte aún no se había iniciado la etapa 17.
+
+## 17 · Observatorio de públicos · 20 de diciembre de 2026
+
+Sobre el PR #22 en fc6f0e8. Ensayo de medición agregada por función y sede. [Decisiones, riesgos y reversión](OBSERVATORY.md). La autorización de publicación se limita al laboratorio privado tras las pruebas. Se conserva el pendiente físico de 16.1.
+
+**Entrega de la etapa 17.** Sites confirmó la versión 2 privada para la cuenta titular. La muestra de dos sedes permite ensayar la captura, corrección, comparación y exportación sin tocar la agenda existente. [Pruebas y límites](TESTS.md). El uso con dispositivos físicos sigue pendiente. Se conserva el alcance de ensayo y se detiene el trabajo antes de la etapa 18.
