@@ -183,3 +183,9 @@ Sobre el PR #22 en fc6f0e8. Ensayo de medición agregada por función y sede. [D
 Extender el ensayo de 16.1 y 17 con el alta que faltaba en la sección Sedes. Base 2db7ed8 del PR #23. Se conserva el alcance de los 21 puntos originales. [Decisiones previas y reversión](LABORATORY.md). Solo se autoriza publicar en el laboratorio privado tras pruebas, sin incorporar registros reales. No iniciar la etapa 18.
 
 **Entrega 17.1.** Sites confirmó la versión privada 3 con el registro de sedes ficticias y sus enlaces. [Instrucciones](LABORATORY.md) y [pruebas](TESTS.md). Sin cambios de producción ni avance a la etapa 18.
+
+## Revisión de entradas de 17.1 · 20 de diciembre de 2026
+
+Contrastar lo visible con los formularios, guardado y retiro disponibles en las versiones privadas y públicas. Base 56f6669 del PR #24. Verificar en memoria con el Worker local del laboratorio. Evitar cambios en datos o en la aplicación, altas reales y conexiones a bases alojadas. El riesgo principal es atribuir a la versión publicada funciones que solo existen en prototipos. Sin servicios nuevos ni cambios de esquema. Reversión mediante commit inverso de la documentación en otra rama. Se mantiene el orden 00–20.
+
+[Resultado y prioridades](INPUT_AUDIT.md). Se localizaron brechas en identidad de funciones, películas, ciclos, directorio, programación, contenidos por sede y equivalencia de vistas. Quedan propuestas para revisión. No implementadas en este corte.
