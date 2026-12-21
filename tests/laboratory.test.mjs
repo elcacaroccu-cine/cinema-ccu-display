@@ -172,3 +172,79 @@ test('OBS · una función en curso no admite reporte hasta su fin en Puebla',asy
  assert.equal(mod.obsTotals([]).occupancy,null);assert.equal(mod.obsTotals([]).coverage,null);
  assert.equal(mod.obsClock(new Date('2026-12-20T06:01:00Z')),1);
 });
+
+const newSite={tab:'venues',op:'createVenue',name:'Ciné Río Sur',club:'Cineclub Escuela',address:'Puebla · Prueba',first:87,second:''};
+test('LAB-03 · alta privada, enlaces, aislamiento y muestra independiente',async()=>{
+ const {get,post,data}=fixture(),before=await data();
+ const html=async path=>(await get(path)).text();
+ assert.match(await html('/?vista=venues'),/Dar de alta sede/);
+ assert.match(await html('/?vista=venues&editar=nueva'),/Crear sede/);
+ assert.doesNotMatch(await html('/?vista=venues&perfil=sede&editar=nueva'),/Dar de alta sede|Crear sede/);
+ assert.equal((await post({...newSite,role:'horizonte'})).status,403);
+ const saved=await post(newSite);
+ assert.equal(saved.status,200);
+ const {url}=await saved.json();
+ assert.match(url,/sede=cine-rio-sur&perfil=central&vista=venues/);
+ assert.match(await html(url),/Sala 1 · 87 lugares/);
+ const sites=(await data()).sites;
+ assert.deepEqual(sites.slice(0,2),before.sites);
+ assert.equal(sites.length,3);assert.deepEqual(sites[2].cards,[]);
+ assert.ok(!('capacities' in sites[2]));
+ assert.deepEqual((await data('b')).sites,before.sites);
+ for(const path of ['/cartelera/cine-rio-sur/','/cartelera/cine-rio-sur/lobby/']){
+  const page=await html(path);
+  assert.match(page,/Ciné Río Sur/);assert.match(page,/Sin funciones este día/);
+  assert.equal((await get(path,'b')).status,404);
+ }
+ for(const view of ['agenda','offers','licenses','culture','observatorio']){
+  assert.match(await html('/?sede=cine-rio-sur&vista='+view),/Ciné Río Sur/);
+ }
+ assert.doesNotMatch(await html('/'+demo),/Ciné Río Sur/);
+ assert.equal((await csvRows(get,demo)).length,35);
+ assert.equal((await csvRows(get,obs+'&scope=cine-rio-sur')).length,0);
+});
+test('LAB-03 · duplicados, alias reservados, aforos y concurrencia',async()=>{
+ const {post,data}=fixture();
+ for(const override of [{slug:'central'},{slug:'all'},{slug:'valle'},{slug:'../red'},{slug:'x&rol=y'},{slug:'-cine'},{name:'CINECLUB HORIZÓNTE'},{first:0},{first:'1.7'},{second:100001},{address:''},{club:''}]){
+  assert.equal((await post({...newSite,...override})).status,400,JSON.stringify(override));
+ }
+ assert.equal((await data()).sites.length,2);
+ const pair=await Promise.all([post(newSite),post(newSite)]);
+ assert.deepEqual(pair.map(x=>x.status).sort(),[200,409]);
+ assert.equal((await post({...newSite,slug:'otro',rev:2})).status,400);
+ assert.equal((await data()).sites.length,3);
+});
+test('LAB-03 · dos salas, cambio de nombre y conservación de ruta',async()=>{
+ const {get,post}=fixture();
+ assert.equal((await post({...newSite,slug:'Mi-sede',second:50})).status,200);
+ const edit={...newSite,op:'venue',alias:'mi-sede',slug:'otra',name:'Río Norte',second:51,rev:2};
+ assert.equal((await post({...edit,second:''})).status,400);
+ assert.equal((await post(edit)).status,200);
+ assert.match(await (await get('/cartelera/mi-sede/lobby/')).text(),/Río Norte/);
+ assert.equal((await get('/cartelera/otra/')).status,404);
+ assert.match(await (await get('/?vista=venues&sede=mi-sede')).text(),/Sala 2 · 51 lugares/);
+});
+test('LAB-03 · propuesta, derechos y programación independiente de una sola sala',async()=>{
+ const {get,post,data}=fixture(),alias='cine-rio-sur',before=await data();
+ const save=(rev,p)=>post({alias,rev,...p});
+ const find=async(view,op)=>{
+  const html=await (await get('/?sede='+alias+'&vista='+view)).text();
+  const form=html.split('<form').find(f=>f.includes('name="op" value="'+op+'"'));
+  return form.match(/name="id" value="([^"]+)"/)[1];
+ };
+ assert.equal((await post(newSite)).status,200);
+ assert.equal((await save(2,{op:'offer',film:'rio',cycle:'Prueba'})).status,200);
+ const offer=await find('offers','accept');
+ assert.equal((await save(3,{op:'accept',id:offer,role:alias})).status,200);
+ const permit={op:'license',offer,room:'Sala 1',version:'Subtitulada',start:today,end:today,quota:2,ceiling:0};
+ assert.equal((await save(4,{...permit,room:'Sala 2'})).status,400);
+ assert.equal((await save(4,permit)).status,200);
+ const grant=await find('licenses','revoke');
+ const show={op:'show',role:alias,grant,times:'12:00,15:00',start:today,end:today,price:0};
+ assert.equal((await save(5,{...show,grant:'valle-rio'})).status,403);
+ assert.equal((await save(5,show)).status,200);
+ const sites=(await data()).sites;
+ assert.deepEqual(sites.slice(0,2),before.sites);
+ assert.deepEqual(sites[2].cards[0].times,['12:00','15:00']);
+ assert.match(await (await get('/cartelera/'+alias+'/lobby/')).text(),/El río de papel[^]*12:00[^]*15:00/);
+});
