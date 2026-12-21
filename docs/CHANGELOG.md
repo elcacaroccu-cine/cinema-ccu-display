@@ -176,3 +176,7 @@ Se recuperó en GitHub el código pendiente tras la interrupción de la sincroni
 **Publicado solo en el laboratorio privado v2.** Se añadió la sección Observatorio al administrador del ensayo. Incluye registro y corrección de asistencia, cancelaciones, filtros por periodo y sede, comparaciones por película o ciclo, exportación CSV y un ejemplo editable de 35 funciones en dos sedes ficticias. La cobertura separa los reportes pendientes de las funciones vacías.
 
 La rama parte del PR #22. El código funcional corresponde a GitHub 8ff340a y la fuente privada de Sites a 3c17199. Sin migración, dependencias adicionales ni cambios en la cartelera pública, el lobby público o la PWA pública. [Guía y reversión](OBSERVATORY.md) · [Resultados](TESTS.md).
+
+## 20 de diciembre de 2026 · 17.1 · Alta de sedes
+
+Publicación exclusiva del laboratorio privado v3. Se sustituyó la lista fija de rutas por una consulta al registro de sedes de la cuenta. Se añadieron el formulario de alta, identificador automático, aforo de una o dos salas, enlaces permanentes y validación de sala al otorgar permisos. Los aforos se sugieren en el Observatorio y quedan fuera de los datos de consulta de la red. Sin carga de registros reales, cambios de permisos, dependencias ni migraciones.

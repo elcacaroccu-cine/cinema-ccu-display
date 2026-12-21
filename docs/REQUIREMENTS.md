@@ -275,3 +275,9 @@ Alcance de ensayo derivado del punto 17 de la agenda. Se conserva la separación
 - OBS-03. Exportar detalle filtrado para hoja de cálculo, limitar alcance en servidor y ofrecer una muestra ficticia separada. Sin estadísticas en lobby ni en la PWA informativa.
 
 **Estado OBS-01 a OBS-03.** Implementados para la v2 privada y probados en aislamiento. Cada reporte corresponde a sede, sala, día y hora. Una corrección sustituye los valores y aumenta la revisión. En una sede se comparan los ciclos y en la red se comparan las sedes. Las salas se consultan mediante filtro. La información se limita a visitas agregadas. Quedan fuera el seguimiento individual, el cálculo de ingresos y la operación con usuarios delegados. [Criterios de lectura](OBSERVATORY.md).
+
+## 17.1 · Registro de sedes en el ensayo
+
+LAB-03, MUL-01–03. Coordinación puede dar de alta una sede ficticia con cineclub, nombre, ubicación, identificador estable, una o dos salas y aforo por sala. Conservar Horizonte y Del Valle, sus enlaces y los reportes existentes. Cada alta comienza sin propuestas, permisos ni funciones propios y genera accesos privados para administración, cartelera y lobby. Integrar la sede en la red, los destinos culturales y el Observatorio. Mantener independiente la muestra de 17. No crear cuentas ni sedes institucionales.
+
+**LAB-03 entregado en la versión privada 3.** El identificador se puede generar automáticamente. Un nombre nuevo no altera el enlace. Se comprobó programación independiente con una sala y edición de dos aforos. El laboratorio simula ambos perfiles con un solo titular. Siguen fuera del alcance las altas institucionales, el directorio real y la delegación entre cuentas.

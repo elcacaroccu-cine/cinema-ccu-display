@@ -46,6 +46,31 @@ function eligible(s,g,today){
 function used(s,id,skip){
  return s.shows.filter(x=>x.grant===id&&x.id!==skip).reduce((n,x)=>n+exhibitionDates(x).length*x.times.length,0);
 }
+function venueKey(text){
+ return text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+}
+function venueRooms(site){return halls.slice(0,site.capacities?.length??halls.length)}
+function saveVenue(s,site,p){
+ const creating=p.op==='createVenue';
+ const name=cleanLab(p.name,55),address=cleanLab(p.address,110,!creating);
+ const club=cleanLab(p.club??(creating?'':site.club),80);
+ const key=venueKey(name);
+ requireLab(key&&!s.sites.some(x=>(creating||x!==site)&&venueKey(x.name)===key),'Elige un nombre de sede diferente.');
+ const alias=creating?(cleanLab(p.slug??'',50,true).toLowerCase()||key.slice(0,50).replace(/-$/,'')):site.alias;
+ requireLab(/^[a-z0-9]+(-[a-z0-9]+)*$/.test(alias)&&!['all','central','sede','constructor','prototype'].includes(alias),'Usa un identificador con letras sin acentos, números y guiones. Evita palabras reservadas.');
+ requireLab(!creating||!s.sites.some(x=>x.alias===alias),'Ese enlace ya está en uso. Elige otro identificador.');
+ const capacities=creating?[]:[...(site.capacities??[null,null])];
+ if(creating||p.first!==undefined||p.second!==undefined){
+  const capacity=n=>integer(n,100000,1);
+  capacities[0]=!creating&&!site.capacities?.[0]&&!p.first?null:capacity(p.first);
+  if(p.second)capacities[1]=capacity(p.second);
+  else requireLab(creating||!site.capacities?.[1],'Conserva el aforo de la segunda sala.');
+ }
+ const fields={alias,name,address,club,capacities};
+ if(creating)s.sites.push({...fields,zone:'America/Mexico_City'});
+ else Object.assign(site,fields);
+ return alias;
+}
 function saveLab(s,p,today){
  const {op,alias,role,id}=p;
  const central=role==='central',site=s.sites.find(t=>t.alias===alias);
@@ -84,9 +109,7 @@ function saveLab(s,p,today){
   requireLab(o.alias===alias&&!o.accepted,'Revisa la sede y la propuesta.',403);o.accepted=true;return;
  }
  requireLab(central,'Solo Coordinación puede realizar este cambio.',403);
- if(op==='venue'){
-  site.name=cleanLab(p.name,55);site.address=cleanLab(p.address,110,true);return;
- }
+ if(op==='venue'||op==='createVenue')return saveVenue(s,site,p);
  if(op==='offer'){
   const film=p.film?item(s.films,p.film):{title:cleanLab(p.title,100),minutes:integer(p.minutes,360,1),year:integer(p.year,2199,1888),id:key};
   if(!p.film)s.films.push(film);
@@ -96,7 +119,7 @@ function saveLab(s,p,today){
  }
  if(op==='license'){
   const o=item(s.offers,p.offer);
-  requireLab(o.alias===alias&&o.accepted&&halls.includes(p.room)&&editions.includes(p.version),'Revisa la aceptación, sala y versión.');
+  requireLab(o.alias===alias&&o.accepted&&venueRooms(site).includes(p.room)&&editions.includes(p.version),'Revisa la aceptación, sala y versión.');
   period(p.start,p.end);
   s.grants.push({id:key,offer:o.id,room:p.room,version:p.version,start:p.start,end:p.end,quota:integer(p.quota,1830,1),ceiling:integer(p.ceiling,5000),active:true});return;
  }
@@ -127,7 +150,8 @@ function projection(s,profile,today,selected){
   if(x.start<=selected&&x.end>=selected)cards.push({room:x.room,times:x.times,price:x.price,version:g.version,title:film.title,minutes:film.minutes,year:film.year});
  }
  cards.sort((a,b)=>a.times[0].localeCompare(b.times[0]));
- return {profile,today,selected,cards,next:cards.length?null:next,days:[0,1,2].map(i=>nextDay(today,i))};
+ const {alias,name,club,address,zone}=profile;
+ return {profile:{alias,name,club,address,zone},today,selected,cards,next:cards.length?null:next,days:[0,1,2].map(i=>nextDay(today,i))};
 }
 function audienceLab(s,today,when){
  if(when==='cultura'){
@@ -142,7 +166,7 @@ function audienceLab(s,today,when){
  const date=['0','1','2'].includes(when)?nextDay(today,+when):when;
  requireLab(screeningDate(date));
  return {when,sites:s.sites.map(v=>{
-  const {cards,next}=projection(s,v,today,date);
-  return {...v,date,cards,next};
+  const {profile,cards,next}=projection(s,v,today,date);
+  return {...profile,date,cards,next};
  })};
 }

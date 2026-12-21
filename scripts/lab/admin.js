@@ -73,7 +73,7 @@ function adminLab(s,rev,today,q,minute){
   ${central&&g.active?form('revoke','','Revocar permiso',g.id,true):''}</article>`).join('')||empty('Sin permisos.');
   const accepted=offers.filter(o=>o.accepted).map(o=>[o.id,item(s.films,o.film).title+' · '+o.cycle]);
   editor=intro('Nuevo permiso','Al revocarlo, las funciones asociadas dejan de mostrarse en la cartelera de ensayo.');
-  editor+=!central?hint:!accepted.length?link(route('offers'),'Aceptar una propuesta →'):form('license',select('offer','Película y ciclo',accepted)+select('room','Sala',halls.map(h=>[h,h]))+select('version','Versión',editions.map(e=>[e,e]))+range()+field('quota','Límite de funciones',75,'number','min="1" required')+field('ceiling','Precio máximo en pesos',60,'number','min="0" required'),'Autorizar en el laboratorio');
+  editor+=!central?hint:!accepted.length?link(route('offers'),'Aceptar una propuesta →'):form('license',select('offer','Película y ciclo',accepted)+select('room','Sala',venueRooms(v).map(h=>[h,h]))+select('version','Versión',editions.map(e=>[e,e]))+range()+field('quota','Límite de funciones',75,'number','min="1" required')+field('ceiling','Precio máximo en pesos',60,'number','min="0" required'),'Autorizar en el laboratorio');
  }else if(tab==='culture'){
   list=s.texts.map(t=>`<article class="box"><small>${esc(t.draft.kind)} · ${!t.live?'Borrador':JSON.stringify(t.live)===JSON.stringify(t.draft)?'Publicado según vigencia':'Cambios sin publicar'}</small>
    <h2>${esc(t.draft.title)}</h2><p>${esc(t.draft.author)} · ${t.draft.starts} / ${t.draft.ends}</p>
@@ -84,8 +84,29 @@ function adminLab(s,rev,today,q,minute){
    select('scope','Destino',[['','Toda la red'],...s.sites.map(x=>[x.alias,x.name])],t.alias)+select('film','Obra',[['','Sin película'],...filmOptions],t.film)+
    range(t,'starts','ends')+Object.entries({title:'Título',author:'Autoría',body:'Texto',credits:'Créditos',tags:'Temas',sources:'Fuentes'}).map(([k,l])=>k==='body'?`<label>Texto<textarea rows="6" maxlength="${limits.body}" name="body" required>${esc(t.body)}</textarea></label>`:field(k,l,t[k],'text','maxlength="'+limits[k]+'" '+(['title','author'].includes(k)?'required':''))).join(''),'Guardar borrador',editing||'')+(editing?link(route(),'Cancelar','text'):'');
  }else{
-  list=s.sites.map(x=>`<article class="box"><small>Dos salas · Perfil de ensayo</small><h2>${esc(x.name)}</h2><p>${esc(x.address)}</p><div class="bar">${link(route('agenda',x.alias,false),'Administrar sede','primary')}${link('/cartelera/'+x.alias+'/','Ver cartelera ↗','outline')}</div></article>`).join('');
-  editor=intro('Datos de la sede','El nombre se actualiza en la aplicación y el lobby. Usa únicamente datos ficticios.')+(central?form('venue',field('name','Nombre',v.name,'text','required maxlength="55"')+field('address','Ubicación',v.address),'Guardar sede'):hint);
+  const creating=central&&editing==='nueva';
+  if(central)action=link(route()+'&amp;editar=nueva#editor','Dar de alta sede','primary');
+  list=[v,...s.sites.filter(x=>x!==v)].map(x=>{
+   const rooms=venueRooms(x).map((room,i)=>room+(x.capacities?.[i]?' · '+x.capacities[i]+' lugares':''));
+   const url='/cartelera/'+x.alias+'/';
+   return `<article class="box venueCard"><small>${esc(x.club)}</small><h2>${esc(x.name)}</h2><p>${esc(x.address)}</p>
+    <div class="slots">${rooms.map(text=>'<span>'+esc(text)+'</span>').join('')}</div>
+    <div class="bar">${link(route('agenda',x.alias,false),'Administrar sede','primary')}${central?link(route(tab,x.alias)+'#editor','Editar','outline'):''}
+    ${link(url,'Ver cartelera ↗','text')}${link(url+'lobby/','Abrir lobby ↗','text')}</div></article>`;
+  }).join('');
+  const x=creating?{}:v;
+  const capacity=(i,required)=>field(i?'second':'first','Aforo de Sala '+(i+1)+(required?'':' (opcional)'),x.capacities?.[i]??'','number','min="1" max="100000" '+(required?'required':''));
+  editor=intro(creating?'Nueva sede':'Datos de la sede',creating?'Usa datos ficticios. La sede comenzará sin funciones ni permisos.':'El nombre y la ubicación se actualizan en la cartelera y el lobby.');
+  if(!central)editor+=hint;
+  else editor+=form(creating?'createVenue':'venue',
+   field('name','Nombre de la sede',x.name,'text','required maxlength="55"')+
+   field('club','Cineclub o institución',x.club,'text','required maxlength="80"')+
+   field('address','Ubicación',x.address,'text','maxlength="110" '+(creating?'required':''))+
+   (creating?field('slug','Identificador del enlace (opcional)','','text','maxlength="50" placeholder="ejemplo-centro"')+'<p>Si lo dejas vacío, se genera a partir del nombre. El enlace será permanente.</p>':'<p>Enlace fijo · '+esc(path)+'</p>')+
+   capacity(0,creating||!!x.capacities?.[0])+capacity(1,!!x.capacities?.[1])+
+   '<p>Horario de Puebla. '+(creating||x.capacities?.length===1?'Deja el segundo aforo vacío si solo hay una sala.':'La sede cuenta con dos salas.')+'</p>',
+   creating?'Crear sede':'Guardar sede')+(creating?link(route(),'Cancelar','text'):link(route('offers'),'Ir a Distribución →','text'));
+
  }
  return `<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${tabs[tab]} · Laboratorio Cinema CCU</title><link rel="stylesheet" href="/lab.css"><script defer src="/lab.js"></script></head>
  <body><header><div class="bar"><img src="/red/ccu.png" width="44" height="44" alt=""><b>Cinema CCU</b><small>Laboratorio privado</small></div>

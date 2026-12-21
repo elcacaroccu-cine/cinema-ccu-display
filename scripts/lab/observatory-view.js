@@ -4,7 +4,7 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  const profile={sede:site,perfil:central?'central':'sede',vista:'observatorio'};
  const params={...profile,...sample&&{muestra:'1'},scope,desde:start,hasta:end,obra:film,ciclo:cycle,sala:room};
  const url=(extra={})=>'/?'+esc(new URLSearchParams({...params,...extra}).toString());
- const fresh=(demo=false)=>'/?'+esc(new URLSearchParams({...profile,...demo&&{muestra:'1'}}).toString());
+ const fresh=(demo=false)=>'/?'+esc(new URLSearchParams({...profile,...demo&&{sede:central?'horizonte':site,muestra:'1'}}).toString());
  const choices=(key,label)=>[['','Todas'],...new Map(rows.map(r=>[r[key],label(r)]))];
  const filters=`<form method="get" class="obsFilters" action="/">
  ${Object.entries(profile).map(([k,x])=>hidden(k,x)).join('')}${sample?hidden('muestra','1'):''}
@@ -40,12 +40,14 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  let editor='';
  if(target){
   const r=target;
+  const venue=s.sites.find(x=>x.alias===r.alias);
+  const suggested=venue.capacities?.[halls.indexOf(r.room)];
   const base=Object.entries({id:obsKey(r),op:'attendance',alias:r.alias,role:central?'central':site,rev,tab:'observatorio'}).map(([k,x])=>hidden(k,x)).join('');
   const action='/guardar'+url({pagina:page}).slice(1);
   editor=`<section id="captura" tabindex="-1" class="box recording"><small>${r.status==='pending'?'Capturar asistencia':'Corregir reporte · Revisión '+r.revision}</small>
    <h2>${esc(r.title)}</h2><p>${esc(names[r.alias])} · ${r.room} · ${r.date} · ${r.time} · ${obsLabels[r.status]}</p>
    <form method="post" action="${action}">${base}${hidden('status','held')}
-   ${field('capacity','Aforo disponible',r.capacity??'','number','min="1" max="100000" required')}
+   ${field('capacity','Aforo disponible',r.capacity??suggested??'','number','min="1" max="100000" required')}
    ${field('count','Asistencias',r.count??'','number','min="0" max="100000" required')}
    <button class="primary">Guardar asistencia</button></form>
    <p>Una función realizada sin público se registra con cero. La cancelación solo afecta al reporte.</p>
@@ -60,7 +62,7 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  const paging=pages>1?`<div class="bar">${page>1?link(url({pagina:page-1})+'#detalle','← Anterior'):''} Página ${page} de ${pages} ${page<pages?link(url({pagina:page+1})+'#detalle','Siguiente →'):''}</div>`:'';
  return `<div class="obs"><div class="obsNote"><div><b>${sample?'Muestra independiente · Datos ficticios':'Funciones del laboratorio privado'}</b>
  <p>${sample?'Puedes practicar aquí sin cambiar la programación ni sus reportes.':'Solo aparecen funciones cuyo horario de término ya pasó en Puebla.'}</p></div>
- ${link(fresh(!sample),sample?'Volver a mis funciones':'Probar con datos de muestra','outline')}</div>
+ ${central||sample||['horizonte','valle'].includes(site)?link(fresh(!sample),sample?'Volver a mis funciones':'Probar con datos de muestra','outline'):''}</div>
  ${filters}${stats}
  <p class="obsHelp">Se cuentan visitas, no personas únicas. La ocupación usa el aforo de las funciones realizadas. Las cancelaciones cuentan para la cobertura.</p>
  <div class="comparisons">${central&&scope==='all'?comparison('alias','Por sede'):comparison('cycle','Por ciclo')}${comparison('film','Por película')}</div>

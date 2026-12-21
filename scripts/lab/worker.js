@@ -38,12 +38,14 @@ async function handleLab(req,env){
   const [body,type]=assets[resource];
   return sendLab(type==='image/png'?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):body,type);
  }
- const match=path.match(/^\/cartelera\/(horizonte|valle)\/(lobby\/)?$/);
+ const match=path.match(/^\/cartelera\/([a-z0-9-]{1,50})\/(lobby\/)?$/);
  requireLab(write||match||['/','/red/agenda.json','/red/cultura.json'].includes(path),'Página no disponible.',404);
  const observing=q.get('vista')==='observatorio'&&(write||path==='/');
  const sample=observing&&q.get('muestra')==='1',now=new Date();
  const owner=(sample?'example17:':'')+await digestLab(user),today=localDay('America/Mexico_City',now);
  const {rev,s}=await readLab(env.DB,owner,today,sample);
+ const venue=match&&s.sites.find(v=>v.alias===match[1]);
+ requireLab(!match||venue,'Sede desconocida.',404);
  if(write){
   const raw=await req.text();
   requireLab(raw.length<=65536,'Formulario demasiado largo.',413);
@@ -57,7 +59,8 @@ async function handleLab(req,env){
    obsSave(s,p,today,obsClock(now));
   }else{
    requireLab(['agenda','venues','licenses','offers','culture'].includes(p.tab)&&(p.op!=='show'||typeof p.times==='string'));
-   saveLab(s,p,today);
+   const savedAlias=saveLab(s,p,today);
+   if(p.op==='createVenue'){p.alias=savedAlias;p.tab='venues'}
   }
   const payload=JSON.stringify(s);
   requireLab(new TextEncoder().encode(payload).length<=400000,'Se alcanzó la capacidad de este ensayo.',413);
@@ -74,7 +77,7 @@ async function handleLab(req,env){
  const selected=q.get('fecha')??today;
  requireLab(screeningDate(selected)&&selected>='1900-01-01'&&selected<='2199-12-31','Fecha no válida.');
  const lobby=!!match?.[2];
- const model=match?projection(s,s.sites.find(v=>v.alias===match[1]),today,selected):
+ const model=match?projection(s,venue,today,selected):
   audienceLab(s,today,path==='/red/cultura.json'?'cultura':q.get('dia')??'0');
  const version=await digestLab(JSON.stringify([lobby,model]));
  if(q.get('version')===version)return sendLab(null,'text/plain',204);

@@ -177,3 +177,9 @@ Ensayar la programación y las lecturas entre dispositivos en dos sedes ficticia
 Sobre el PR #22 en fc6f0e8. Ensayo de medición agregada por función y sede. [Decisiones, riesgos y reversión](OBSERVATORY.md). La autorización de publicación se limita al laboratorio privado tras las pruebas. Se conserva el pendiente físico de 16.1.
 
 **Entrega de la etapa 17.** Sites confirmó la versión 2 privada para la cuenta titular. La muestra de dos sedes permite ensayar la captura, corrección, comparación y exportación sin tocar la agenda existente. [Pruebas y límites](TESTS.md). El uso con dispositivos físicos sigue pendiente. Se conserva el alcance de ensayo y se detiene el trabajo antes de la etapa 18.
+
+## 17.1 · Alta de sedes en el laboratorio · 20 de diciembre de 2026
+
+Extender el ensayo de 16.1 y 17 con el alta que faltaba en la sección Sedes. Base 2db7ed8 del PR #23. Se conserva el alcance de los 21 puntos originales. [Decisiones previas y reversión](LABORATORY.md). Solo se autoriza publicar en el laboratorio privado tras pruebas, sin incorporar registros reales. No iniciar la etapa 18.
+
+**Entrega 17.1.** Sites confirmó la versión privada 3 con el registro de sedes ficticias y sus enlaces. [Instrucciones](LABORATORY.md) y [pruebas](TESTS.md). Sin cambios de producción ni avance a la etapa 18.
