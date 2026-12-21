@@ -2,7 +2,7 @@ function sendLab(body,type='text/html',status=200){
  return new Response(body,{status,headers:{
   'Content-Type':type+(type.startsWith('image/')?'':'; charset=utf-8'),'Cache-Control':'private, no-store',
   'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer',
-  'Content-Security-Policy':"default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+  'Content-Security-Policy':"default-src 'self'; img-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
  }});
 }
 const jsonLab=(data,status=200)=>sendLab(JSON.stringify(data),'application/json',status);
@@ -21,7 +21,7 @@ async function readLab(db,owner,today,sample){
   await db.prepare('INSERT OR IGNORE INTO lab_v1(owner,rev,payload) VALUES (?,1,?)').bind(owner,JSON.stringify(sample?obsExample(today):initial(today))).run();
   row=await read();
  }
- return {rev:row.rev,s:JSON.parse(row.payload)};
+ return {rev:row.rev,s:prepareCatalogs(JSON.parse(row.payload))};
 }
 async function handleLab(req,env){
  const u=new URL(req.url),path=u.pathname,q=u.searchParams,user=req.headers.get('oai-authenticated-user-id');
@@ -45,20 +45,21 @@ async function handleLab(req,env){
  const owner=(sample?'example17:':'')+await digestLab(user),today=localDay('America/Mexico_City',now);
  const {rev,s}=await readLab(env.DB,owner,today,sample);
  const venue=match&&s.sites.find(v=>v.alias===match[1]);
- requireLab(!match||venue,'Sede desconocida.',404);
+ requireLab(!match||(venue&&!venue.paused),'Sede desconocida.',404);
  if(write){
   const raw=await req.text();
   requireLab(raw.length<=65536,'Formulario demasiado largo.',413);
-  const p=Object.fromEntries(new URLSearchParams(raw));
+  const parsed=new URLSearchParams(raw),p=Object.fromEntries(parsed);
+  for(const key of ['targets','weekdays'])if(parsed.has(key))p[key]=parsed.getAll(key).filter(Boolean).join(',');
   const stale='La cartelera cambió desde otra ventana. Actualiza la página antes de volver a editar.';
   requireLab(String(rev)===p.rev,stale,409);
   if(observing){
    requireLab(p.tab==='observatorio'&&p.op==='attendance');
    const view=obsView(s,q,today,obsClock(now));
-   requireLab(p.role===(view.central?'central':view.site)&&view.selected.some(r=>obsKey(r)===p.id),'Fuera del reporte seleccionado.',403);
+   requireLab(p.role===(view.central?'central':view.site)&&matchReport(view.selected,p.id),'Fuera del reporte seleccionado.',403);
    obsSave(s,p,today,obsClock(now));
   }else{
-   requireLab(['agenda','venues','licenses','offers','culture'].includes(p.tab)&&(p.op!=='show'||typeof p.times==='string'));
+   requireLab(['agenda','venues','licenses','offers','culture','catalog','rooms'].includes(p.tab)&&(p.op!=='show'||typeof p.times==='string'));
    const savedAlias=saveLab(s,p,today);
    if(p.op==='createVenue'){p.alias=savedAlias;p.tab='venues'}
   }
@@ -70,7 +71,9 @@ async function handleLab(req,env){
    q.set('guardado','1');q.delete('captura');q.delete('csv');
    return jsonLab({url:'/?'+q.toString()});
   }
-  return jsonLab({url:'/?'+new URLSearchParams({sede:p.alias,perfil:p.role==='central'?'central':'sede',vista:p.tab,guardado:'1'})});
+  const dest=new URLSearchParams({sede:p.alias,perfil:p.role==='central'?'central':'sede',vista:p.tab,guardado:'1'});
+  if(p.tab==='catalog'&&Object.hasOwn(catalogs,p.kind))dest.set('tipo',p.kind);
+  return jsonLab({url:'/?'+dest});
  }
  if(observing&&q.get('csv')==='1')return obsCsv(obsView(s,q,today,obsClock(now)));
  if(path==='/')return sendLab(adminLab(s,rev,today,q,obsClock(now)));

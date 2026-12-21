@@ -19,3 +19,20 @@ for(const form of document.querySelectorAll('form[method="post"]'))form.addEvent
  }catch{message.textContent='No se confirmó el cambio. Actualiza la página para comprobarlo.'}
  finally{button.disabled=false}
 });
+const search=document.getElementById('buscarFicha');
+if(search){
+ const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ search.addEventListener('input',()=>{
+  let count=0;
+  for(const node of document.querySelectorAll('[data-title]')){
+   node.hidden=!fold(node.dataset.title).includes(fold(search.value));
+   if(!node.hidden)count++;
+  }
+  document.getElementById('coincidencias').textContent=count===1?'1 registro':count+' registros';
+ });
+}
+const price=document.querySelector('input[name=price]'),rate=document.querySelector('select[name=tariff]');
+if(rate&&price){
+ const syncRate=()=>{price.disabled=!!rate.value};
+ rate.addEventListener('change',syncRate);syncRate();
+}

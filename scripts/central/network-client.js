@@ -17,10 +17,26 @@
  function tick(){
   for(const [node,format] of clocks)node.textContent=format.format(sample?new Date(sample.instant):new Date());
  }
+ function external(parent,label,url){
+  if(!url||!/^https:\/\//i.test(url))return;
+  const link=element('a',label+' ↗');
+  link.href=url;link.target='_blank';link.rel='noopener noreferrer';
+  const line=element('p');line.append(link);parent.append(line);
+ }
  function card(film){
   const article=element('article'),body=element('div'),times=element('div',undefined,'times');
-  const meta=[film.year,film.minutes?film.minutes+' min':'',film.version].filter(Boolean);
+  const meta=[film.year,film.minutes?film.minutes+' min':'',film.version,film.rating,film.cycle,film.rate].filter(Boolean);
   body.append(element('h4',film.title),element('p',meta.join(' · ')));
+  if(film.synopsis||film.awards||film.trailer||film.tmdb||film.poster||film.cycleDescription||film.cycleImage){
+   const info=element('details');
+   info.append(element('summary','Ficha de la película'));
+   for(const value of [film.synopsis,film.awards,film.cycleDescription])if(value)info.append(element('p',value));
+   external(info,'Ver póster',film.poster);
+   external(info,'Ver tráiler',film.trailer);
+   external(info,'Imagen del ciclo',film.cycleImage);
+   if(film.tmdb)external(info,'Consultar en TMDB','https://www.themoviedb.org/movie/'+film.tmdb);
+   body.append(info);
+  }
   for(const t of film.times){
    const time=element('time',t);
    time.dateTime=t;
@@ -45,6 +61,9 @@
    summary.append(byline,element('span','Leer','expand'));
    const related=[t.cycle,t.film&&[t.film,t.year].filter(Boolean).join(' · ')].filter(Boolean);
    if(related.length)copy.append(element('b',related.join(' / ')));
+   const event=[t.date&&pretty(t.date),t.hour,t.place].filter(Boolean);
+   if(event.length)copy.append(element('p',event.join(' · ')));
+   external(copy,'Registro de la actividad',t.signup);
    for(const paragraph of t.body.split(/\n{2,}/))copy.append(element('p',paragraph));
    for(const [label,value] of [['Créditos',t.credits],['Fuentes',t.sources],['Temas',t.tags],['En',names]]){
     if(value){
@@ -86,6 +105,8 @@
    if(v.name!==v.club)info.append(element('p',v.club,'eyebrow'));
    info.append(element('h3',v.name));
    if(v.address)info.append(element('p',v.address));
+   if(v.contact)info.append(element('p',v.contact));
+   external(info,'Ver ubicación',v.map);
    const city=v.zone==='America/Mexico_City'?'Ciudad de México':v.zone.split('/').pop().replaceAll('_',' ');
    local.append(element('b',pretty(v.date)),element('span','Hora local · '+city+' '),clock);
    clocks.push([clock,new Intl.DateTimeFormat('es-MX',{timeZone:v.zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'})]);

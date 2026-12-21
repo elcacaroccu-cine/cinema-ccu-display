@@ -96,9 +96,9 @@ function cardMarkup(card){
  const fallback=`<div class="art" aria-hidden="true" ${poster?'hidden':''}><i></i><b>${esc(title)}</b></div>`;
  return `<article>${art}${fallback}<div class="details">
    <div class="meta"><strong>${esc(room)}</strong> ${esc(version)}</div>
-   <h3>${esc(title)}</h3><p class="facts">${[year,minutes?minutes+' min':''].filter(Boolean).map(esc).join(' · ')}</p>
+   <h3>${esc(title)}</h3><p class="facts">${[year,minutes?minutes+' min':'',card.rating,card.cycle].filter(Boolean).map(esc).join(' · ')}</p>
    <div class="times" aria-label="Horarios">${times.map(h=>`<time datetime="${esc(h)}">${esc(h)}</time>`).join('')}</div>
-   <div class="price">${price===0?'Entrada libre':esc(money(price))+' MXN'}</div>
+   <div class="price">${card.rate?esc(card.rate)+' · ':''}${price===0?'Entrada libre':esc(money(price))+' MXN'}</div>
   </div></article>`;
 }
 export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector=''}={}){
@@ -110,10 +110,12 @@ export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector=''
  const count=cards.reduce((n,c)=>n+c.times.length,0);
  const empty=`<div class="empty"><h3>Sin funciones este día</h3>${next?`<a href="${href(next,lobby)}">Próxima función · ${pretty(next)} de ${next.slice(0,4)} →</a>`:'<p>Consulta otra fecha para ver la programación.</p>'}</div>`;
  return `<div class="page${lobby?' lobby':''}" data-zone="${esc(v.zone)}">
-  <header><div class="brand"><img ${logo?'src="'+logo+'"':''} alt="" width="44" height="44"><b>Cinema CCU</b></div>
+  <header><div class="brand"><img ${v.logo?'src="'+esc(v.logo)+'"':logo?'src="'+logo+'"':''} alt="" width="44" height="44"><b>Cinema CCU</b></div>
    <div class="tools">${selector}<a id="mode" href="${href(selected,!lobby)}">${lobby?'Ver cartelera':'Pantalla de lobby'} →</a></div></header>
   <main><section class="mast"><div><p class="kicker">${esc(v.club===v.name?'Expansión Cinematográfica BUAP':v.club)}</p>
-   <h1>${esc(v.name)}</h1>${v.address?`<p class="address">${esc(v.address)}</p>`:''}</div>
+   <h1>${esc(v.name)}</h1>${v.address?`<p class="address">${esc(v.address)}</p>`:''}
+   ${!lobby&&v.contact?`<p class="address">${esc(v.contact)}</p>`:''}
+   ${!lobby&&v.map?`<a href="${esc(v.map)}" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>`:''}</div>
    <div class="clock"><time></time><small>Hora local · ${esc(v.zone==='America/Mexico_City'?'Ciudad de México':v.zone.split('/').pop().replaceAll('_',' '))}</small></div></section>
   <nav aria-label="Fecha de exhibición">${links}${link?'':`<form method="get"><label>Otra fecha<input aria-label="Otra fecha" type="date" name="fecha" value="${selected}" min="1900-01-01" max="2199-12-31" required></label><button>Ver</button></form>`}</nav>
   <div class="heading"><h2>${esc(label)}</h2><span>${count} ${count===1?'función':'funciones'}</span></div>

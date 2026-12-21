@@ -248,3 +248,131 @@ test('LAB-03 · propuesta, derechos y programación independiente de una sola sa
  assert.deepEqual(sites[2].cards[0].times,['12:00','15:00']);
  assert.match(await (await get('/cartelera/'+alias+'/lobby/')).text(),/El río de papel[^]*12:00[^]*15:00/);
 });
+
+const lab=await import('data:text/javascript;base64,'+Buffer.from(code+'\nexport {initial,prepareCatalogs,obsSave,obsRows,obsKey,saveLab,projection,used,audienceLab};').toString('base64'));
+const central={alias:'horizonte',role:'central'};
+const tomorrow=nextDay(today,1);
+test('17.2 · la sustituta del mismo horario no hereda el público y la corrección conserva la clave',()=>{
+ const h=lab.initial(today),slot='horizonte|Sala 1|'+today+'|17:00';
+ const capture=(id,count)=>lab.obsSave(h,{...central,id,capacity:'100',count,status:'held'},tomorrow,10);
+ capture(slot,'45');
+ delete h.attendance[0].run;delete h.attendance[0].permit;
+ lab.prepareCatalogs(h);
+ const old=lab.obsKey(h.attendance[0]);
+ const save=p=>lab.saveLab(h,{...central,...p},tomorrow);
+ assert.throws(()=>save({...baseline,times:'18:00'}),/asistencias/);
+ save({op:'remove',id:'horizonte-rio'});
+ save({op:'license',offer:'horizonte-lunas',room:'Sala 1',version:'Subtitulada',start:today,end:tomorrow,quota:'2',ceiling:'50'});
+ save({op:'show',grant:h.grants.at(-1).id,start:today,end:today,price:'30',times:'17:00'});
+ const reported=()=>lab.obsRows(h,'horizonte',today,today,tomorrow,10).filter(q=>q.room==='Sala 1'&&q.time==='17:00');
+ assert.equal(reported().length,2);
+ assert.throws(()=>capture(slot,'10'));
+ capture(lab.obsKey(reported().find(r=>r.film==='lunas')),'18');
+ capture(old,'46');
+ assert.deepEqual(reported().map(r=>[r.film,r.count,r.revision]),[['rio',46,2],['lunas',18,1]]);
+});
+test('17.2 · alta, homónimos, enlaces, perfiles y duración sin alterar funciones existentes',async()=>{
+ const {get,post,data}=fixture(),form={tab:'catalog',op:'catalog',kind:'films',title:'Lago de cristal',year:'2026',minutes:'90'};
+ const send=async(extra={})=>(await post({...form,...extra})).status;
+ assert.equal(await send({role:'horizonte'}),403);
+ assert.equal(await send({poster:'data:image/png;base64,abc'}),400);
+ assert.equal(await send({trailer:'https://example.invalid/123'}),400);
+ assert.equal(await send({title:'EL RIO DE PAPEL'}),400);
+ assert.equal(await send({id:'rio',minutes:'151'}),400);
+ assert.equal(await send({title:'El río de papel',year:'2024',trailer:'https://vimeo.com/1234'}),200);
+ assert.equal(await send({rev:2,id:'rio',rating:'B',tmdb:'888',synopsis:'Una tarde',trailer:'https://youtu.be/dQw4w9WgXcQ'}),200);
+ assert.match(await (await get('/?vista=catalog')).text(),/Lago de cristal/);
+ for(const v of (await data()).sites)assert.equal(v.cards.find(c=>c.tmdb==='888').synopsis,'Una tarde');
+});
+test('17.2 · un alta, distribución múltiple atómica, retiro, rechazo y archivo reversible',async()=>{
+ const {post,get}=fixture();
+ const send=async p=>(await post({op:'offer',tab:'offers',film:'rio',cycle:'Invierno de ensayo',...p})).status;
+ assert.equal(await send({targets:'horizonte,inexistente'}),400);
+ assert.doesNotMatch(await (await get('/?vista=offers')).text(),/Invierno de ensayo/);
+ assert.equal(await send({targets:'horizonte,valle'}),200);
+ assert.equal(await send({rev:2,targets:'valle'}),400);
+ for(const alias of ['valle','horizonte'])assert.match(await (await get('/?vista=offers&sede='+alias)).text(),/Invierno de ensayo/);
+ const h=lab.prepareCatalogs(lab.initial(today));
+ const save=p=>lab.saveLab(h,{...central,...p},today);
+ const offer={op:'offer',targets:'horizonte,valle',film:'rio',cycle:'Nuevo'};
+ save(offer);
+ save({op:'decline',alias:'valle',role:'valle',id:h.offers.at(-1).id});
+ save({op:'recall',id:h.offers.at(-2).id});
+ const toggle={op:'toggleEntry',kind:'films',id:'rio'};
+ save(toggle);assert.throws(()=>save(offer),/archivado/);
+ assert.equal(lab.projection(h,h.sites[0],today,today).cards.length,2);
+ save(toggle);save(offer);
+});
+test('17.2 · días, exclusiones, cambios por fecha, tope y precio histórico',()=>{
+ const h=lab.initial(today),save=p=>lab.saveLab(h,{...central,...p},today);
+ save({op:'catalog',kind:'tariffs',name:'General',price:'35'});
+ const id=h.tariffs[0].id;
+ const run={...baseline,end:nextDay(today,2),times:'17:00',excludedDates:tomorrow,changes:today+' 18:00, 20:00',tariff:id};
+ assert.throws(()=>save({...run,changes:tomorrow+' 16:00'}));
+ assert.throws(()=>save({...run,weekdays:''}));
+ h.grants[0].quota=2;assert.throws(()=>save(run),/excede/);
+ h.grants[0].quota=3;save(run);
+ assert.equal(lab.used(h,run.grant),3);
+ save({op:'catalog',kind:'tariffs',id,name:'General nueva',price:'49'});
+ save({...run,tariff:'keep'});
+ const screen=d=>lab.projection(h,h.sites[0],today,d).cards.find(x=>x.room==='Sala 1');
+ assert.deepEqual(screen(today).times,['18:00','20:00']);
+ assert.equal(screen(tomorrow),undefined);
+ assert.equal(screen(today).price,35);assert.equal(screen(today).rate,'General');
+ assert.deepEqual(screen(nextDay(today,2)).times,['17:00']);
+});
+test('17.2 · directorio compartido, salas, privacidad y pausa sin borrar periodos',()=>{
+ const h=lab.prepareCatalogs(lab.initial(today)),save=p=>lab.saveLab(h,{...central,...p},today);
+ save({op:'catalog',kind:'clubs',id:h.clubs[0].id,name:'Red Norte'});
+ save({op:'catalog',kind:'cycles',id:h.cycles[0].id,name:'Retrospectiva'});
+ for(const kind of ['people','distributors'])save({op:'catalog',kind,name:'Interno',note:'Confidencial'});
+ save({op:'venue',name:'Nueva sede',address:'Calle de prueba',manager:h.people[0].id,contact:'Recepción'});
+ save({op:'license',offer:'horizonte-rio',room:'Sala 1',version:'Subtitulada',start:today,end:tomorrow,quota:'3',ceiling:'50',distributor:h.distributors[0].id,terms:'Reservado'});
+ save({op:'room',name:'Foro',capacity:'110'});
+ save({op:'room',id:'Sala 1',name:'Auditorio',capacity:'90'});
+ const red=()=>lab.audienceLab(h,today,'0').sites;
+ assert.equal(h.sites[0].rooms.length,3);
+ assert.ok(red().every(v=>v.club==='Red Norte'&&v.cards.every(c=>c.cycle==='Retrospectiva')));
+ assert.equal(red()[0].cards[0].room,'Auditorio');
+ assert.doesNotMatch(JSON.stringify(red()),/Confidencial|Interno|Reservado|manager|distributor/);
+ save({op:'pauseRoom',id:'Sala 1'});assert.equal(red()[0].cards.length,1);
+ save({op:'pauseSite'});assert.equal(red().length,1);
+ save({op:'pauseSite'});save({op:'pauseRoom',id:'Sala 1'});assert.equal(red()[0].cards.length,2);
+});
+test('17.2 · v3 conserva variantes de nombre y las vistas comparten la ficha actualizada',async()=>{
+ const h=lab.initial(today);
+ h.sites[0].club='---';h.offers[0].cycle='Miradas de AGUA';
+ lab.prepareCatalogs(h);lab.prepareCatalogs(h);
+ assert.equal(h.cycles.length,2);assert.equal(h.sites[0].club,'---');
+ const {post,get}=fixture();
+ assert.equal((await post({op:'catalog',tab:'catalog',kind:'cycles',id:'cycle-0',name:'Ciclo del Sur'})).status,200);
+ assert.equal((await post({op:'catalog',tab:'catalog',kind:'films',rev:2,id:'rio',title:'Papel al viento',year:2026,minutes:92,rating:'B15',poster:'https://example.invalid/poster.jpg'})).status,200);
+ for(const path of ['/cartelera/horizonte/','/cartelera/valle/lobby/','/red/agenda.json']){
+  const html=await (await get(path)).text();
+  for(const field of ['Ciclo del Sur','Papel al viento','B15','poster.jpg'])assert.ok(html.includes(field),field+' '+path);
+ }
+});
+test('17.2 · cartelera, administración y red respetan la misma excepción de hoy',async()=>{
+ const {post,get,data}=fixture();
+ assert.equal((await post({...baseline,changes:today+' 16:00, 20:00'})).status,200);
+ for(const path of ['/','/cartelera/horizonte/lobby/']){
+  const page=await (await get(path)).text();
+  assert.match(page,/16:00/);assert.match(page,/20:00/);assert.doesNotMatch(page,/17:15/);
+ }
+ assert.deepEqual((await data()).sites[0].cards[0].times,['16:00','20:00']);
+ assert.equal((await post({...baseline,rev:2,excludedDates:today})).status,200);
+ assert.match(await (await get('/')).text(),/Sin función hoy/);
+ assert.equal((await data()).sites[0].cards.length,1);
+});
+test('17.2 · el archivo conserva las asociaciones de cultura y una actividad nueva usa fichas activas',async()=>{
+ const {post,get}=fixture();
+ const entry={op:'draft',tab:'culture',id:'nota',...lab.initial(today).texts[0].draft,alias:'horizonte',scope:'',cycleId:'cycle-0',date:today,hour:'15:30',place:'Foro de ensayo',signup:'https://example.invalid/registro'};
+ assert.equal((await post(entry)).status,200);
+ assert.equal((await post({op:'toggleEntry',tab:'catalog',kind:'cycles',id:'cycle-0',rev:2})).status,200);
+ assert.match(await (await get('/?vista=culture&editar=nota')).text(),/Miradas de agua · Archivado/);
+ assert.equal((await post({...entry,id:'',rev:3})).status,400);
+ assert.equal((await post({...entry,rev:3})).status,200);
+ assert.equal((await post({op:'publish',id:'nota',tab:'culture',rev:4})).status,200);
+ const t=(await (await get('/red/cultura.json')).json()).readings[0];
+ assert.equal(t.cycle,'Miradas de agua');assert.equal(t.place,entry.place);assert.equal(t.signup,entry.signup);
+});
