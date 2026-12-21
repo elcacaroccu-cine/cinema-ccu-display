@@ -553,3 +553,22 @@ Las siete pruebas de `tests/laboratory.test.mjs` están incluidas en los totales
 **Inspección de Sites.** La versión privada 1 corresponde a la fuente `a435f7cff014a8c39596a930163d6b4a2a886cf1`, con acceso de titular y tabla `lab_v1` en el enlace DB. Se confirmó la correspondencia mediante metadatos, sin consultar filas. No se realizó otra publicación.
 
 **No ejecutadas.** Escritura autenticada desde dos equipos físicos en el laboratorio alojado, prueba en el televisor del CCU, Safari o Chrome en iPhone, restauración alojada ni prueba de carga multisede. [Ensayo pendiente y reversión](LABORATORY.md). Sin avance a 17.
+
+## 20 de diciembre de 2026 · Etapa 17 · Observatorio de públicos
+
+**Versión 2 desplegada solo en el laboratorio privado.** Rama `feat/etapa-17-observatorio-2026-12-20`, base fc6f0e8 del PR #22. Decisiones previas en 62cca14. Código de GitHub 8ff340a7b11c9e5ed76e4f519fbafc6fed48a646, árbol 56f1397eea0eaf6df454ee199014997b744c11cc.
+
+En desarrollo se comprobó la base de 7 pruebas del laboratorio y después 12/12 con `node --test tests/laboratory.test.mjs`. Las cinco nuevas se incluyen en el total siguiente. Comando de regresión antes de publicar con cada binario local en Linux, `node --test --test-reporter=tap tests/*.test.mjs`.
+
+| Motor | Pasaron | Fallaron | Omitidas | Canceladas | Duración |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Node 22.24.0 | 248 | 0 | 0 | 0 | 1 927,31 ms |
+| Node 24.24.0 | 248 | 0 | 0 | 0 | 2 173,32 ms |
+
+- Worker con SQLite local en lugar de D1 alojado. Se comprobaron la hora de término en Puebla, ausencia de datos, cero asistentes, cancelaciones, aforo, corrección, concurrencia (200 y 409), aislamiento por titular y muestra, límites de sede y periodo, salida CSV sin fórmulas activas y conservación de la ficha tras retirar el periodo. Se comprobó que las asistencias no aparecen en las respuestas de cartelera y lobby analizadas.
+- Chrome en vista previa local de Sites con identidad simulada. Desde el menú se abrió la muestra de 35 funciones. La primera lectura mostró 31 realizadas, una cancelada, tres pendientes, 1 798 visitas, 55,5 % de ocupación y 91,4 % de cobertura. Capturar 42 de 100 en Del Valle dio 1 840 de 3 340, 55,1 % de ocupación y 94,3 % de cobertura. Al seleccionar Horizonte se obtuvieron 1 189 visitas y 19 de 21 funciones con reporte. No se introdujeron estos valores en la base alojada.
+- Revisión estática de accesibilidad. Campos identificados por nombre en Chrome, región de tabla enfocable, indicador de foco de 3 px, progreso con etiqueta y sin animaciones nuevas. Contraste calculado con luminancia relativa de seis pares de texto y fondo entre 6,04 y 11,01 a 1. Contorno azul sobre fondo de papel de 4,21 a 1. Sin recorrido exhaustivo de teclado ni lector de pantalla.
+- `node scripts/lab/build.mjs <salida.mjs>` en ambos motores y comparación binaria con la fuente y el módulo del paquete tras `bash scripts/build.sh` y `node scripts/validate-artifact.mjs`. Los cuatro coinciden, 123 471 bytes, SHA-256 `fae36b2b019aa1c6263ea70209f01ce945d0d30c8a33f9b4fe40ad5b070d1c6a`.
+- Se renovó la credencial temporal de fuente al solicitarlo el empaquetado. Sites confirmó publicación exitosa de v2, fuente 3c171997dfb1ca3a2c3d86a161d3e9c972a46380, con el mismo identificador de despliegue en la versión guardada y acceso de una cuenta titular sin visitantes externos. Sin consulta de filas, escritura de prueba remota ni migración.
+
+Quedan pendientes la validación en sesión de la persona titular desde dos dispositivos físicos, móvil, TV y prueba de recuperación alojada. No se midió capacidad de producción. [Guía y reversión](OBSERVATORY.md).

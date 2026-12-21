@@ -170,3 +170,9 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 **Publicado solo en el laboratorio desde el 19 de diciembre.** El sitio de ensayo emplea las vistas de sede, lobby y red, una agenda por periodos y las lecturas vigentes. Los datos ficticios se separan por identidad y se guardan con control de revisión. La selección de perfil simula la operación de Coordinación y de cada sede.
 
 Se recuperó en GitHub el código pendiente tras la interrupción de la sincronización. El commit funcional `a7d7c2a` reproduce el módulo de Sites `a435f7c`. Se añadieron una guía de ensayo, resultados y límites. Sin cambios en main, despliegues públicos, permisos, datos reales o dependencias. Queda pendiente la prueba en dispositivos físicos. [Guía](LABORATORY.md) y [pruebas](TESTS.md).
+
+## 20 de diciembre de 2026 · Etapa 17 · Observatorio de públicos
+
+**Publicado solo en el laboratorio privado v2.** Se añadió la sección Observatorio al administrador del ensayo. Incluye registro y corrección de asistencia, cancelaciones, filtros por periodo y sede, comparaciones por película o ciclo, exportación CSV y un ejemplo editable de 35 funciones en dos sedes ficticias. La cobertura separa los reportes pendientes de las funciones vacías.
+
+La rama parte del PR #22. El código funcional corresponde a GitHub 8ff340a y la fuente privada de Sites a 3c17199. Sin migración, dependencias adicionales ni cambios en la cartelera pública, el lobby público o la PWA pública. [Guía y reversión](OBSERVATORY.md) · [Resultados](TESTS.md).
