@@ -287,3 +287,10 @@ LAB-03, MUL-01–03. Coordinación puede dar de alta una sede ficticia con cinec
 Para cada dato operativo visible identificar dónde se da de alta, quién puede corregirlo, cómo se retira sin pérdida de historial y a qué vistas llega. Si se calcula, documentar sus entradas. Separar los textos fijos de interfaz de la información institucional sujeta a cambios. La presencia de un formulario en un prototipo local no acredita su disponibilidad en Sites.
 
 [Inventario de 17.1](INPUT_AUDIT.md). Los pendientes y las propuestas se distinguen de las funciones implementadas. Para preservar HIS-01–19 y MUL-01–06, comprobar que una sustitución no oculta la función nueva ni cambia la atribución de asistencias de la anterior. Registrar también la correspondencia entre el formato que se acepta al guardar y el que cada vista puede presentar.
+
+## 17.2 · Catálogos del ensayo
+
+- CAT-01. Registrar, elegir, editar, retirar y recuperar películas, ciclos, cineclubes, distribuidores, responsables de ensayo y tarifas. Identificador estable, validación en servidor, referencias históricas y detección de coincidencias.
+- CAT-02. Asociar salas con nombre y aforo, administrar disponibilidad, contactos y responsables por sede. No conceder acceso a cuentas reales. Reutilizar los registros en Distribución, Derechos, Cartelera y Cultura.
+- CAT-03. Proteger los informes de funciones sustituidas, conservar datos anteriores y distinguir ajustes de cartelera de correcciones de asistencia. Permitir días y excepciones individuales, con validación de horarios y cupos según la programación efectiva.
+- CAT-04. Comprobar las vistas de lectura, su aislamiento y la trazabilidad de los datos editables, sin transferir información interna de derechos o responsables. Las funciones comerciales del CCU siguen independientes.

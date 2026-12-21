@@ -189,3 +189,7 @@ Extender el ensayo de 16.1 y 17 con el alta que faltaba en la sección Sedes. Ba
 Contrastar lo visible con los formularios, guardado y retiro disponibles en las versiones privadas y públicas. Base 56f6669 del PR #24. Verificar en memoria con el Worker local del laboratorio. Evitar cambios en datos o en la aplicación, altas reales y conexiones a bases alojadas. El riesgo principal es atribuir a la versión publicada funciones que solo existen en prototipos. Sin servicios nuevos ni cambios de esquema. Reversión mediante commit inverso de la documentación en otra rama. Se mantiene el orden 00–20.
 
 [Resultado y prioridades](INPUT_AUDIT.md). Se localizaron brechas en identidad de funciones, películas, ciclos, directorio, programación, contenidos por sede y equivalencia de vistas. Quedan propuestas para revisión. No implementadas en este corte.
+
+## 17.2 · Catálogos y administración integral · 20 de diciembre de 2026
+
+Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md) en el laboratorio privado. Priorizar la identidad de la función, el registro de películas, ciclos, directorio, derechos, precios y excepciones. Conservar la agenda 00–20 sin iniciar 18. [Alcance y reversión](CATALOGS.md).
