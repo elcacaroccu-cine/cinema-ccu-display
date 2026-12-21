@@ -279,3 +279,5 @@ Alcance de ensayo derivado del punto 17 de la agenda. Se conserva la separación
 ## 17.1 · Registro de sedes en el ensayo
 
 LAB-03, MUL-01–03. Coordinación puede dar de alta una sede ficticia con cineclub, nombre, ubicación, identificador estable, una o dos salas y aforo por sala. Conservar Horizonte y Del Valle, sus enlaces y los reportes existentes. Cada alta comienza sin propuestas, permisos ni funciones propios y genera accesos privados para administración, cartelera y lobby. Integrar la sede en la red, los destinos culturales y el Observatorio. Mantener independiente la muestra de 17. No crear cuentas ni sedes institucionales.
+
+**LAB-03 entregado en la versión privada 3.** El identificador se puede generar automáticamente. Un nombre nuevo no altera el enlace. Se comprobó programación independiente con una sala y edición de dos aforos. El laboratorio simula ambos perfiles con un solo titular. Siguen fuera del alcance las altas institucionales, el directorio real y la delegación entre cuentas.

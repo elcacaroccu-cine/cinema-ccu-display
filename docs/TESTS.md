@@ -572,3 +572,14 @@ En desarrollo se comprobó la base de 7 pruebas del laboratorio y después 12/12
 - Se renovó la credencial temporal de fuente al solicitarlo el empaquetado. Sites confirmó publicación exitosa de v2, fuente 3c171997dfb1ca3a2c3d86a161d3e9c972a46380, con el mismo identificador de despliegue en la versión guardada y acceso de una cuenta titular sin visitantes externos. Sin consulta de filas, escritura de prueba remota ni migración.
 
 Quedan pendientes la validación en sesión de la persona titular desde dos dispositivos físicos, móvil, TV y prueba de recuperación alojada. No se midió capacidad de producción. [Guía y reversión](OBSERVATORY.md).
+
+## 20 de diciembre de 2026 · 17.1 · Alta de sedes
+
+Versión privada 3 publicada. Base 2db7ed8 del PR #23, decisiones en f1236ce, cambios funcionales en 9e1a5e2cf79248df98ca48ed45cca16eb3cf3bec. Rama feat/etapa-17-1-alta-sedes-2026-12-20. Se comparó el módulo de partida con la fuente v2 de Sites antes de modificarlo.
+
+- Linux y SQLite en memoria. Con `node --test tests/laboratory.test.mjs` pasaron 12/12 antes del cambio, 12/12 tras integrar las vistas y 16/16 al añadir los casos LAB-03. Un ajuste parcial del script local de edición se detuvo al no encontrar la línea prevista en la proyección. Se corrigió el patrón y se volvió a comprobar el conjunto.
+- Alta independiente, aislamiento de cuentas y muestra, denegación en perfil local, enlaces preservados, nombre duplicado, identificadores no admitidos, validación de aforos y dos altas simultáneas con resultados 200 y 409. Una sede de una sala rechazó autorización para Sala 2. Tras aceptar y autorizar en Sala 1, el lobby mostró la película en dos horarios sin alterar las otras sedes.
+- Chrome en la vista previa local. Se recorrió Sedes → Dar de alta sede, se revisaron las etiquetas y el foco visible con Tab entre los dos aforos. Se creó Cine Río Sur con 87 lugares sin indicar alias. El guardado seleccionó la ficha en la revisión 2. Su enlace abrió el lobby con cero funciones. Estos datos no se enviaron a la base alojada.
+- Regresión previa a publicar con `node --test --test-reporter=tap tests/*.test.mjs`. Node 22.24.0 obtuvo 252/252 en 2 100,68 ms y Node 24.24.0 obtuvo 252/252 en 1 926,62 ms. Cero fallos, cancelaciones u omisiones. Se ejecutó `git diff --check`.
+- `node scripts/lab/build.mjs <salida.mjs>` en ambos motores, `bash scripts/build.sh` y `node scripts/validate-artifact.mjs`. Comparación binaria con la vista previa y el paquete de Sites. Módulo de 127 366 bytes y SHA-256 4aafc27d2eb38734bf31bf2c431f76a368b8bdd54a4a0e30e0bed0e252e06325.
+- Sites confirmó el despliegue y la fuente dd2c8dd1b55310cb39ff8149f3a6d0308af0e268 de la versión 3 con acceso exclusivo del titular. No se probó escritura remota con la cuenta titular, sincronización en equipos físicos, iPhone, lector de pantalla ni restauración alojada. [Uso y reversión](LABORATORY.md).
