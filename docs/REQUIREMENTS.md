@@ -294,3 +294,5 @@ Para cada dato operativo visible identificar dónde se da de alta, quién puede 
 - CAT-02. Asociar salas con nombre y aforo, administrar disponibilidad, contactos y responsables por sede. No conceder acceso a cuentas reales. Reutilizar los registros en Distribución, Derechos, Cartelera y Cultura.
 - CAT-03. Proteger los informes de funciones sustituidas, conservar datos anteriores y distinguir ajustes de cartelera de correcciones de asistencia. Permitir días y excepciones individuales, con validación de horarios y cupos según la programación efectiva.
 - CAT-04. Comprobar las vistas de lectura, su aislamiento y la trazabilidad de los datos editables, sin transferir información interna de derechos o responsables. Las funciones comerciales del CCU siguen independientes.
+
+**Estado del 21 de diciembre de 2026.** CAT-01–04 implementados en la versión privada 4 con datos de ensayo. [Entradas, dependencias y límites](CATALOGS.md). Roles simulados bajo la cuenta titular. Los enlaces de TMDB y tráiler son consultas externas voluntarias. Los medios y la visibilidad de registros anteriores del producto público quedan fuera de esta publicación.

@@ -184,3 +184,7 @@ Publicación exclusiva del laboratorio privado v3. Se sustituyó la lista fija d
 ## 20 de diciembre de 2026 · Revisión de entradas de 17.1
 
 Sin publicación. Se documentaron 15 áreas del laboratorio y nueve del sistema público con sus entradas, cálculos, límites de edición y opciones de retiro. Se añadieron [ocho comprobaciones reproducibles](evidence/INPUT_CHECKS.md) y una [propuesta de prioridades](INPUT_AUDIT.md). Sin modificaciones de código operativo, permisos, datos, automatizaciones o versiones alojadas.
+
+## 21 de diciembre de 2026 · 17.2
+
+Publicación privada v4 confirmada en Sites. Se agregaron seis catálogos, búsqueda, edición y archivo reversible. Las sedes comparten fichas y administran salas con aforos independientes. Se incorporaron los destinos múltiples, las condiciones del permiso, las tarifas y las actividades de Cultura. Se corrigieron el cruce de asistencia al sustituir una película, la conservación de la tarifa al editar y la vista del horario excepcional del día. Sin cambios en main, datos reales, permisos de acceso, despliegues públicos ni dependencias. [Guía y reversión](CATALOGS.md).

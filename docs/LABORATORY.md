@@ -53,3 +53,7 @@ Para revertir, usar un commit inverso en otra rama. Si se autoriza retirar el ca
 3. Pulsa **Crear sede**. La ficha seleccionada permite editar, abrir el lobby o consultar la cartelera privada. Si cambias el nombre conservarás el enlace. Puedes añadir la segunda sala después. No se permite retirar una sala ya creada desde este formulario.
 4. En Coordinación usa **Ir a Distribución** para proponer una película, aceptar la propuesta y autorizar la sala en **Derechos**. Después programa el periodo y los horarios en **Cartelera**. El botón **Administrar sede** simula el perfil local. El cambio de perfil no otorga acceso a otra persona.
 5. El Observatorio muestra las funciones terminadas y sugiere el aforo registrado al capturar. La muestra independiente conserva sus dos sedes originales. El laboratorio utiliza hora de Puebla. Para probar entre equipos se requiere la misma identidad titular. No usar información real.
+
+### Versión 4 · Catálogos
+
+Entrar en **Coordinación → Catálogos** para registrar películas, ciclos, cineclubes, distribuidores, responsables ficticios y tarifas. En **Sedes → Salas** se puede añadir, renombrar y suspender salas. Para reutilizar una película entre sedes, pulsar **Distribuir** en su ficha, seleccionar un ciclo y marcar los destinos. Consultar la [guía de registro, programación y captura](CATALOGS.md). El laboratorio solo permite ensayos con la cuenta titular.

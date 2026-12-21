@@ -193,3 +193,5 @@ Contrastar lo visible con los formularios, guardado y retiro disponibles en las 
 ## 17.2 · Catálogos y administración integral · 20 de diciembre de 2026
 
 Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md) en el laboratorio privado. Priorizar la identidad de la función, el registro de películas, ciclos, directorio, derechos, precios y excepciones. Conservar la agenda 00–20 sin iniciar 18. [Alcance y reversión](CATALOGS.md).
+
+**Entrega 17.2 · 21 de diciembre de 2026.** Publicada únicamente la versión 4 del laboratorio privado. Incluye seis catálogos, gestión de salas, distribución por destinos, excepciones de calendario e historial separado por función. [Alcance real](CATALOGS.md) y [resultados](TESTS.md). Se conservan los límites de acceso y los pendientes institucionales. Sin iniciar la etapa 18.
