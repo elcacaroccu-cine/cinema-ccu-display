@@ -1,8 +1,8 @@
-function adminLab(s,rev,today,q){
+function adminLab(s,rev,today,q,minute){
  const alias=q.get('sede')||'horizonte',v=s.sites.find(x=>x.alias===alias);
  requireLab(v,'Sede desconocida.',404);
  const central=q.get('perfil')!=='sede',role=central?'central':alias;
- const tabs={agenda:'Cartelera',offers:'Distribución',licenses:'Derechos',culture:'Cultura',venues:'Sedes'};
+ const tabs={agenda:'Cartelera',offers:'Distribución',licenses:'Derechos',culture:'Cultura',venues:'Sedes',observatorio:'Observatorio'};
  if(!central)delete tabs.culture;
  const tab=q.get('vista')||'agenda';
  requireLab(Object.hasOwn(tabs,tab));
@@ -29,7 +29,10 @@ function adminLab(s,rev,today,q){
  const empty=text=>'<div class="box">'+esc(text)+'</div>';
  const hint=link(route(tab,alias,true),'Cambiar a Coordinación →','text');
  let list='',editor='',action='';
- if(tab==='agenda'){
+ const observing=tab==='observatorio';
+ if(observing){
+  list=obsPanel(s,rev,today,q,minute,{link,field,select,hidden});
+ }else if(tab==='agenda'){
   action=link(route()+'&amp;editar=nuevo#editor','＋ Programar función','primary');
   const row=editing&&editing!=='nuevo'?item(schedule,editing):null;
   const choices=active.map(g=>[g.id,grantLabel(g)+' · hasta '+pretty(g.end)+' · máx. $'+g.ceiling]);
@@ -88,9 +91,9 @@ function adminLab(s,rev,today,q){
  <body><header><div class="bar"><img src="/red/ccu.png" width="44" height="44" alt=""><b>Cinema CCU</b><small>Laboratorio privado</small></div>
  <div class="bar">${link(route(central&&tab==='culture'?'agenda':tab,alias,!central),central?'Coordinación ⇄':'Perfil de sede ⇄','outline')}${link('/red/','Ver la red ↗','text')}</div></header>
  <nav>${Object.entries(tabs).map(([k,l])=>link(route(k),l,tab===k?'active':'')).join('')}</nav>
- <main><div class="bar venues">${s.sites.map(x=>link(route(tab,x.alias),x.name,alias===x.alias?'selected':'')).join('')}</div>
- <section class="heading"><h1>${tabs[tab]}<em>.</em></h1>${action}</section>
+ <main>${observing&&central?'':`<div class="bar venues">${s.sites.map(x=>link(route(tab,x.alias),x.name,alias===x.alias?'selected':'')).join('')}</div>`}
+ <section class="heading"><h1>${observing?'Observatorio de públicos':tabs[tab]}<em>.</em></h1>${action}</section>
  <div role="status" id="status">${q.has('guardado')?'Cambio guardado en el laboratorio.':''}</div>
- <div class="layout"><section class="list">${list}</section><aside class="box" id="editor" tabindex="-1">${editor}</aside></div>
- <footer>Datos ficticios · Revisión ${rev} · ${link(route(),'Actualizar')}</footer></main></body></html>`;
+ ${observing?list:`<div class="layout"><section class="list">${list}</section><aside class="box" id="editor" tabindex="-1">${editor}</aside></div>`}
+ <footer>Datos ficticios · Revisión ${rev} · ${link(observing?'/?'+esc(q.toString()):route(),'Actualizar')}</footer></main></body></html>`;
 }
