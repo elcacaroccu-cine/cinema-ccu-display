@@ -263,3 +263,5 @@ Las lecturas complementan la cartelera. Las autorizaciones de exhibición, las r
 
 LAB-01. Entorno privado propio con sesión de Sites, operador de prueba y perfiles simulados de coordinación y sede. Datos ficticios persistentes, aislados por identidad y con control de revisiones.
 LAB-02. Probar programación por sala y periodo, consulta por sede, lobby, red y cultura. Mantener los componentes compartidos de exhibición, sin conectar el catálogo ni modificar permisos reales.
+
+**Comprobación del 20 de diciembre de 2026.** LAB-01 y LAB-02 se entregan para ensayo privado. Cada identidad dispone de un conjunto de datos independiente. La selección de perfil sirve para simular operaciones del mismo titular. Compartir el enlace no habilita la colaboración entre cuentas. Se comprobó el cambio automático entre vistas en el navegador local. Falta acreditar la sincronización en dos dispositivos físicos sobre la versión alojada. [Procedimiento](LABORATORY.md).

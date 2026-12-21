@@ -164,3 +164,9 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 2026-12-18 · 16 · Cultura cinematográfica y formación de públicos
 
 **Sin publicar.** Desde el PR #20 en 7d3a761. [Editor y sección de lectura](CULTURE.md) en el servidor local con borrador, vista previa, programación, sustitución y retiro. Búsqueda y filtros por sede y formato. Se comprueba la recuperación de textos y se conserva el lector de copias anteriores. La muestra añade cuatro piezas originales a dos películas y un ciclo ficticio. [Resultados y limitaciones](TESTS.md). Sin servicios adicionales, integración productiva ni recopilación de datos de asistencia.
+
+## 2026-12-20 · 16.1 · Conciliación del laboratorio privado
+
+**Publicado solo en el laboratorio desde el 19 de diciembre.** El sitio de ensayo emplea las vistas de sede, lobby y red, una agenda por periodos y las lecturas vigentes. Los datos ficticios se separan por identidad y se guardan con control de revisión. La selección de perfil simula la operación de Coordinación y de cada sede.
+
+Se recuperó en GitHub el código pendiente tras la interrupción de la sincronización. El commit funcional `a7d7c2a` reproduce el módulo de Sites `a435f7c`. Se añadieron una guía de ensayo, resultados y límites. Sin cambios en main, despliegues públicos, permisos, datos reales o dependencias. Queda pendiente la prueba en dispositivos físicos. [Guía](LABORATORY.md) y [pruebas](TESTS.md).

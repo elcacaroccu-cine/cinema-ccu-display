@@ -9,3 +9,31 @@ El servidor anterior depende de node:sqlite y disco local. El Worker de prueba u
 Riesgos y controles previstos. Escrituras simultáneas con revisión condicional, proyección separada de lectura, validación en servidor, aislamiento por identidad, cuotas y periodos acotados. Solo material ficticio. Datos incompatibles con producción por diseño.
 
 Reversión. Conservar la base de ensayo. Desactivar el acceso al ensayo o volver a publicar la versión privada anterior compatible si existe. En Git revertir por commit independiente en la rama de revisión. Nunca apuntar la aplicación pública a esta base ni borrar tablas para deshacer cambios de código.
+
+## Prueba de la versión privada 1
+
+La persona titular puede abrir el laboratorio desde dos equipos de confianza con la misma cuenta. Usar únicamente datos de prueba. Mantener la sesión personal fuera de pantallas de acceso público. Los perfiles de Coordinación y Sede son simulaciones dentro de la sesión y no crean cuentas ni permisos reales.
+
+1. Abrir la raíz del laboratorio en el primer equipo. Seleccionar Cineclub Horizonte. Anotar la revisión, la fecha, la sala y los horarios originales de una película vigente.
+2. En el segundo equipo, abrir la misma sede y pulsar «Abrir lobby». Dejar esa página visible, en la fecha de hoy, con conexión. Comprobar la película durante su turno de rotación.
+3. En el primer equipo, pulsar «Editar», cambiar una hora sin empalmar funciones y guardar. Comprobar el mensaje de guardado y el aumento de revisión. Si aparece un conflicto, volver a leer la programación antes de aplicar el ajuste.
+4. Sin recargar el lobby, observar la siguiente consulta automática, prevista cada 30 segundos, más la latencia y el turno de rotación. Comprobar el mismo horario en «Aplicación de la red» y que Del Valle conserve sus funciones.
+5. Restaurar el horario inicial desde la edición y verificar ambas vistas. Registrar navegador, equipo, sede, tiempos observados y cualquier error, sin credenciales. Si el cambio no se ve, comprobar primero la cuenta, sede, fecha, vigencia, permiso y conexión.
+
+| Vista | Ruta dentro del laboratorio |
+| --- | --- |
+| Administración | `/` |
+| Consulta de sede | `/cartelera/horizonte/` o `/cartelera/valle/` |
+| Lobby | `/cartelera/horizonte/lobby/` o `/cartelera/valle/lobby/` |
+| Red | `/red/` |
+| Cultura | `/red/#dia=cultura` |
+
+## Alcance y límites
+
+Cada identidad empieza con dos sedes y dos películas ficticias, periodos de 30 días y permisos de 90 días desde la primera carga. Los ejemplos vencen. Revisar fechas y derechos antes de atribuir una cartelera vacía a un fallo de sincronización. Para agregar otra película, proponerla en Distribución, aceptarla en la sede, autorizar la sala y versión en Derechos y programar de uno a cinco horarios diarios en Cartelera. Cultura separa el borrador de la publicación con vigencia.
+
+El Worker usa la tabla propia `lab_v1` y una revisión global por identidad. Dos escrituras sobre la misma revisión no pueden reemplazarse silenciosamente. El estado del ensayo se limita a 400 000 bytes por identidad. La implementación agrupa la información en un documento por identidad. No usarla como modelo de permisos compartidos ni como respaldo del catálogo. El laboratorio conserva la consulta por sede y red, con arte de ejemplo. El lobby comercial, sus medios, TMDB y sus usuarios siguen fuera del ensayo.
+
+## Reproducibilidad y recuperación
+
+Para reconstruir fuera de producción, ejecutar `node scripts/lab/build.mjs /tmp/ccu-lab.mjs` desde la raíz del repositorio. Comparar la huella con [TESTS.md](TESTS.md). La salida es un módulo para Worker. El simulador SQLite se usa solo en pruebas. Conservar el identificador y la base del sitio privado separados de los de producción. La versión 1 es la primera publicación privada. Si hay que retirarla, mantener el acceso restringido y preservar D1. Una reversión del código en GitHub no despublica Sites ni recupera datos modificados. No se ensayó una restauración alojada en este corte.
