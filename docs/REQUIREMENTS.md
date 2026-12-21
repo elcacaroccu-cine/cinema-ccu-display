@@ -281,3 +281,9 @@ Alcance de ensayo derivado del punto 17 de la agenda. Se conserva la separación
 LAB-03, MUL-01–03. Coordinación puede dar de alta una sede ficticia con cineclub, nombre, ubicación, identificador estable, una o dos salas y aforo por sala. Conservar Horizonte y Del Valle, sus enlaces y los reportes existentes. Cada alta comienza sin propuestas, permisos ni funciones propios y genera accesos privados para administración, cartelera y lobby. Integrar la sede en la red, los destinos culturales y el Observatorio. Mantener independiente la muestra de 17. No crear cuentas ni sedes institucionales.
 
 **LAB-03 entregado en la versión privada 3.** El identificador se puede generar automáticamente. Un nombre nuevo no altera el enlace. Se comprobó programación independiente con una sala y edición de dos aforos. El laboratorio simula ambos perfiles con un solo titular. Siguen fuera del alcance las altas institucionales, el directorio real y la delegación entre cuentas.
+
+## Control de cobertura de entradas · Revisión de 17.1
+
+Para cada dato operativo visible identificar dónde se da de alta, quién puede corregirlo, cómo se retira sin pérdida de historial y a qué vistas llega. Si se calcula, documentar sus entradas. Separar los textos fijos de interfaz de la información institucional sujeta a cambios. La presencia de un formulario en un prototipo local no acredita su disponibilidad en Sites.
+
+[Inventario de 17.1](INPUT_AUDIT.md). Los pendientes y las propuestas se distinguen de las funciones implementadas. Para preservar HIS-01–19 y MUL-01–06, comprobar que una sustitución no oculta la función nueva ni cambia la atribución de asistencias de la anterior. Registrar también la correspondencia entre el formato que se acepta al guardar y el que cada vista puede presentar.

@@ -180,3 +180,7 @@ La rama parte del PR #22. El código funcional corresponde a GitHub 8ff340a y la
 ## 20 de diciembre de 2026 · 17.1 · Alta de sedes
 
 Publicación exclusiva del laboratorio privado v3. Se sustituyó la lista fija de rutas por una consulta al registro de sedes de la cuenta. Se añadieron el formulario de alta, identificador automático, aforo de una o dos salas, enlaces permanentes y validación de sala al otorgar permisos. Los aforos se sugieren en el Observatorio y quedan fuera de los datos de consulta de la red. Sin carga de registros reales, cambios de permisos, dependencias ni migraciones.
+
+## 20 de diciembre de 2026 · Revisión de entradas de 17.1
+
+Sin publicación. Se documentaron 15 áreas del laboratorio y nueve del sistema público con sus entradas, cálculos, límites de edición y opciones de retiro. Se añadieron [ocho comprobaciones reproducibles](evidence/INPUT_CHECKS.md) y una [propuesta de prioridades](INPUT_AUDIT.md). Sin modificaciones de código operativo, permisos, datos, automatizaciones o versiones alojadas.
