@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-18, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-20, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -11,7 +11,7 @@ Estas seis macroetapas agrupan la agenda original 00–20; no la sustituyen ni a
 | 0 · Gobierno del repositorio | Protocolo, inventario histórico, dependencias, riesgos y pruebas de referencia | Documentos en rama independiente y revisión sin publicación | Etapa 00 entregada en PR #1, pendiente de integración autorizada |
 | 1 · Conciliación y diagnóstico | Comparar GitHub, fuente Sites y despliegues; elegir fuente de verdad; revisar README y automatizaciones | Plan de conciliación sin pérdida de funciones, propuesta de protección de ramas y entorno de pruebas | Auditoría 01 conservada; conciliación candidata de etapa 03 en revisión, sin publicar |
 | 2 · Diseño multisede | Sedes, salas, cineclubes, permisos centrales/locales, catálogo compartido y programación por sede | Modelo, contratos API, amenaza de acceso cruzado, migración, presupuesto y reversión propuestos | [Propuesta de 08](MULTISITE_ARCHITECTURE.md) con ensayos de referencia. Decisiones físicas pendientes |
-| 3 · Implementación aislada | Incrementos pequeños del modelo y permisos; preservar sede Cinema CCU | Pruebas de aislamiento entre dos sedes, regresión y migración/reversión en datos de prueba | Pendiente |
+| 3 · Implementación aislada | Incrementos pequeños del modelo y permisos; preservar sede Cinema CCU | Pruebas de aislamiento entre dos sedes, regresión y migración/reversión en datos de prueba | En revisión. [Laboratorio privado](LABORATORY.md) con dos sedes ficticias |
 | 4 · Piloto | Cinema CCU y una sede asociada autorizada | Validación de operadores, TV, iPhone/Safari/Chrome, Android, accesibilidad y costes observados | Pendiente |
 | 5 · Expansión gradual | Incorporación de sedes aprobadas | Manual operativo, respaldo independiente, monitoreo y aceptación por sede | Pendiente |
 
@@ -165,3 +165,9 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## 16 · Cultura cinematográfica · 18 de diciembre de 2026
 
 **Sin publicar.** La red de ensayo incorpora lecturas, actividades y un editor para Coordinación. [Guía y reversión](CULTURE.md). Se comprobaron versiones, vigencia por sede, retiro y recuperación de contenidos. La aplicación pública vigente, el lobby y los controles de 11.2 permanecen sin cambios. Se conservan los 21 puntos y se detiene el trabajo antes de 17.
+
+## 16.1 · Laboratorio privado de cartelera · 18 de diciembre de 2026
+
+Ensayar la programación y las lecturas entre dispositivos en dos sedes ficticias. [Alcance y vuelta atrás](LABORATORY.md). Deriva de 08–16 y no adelanta 17. Se conserva la agenda original 00–20 y la separación de 11.2.
+
+**Corte del 20 de diciembre.** Sites publicó la versión 1 de 16.1 el 19 de diciembre, privada para la persona titular. El laboratorio reúne un subconjunto de los módulos de 08–16. Las referencias a ensayos locales anteriores describen esas entregas originales. La aplicación pública continúa aparte. Se verificó la actualización automática entre pestañas en la vista previa. Sigue pendiente el ensayo en dos equipos físicos con la misma cuenta. [Evidencias](TESTS.md). La etapa 17 permanece sin iniciar.

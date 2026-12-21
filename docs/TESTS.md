@@ -528,3 +528,28 @@ Lecturas con Node 24.24.0, 30 solicitudes HTTP locales consecutivas por ruta, de
 | Agenda, cinco funciones | 802 | 5,70 | 10,48 |
 
 El cliente de red pasa de 6 639 a 10 143 bytes y el CSS de 4 967 a 6 555. La agenda inicial sigue en 802 bytes. WebKit es un motor de prueba. Quedan pendientes dispositivos físicos, lectores de pantalla, concurrencia, rendimiento en red pública y operación con textos institucionales. Sin pruebas de despliegue.
+
+## 2026-12-20 · Laboratorio 16.1 · Revisión de la publicación privada
+
+Rama `feat/etapa-16-1-laboratorio-2026-12-18`, sobre PR #21 en `c2dc3e6`. GitHub `a7d7c2a` y revisión local `a82fa0c` tienen el mismo árbol `148dffb36cc58aa8337dbbfe693728205b04b235`. El guardado anterior en GitHub se interrumpió antes de actualizar la referencia. Se comprobó el punto de partida y se actualizó la rama sin forzarla. GitHub y Sites mantienen historiales de Git independientes.
+
+### Ejecutadas en aislamiento
+
+Se repitió `node --test --test-reporter=tap tests/*.test.mjs` con cada runtime en Linux. Duraciones del ejecutor de pruebas, sin representar tiempos de carga de la web.
+
+| Runtime | Aprobadas | Fallidas | Omitidas | Duración |
+| --- | ---: | ---: | ---: | ---: |
+| Node 22.24.0 | 243 | 0 | 0 | 2 167,73 ms |
+| Node 24.24.0 | 243 | 0 | 0 | 2 265,32 ms |
+
+Las siete pruebas de `tests/laboratory.test.mjs` están incluidas en los totales. Verifican sesión, origen, separación entre identidades y sedes, dos escrituras concurrentes (una aceptada y otra 409), consulta sin cambios (204), periodos, empalmes, cupos, retiro, distribución, permisos, borradores, lecturas, recursos y escape de texto. D1 se simuló mediante SQLite en memoria. Node 22 indicó el carácter experimental del proxy y SQLite.
+
+**Reproducción ejecutada.** Con ambos motores se ejecutó `node scripts/lab/build.mjs <salida>` y se comparó cada salida con `worker/index.js` del repositorio del sitio mediante `cmp`. El archivo reconstruido, el módulo de la fuente de Sites y la entrada `dist/server/index.js` del paquete local de publicación tienen la misma huella SHA-256 verificada con `sha256sum`.
+
+`b07c5430bc1ccb1fc4df671e0e4991ce251e9c5b4b68ccd2929aeeb75a3b01cd` · 106 958 bytes.
+
+**Navegador de ensayo.** En la vista previa gestionada de Chrome se usó el mismo módulo con identidad ficticia y SQLite temporal. Se dejó visible el lobby de Horizonte. En otra pestaña se cambió El río de papel, Sala 1, de 17:00 y 19:30 a 17:20 y 19:30. El administrador confirmó la revisión 2. Primero se observó el horario anterior. La primera espera del selector agotó su plazo. Sin recarga manual, a los 25,95 segundos desde el inicio del guardado ya se observaba el nuevo horario en el lobby. Es una cota de observación de una ejecución. En la red se comprobaron cinco funciones entre las dos sedes y la permanencia de las 16:30 de Del Valle. La prueba no modificó la base alojada.
+
+**Inspección de Sites.** La versión privada 1 corresponde a la fuente `a435f7cff014a8c39596a930163d6b4a2a886cf1`, con acceso de titular y tabla `lab_v1` en el enlace DB. Se confirmó la correspondencia mediante metadatos, sin consultar filas. No se realizó otra publicación.
+
+**No ejecutadas.** Escritura autenticada desde dos equipos físicos en el laboratorio alojado, prueba en el televisor del CCU, Safari o Chrome en iPhone, restauración alojada ni prueba de carga multisede. [Ensayo pendiente y reversión](LABORATORY.md). Sin avance a 17.
