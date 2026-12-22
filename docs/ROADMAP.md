@@ -199,3 +199,5 @@ Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md
 ### 17.2 · Revisión de navegación · 21 de diciembre de 2026
 
 Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también en páginas abiertas por enlace directo. La versión privada 4 carece de controles uniformes entre administración, red, cartelera de sede y lobby. El cambio de día y Cultura sustituye el historial de la red. La fuente v4 y el Worker generado coinciden byte a byte. Sin avanzar a 18. Publicar únicamente con autorización para esta corrección.
+
+**22 de diciembre de 2026.** NAV-01 publicado en el laboratorio privado v5. La revisión se mantiene sobre 17.2. Sin avance a la etapa 18, cambios en producción ni apertura a otras cuentas.

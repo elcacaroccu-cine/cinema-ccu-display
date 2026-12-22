@@ -188,3 +188,7 @@ Sin publicación. Se documentaron 15 áreas del laboratorio y nueve del sistema 
 ## 21 de diciembre de 2026 · 17.2
 
 Publicación privada v4 confirmada en Sites. Se agregaron seis catálogos, búsqueda, edición y archivo reversible. Las sedes comparten fichas y administran salas con aforos independientes. Se incorporaron los destinos múltiples, las condiciones del permiso, las tarifas y las actividades de Cultura. Se corrigieron el cruce de asistencia al sustituir una película, la conservación de la tarifa al editar y la vista del horario excepcional del día. Sin cambios en main, datos reales, permisos de acceso, despliegues públicos ni dependencias. [Guía y reversión](CATALOGS.md).
+
+## 22 de diciembre de 2026 · Corrección NAV-01 de 17.2
+
+Sites confirmó la publicación privada v5. Se añadieron **Volver** e **Inicio** en la cabecera del laboratorio. El primer ensayo en Chrome detectó pérdida del perfil local al volver al lobby. Se corrigió y se añadió una prueba de regresión. Las plantillas de consulta usan la navegación nueva solo en el laboratorio. No se modificaron D1, permisos, datos institucionales, dependencias, workflows, main ni la cartelera pública. [Pruebas y reversión](TESTS.md).
