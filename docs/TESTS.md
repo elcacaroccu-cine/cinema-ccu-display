@@ -609,6 +609,24 @@ Los ocho casos nuevos cubren sustitución con 45 asistentes, corrección a 46 y 
 
 ## 22 de diciembre de 2026 · NAV-01 · Inicio y Volver
 
+### Comprobación posterior en la dirección privada · 22 de diciembre
+
+Rama `docs/cierre-17-2-verificacion-privada` sobre `737897e` del PR #27. Se comprobó el sitio activo v5 desde Chrome con la sesión titular, sin enviar formularios de escritura. Esta pasada completa la comprobación de navegación que faltaba en el registro inicial de abajo.
+
+| Recorrido ejecutado en la versión alojada | Resultado observado |
+| --- | --- |
+| Cartelera → Catálogos → Películas, Ciclos, Cineclubes, Distribuidores, Responsables y Tarifas | Se abrieron las seis vistas. Volver desde Tarifas recuperó Responsables. Inicio recuperó Cartelera de Coordinación. |
+| Distribución → Derechos → Cultura → Sedes → Dar de alta sede | Se abrió el formulario. Volver recuperó Sedes. Desde Observatorio también se regresó a Sedes. |
+| Del Valle → Perfil de sede → lobby → cartelera de la sede → Volver → Inicio | Regreso al lobby y después a la cartelera de Del Valle en el perfil de sede. |
+| Perfil de Del Valle → Red → Mañana → Cultura cinematográfica → Volver tres veces | Se recuperaron Mañana, Hoy y el perfil de Del Valle en ese orden. |
+| Chrome a 390 × 844 píxeles CSS | Inicio regresó desde la cartelera y la red al perfil local. En Coordinación, Volver desde Salas recuperó Sedes. Sin desbordamiento horizontal en las vistas medidas. Se restableció la ventana de 1786 × 857. |
+
+Se repitió `node --test --test-reporter=tap tests/*.test.mjs` en la base exacta de 17.2. Pasaron 264/264 en Node 22.24.0 (3,213 s) y 264/264 en Node 24.24.0 (3,535 s), sin omisiones. `node scripts/lab/build.mjs <salida>`, `cmp` y `sha256sum` comprobaron igualdad en ambos motores con la copia de la fuente Sites `7a7e577` citada abajo. Los cinco ensayos posteriores de escalabilidad pertenecen a otra rama.
+
+No se validaron escrituras alojadas, sesiones de varios operadores, dispositivos físicos ni lectores de pantalla. El cierre afecta a la navegación y a la disponibilidad de pantallas en el laboratorio. No altera los límites documentados en [Catálogos](CATALOGS.md). Para deshacer este cierre documental, cerrar el borrador o revertir su commit en rama. No se requiere un despliegue.
+
+### Registro inicial de la corrección
+
 Rama `fix/17-2-navegacion-laboratorio` sobre el PR #26 en baea901. GitHub 6ca7c5c registra el alcance y f9b6cfc la corrección. El Worker inicial coincidió por bytes con la fuente privada v4, b52346c. Se recuperó la rama después de las desconexiones del 21 de diciembre y se verificó el estado real antes de escribir.
 
 - `node --test --test-reporter=tap tests/laboratory.test.mjs`. Base 24/24. Primera implementación 27/27. La primera prueba interactiva detectó un fallo al regresar de la cartelera de Del Valle al lobby. Inicio apuntaba al perfil de Coordinación. Se corrigió conservando hasta veinte rutas internas por pestaña y el contexto del panel, sin almacenar campos de POST. Resultado final 28/28, incluido un caso sin la API Navigation y otro sin almacenamiento de sesión.
@@ -635,3 +653,21 @@ Primera pasada exploratoria en Node 24 con 1, 10, 25 y 50 sedes. Después se agr
 Las pruebas automatizadas caracterizan la v5. Que pasen incluye detectar sus límites. La aceptación de un mes falló para 10, 25 y 50 sedes. A dos sedes dejaron de caber las capturas del día 148. Con una revisión común solo se aceptó una de las escrituras simultáneas. No se ejecutó carga remota, medición de gastos, prueba física, migración ni restauración de D1/R2. Node 22 emitió avisos de SQLite y agente de proxy experimentales. [Métricas y decisiones](SCALABILITY.md).
 
 Control documental mediante `git diff --check`, 21 filas consecutivas de la agenda 00–20, verificación de enlaces del informe, huella del Worker y comparación de resultados estructurales de los JSON. Para revertir, cerrar el borrador sin fusionar o revertir los commits de la entrega del más reciente al más antiguo en una rama nueva. Los ensayos locales se descartan al salir del proceso.
+
+## 18.1 · 22 de diciembre de 2026 · Aislamiento de sedes
+
+Base #28 en 2899165, plan e44de6c y corrección 39243a2 en `feat/18-1-aislamiento-sedes`. Incluye el cierre documental de 17.2 del #29. Linux x64, SQLite 3.54.1 en memoria, identidades ficticias y solicitudes internas al Worker. Sin despliegue.
+
+| Ejecución | Resultado |
+| --- | --- |
+| `node --test --test-reporter=tap tests/{laboratory,scalability}.test.mjs` antes de intervenir | 33/33 en Node 24.24.0, 3,123 s |
+| `node --test --test-reporter=tap tests/laboratory.test.mjs` durante la integración | Se detectaron la declaración repetida de readLab y una fecha local sin inicializar. Tras conectarlas, 22/28. Se corrigieron el alcance de la captura, la detección de conflictos antes de validar, el rechazo de permisos de otra sede y la preparación del registro antiguo. Después 28/28. |
+| `node --test --test-reporter=tap tests/{isolation,laboratory}.test.mjs` | 37/37 en Node 24. Las siete comprobaciones nuevas iniciales pasaron. Se añadieron la fecha original de la muestra y un fallo simulado al insertar el informe. El lote revirtió también la revisión. |
+| `node --test --test-reporter=tap tests/*.test.mjs` | Node 22.24.0, 278/278 en 31,904 s. Node 24.24.0, 278/278 en 26,562 s. Cero fallos y cero omitidas. Node 22 avisó del carácter experimental de SQLite y el agente de proxy. |
+| `node scripts/lab/scale.mjs` por runtime | El primer borrador tenía un salto de línea mal escapado. Tras corregirlo, la pasada exploratoria y las dos ejecuciones finales completaron las cinco escalas y el caso de 180 días. [Resultados y límites](ISOLATION.md). |
+| `node scripts/lab/build.mjs <archivo.mjs>`, `cmp` y `sha256sum` | Ambos motores generaron 169 696 bytes frente a 160 338 de v5. SHA-256 `5432ca0acc32d39f4680d45e2b290f8263060f934aa9cfba4ce40c838f6a4403`. El paquete de ensayo en directorio temporal pasó `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` con los scripts de la copia Sites. Se cotejó el contenido empaquetado. |
+| Comparación local de respuestas con la v5 | Se importaron ambos Workers con bases de datos independientes y el mismo usuario ficticio. Se compararon los cuerpos de 17 GET tras eliminar solo las versiones variables de 64 caracteres. Coincidieron la portada, sedes y alta, salas, catálogos, distribución, derechos, cultura, observatorio, muestra y CSV, perfil de Del Valle, red, cartelera y lobby de Del Valle y ambos JSON de red. |
+
+La suite de escala envía 12 000 altas de asistencia por ejecución entre los seis casos, además de las correcciones de recuperación. Se comprobó que las consultas 204 no seleccionan los documentos, que los errores de permisos no conceden acceso a otra sede y que un informe duplicado revierte la importación completa. El control relacional de programación sigue ejecutándose aparte. La preparación de v5 ahora crea su fila antigua antes de arrancar el Worker para ejercitar la conversión real en memoria.
+
+No se efectuaron pruebas en D1 alojado, R2, dispositivos, navegador de la candidata, lectores de pantalla ni sesiones de usuarios reales. Tampoco se ejecutó una migración remota. Los cambios de visibilidad de enlaces se comprobaron en el HTML del perfil asignado. Reversión, restricciones y posibles regresiones de rendimiento en [ISOLATION.md](ISOLATION.md).

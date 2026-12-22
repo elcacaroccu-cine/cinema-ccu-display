@@ -1,4 +1,4 @@
-function adminLab(s,rev,today,q,minute){
+function adminLab(s,rev,today,q,minute,assigned){
  const alias=q.get('sede')||'horizonte',v=s.sites.find(x=>x.alias===alias);
  requireLab(v,'Sede desconocida.',404);
  const central=q.get('perfil')!=='sede',role=central?'central':alias;
@@ -32,7 +32,7 @@ function adminLab(s,rev,today,q,minute){
  const editing=q.get('editar');
  const intro=(title,text)=>'<h2>'+esc(title)+'</h2><p>'+esc(text)+'</p>';
  const empty=text=>'<div class="box">'+esc(text)+'</div>';
- const hint=link(route(tab,alias,true),'Cambiar a Coordinación →','text');
+ const hint=assigned?'':link(route(tab,alias,true),'Cambiar a Coordinación →','text');
  let list='',editor='',action='',menu='';
  const observing=tab==='observatorio';
  const helpers={field,select,link,hidden,form,route,editing,today};
@@ -41,7 +41,7 @@ function adminLab(s,rev,today,q,minute){
  }else if(tab==='rooms'){
   ({list,editor,action}=roomView(v,helpers));
  }else if(observing){
-  list=obsPanel(s,rev,today,q,minute,{link,field,select,hidden});
+  list=obsPanel(s,rev,today,q,minute,{link,field,select,hidden},assigned);
  }else if(tab==='agenda'){
   action=link(route()+'&amp;editar=nuevo#editor','＋ Programar función','primary');
   const row=editing&&editing!=='nuevo'?item(schedule,editing):null;
@@ -143,7 +143,7 @@ function adminLab(s,rev,today,q,minute){
  }
  return `<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${heading} · Laboratorio Cinema CCU</title><link rel="stylesheet" href="/lab.css"><script defer src="/lab.js"></script></head>
  <body><header><div class="bar"><img src="/red/ccu.png" width="44" height="44" alt=""><b>Cinema CCU</b><small>Laboratorio privado</small></div>
- <div class="bar">${link(route(central&&['culture','catalog','rooms'].includes(tab)?'agenda':tab,alias,!central),central?'Coordinación ⇄':'Perfil de sede ⇄','outline')}${link('/red/','Ver la red ↗','text')}</div></header>
+ <div class="bar">${assigned?'':link(route(central&&['culture','catalog','rooms'].includes(tab)?'agenda':tab,alias,!central),central?'Coordinación ⇄':'Perfil de sede ⇄','outline')}${link('/red/','Ver la red ↗','text')}</div></header>
  <nav>${Object.entries(tabs).map(([k,l])=>link(route(k),l,tab===k?'active':'')).join('')}</nav>
  <main>${(observing&&central)||tab==='catalog'?'':`<div class="bar venues">${s.sites.map(x=>link(route(tab,x.alias),x.name,alias===x.alias?'selected':'')).join('')}</div>`}
  <section class="heading"><h1>${observing?'Observatorio de públicos':heading}<em>.</em></h1>${action}</section>

@@ -21,6 +21,8 @@ Finalizar una etapa no autoriza la siguiente. No se promete calendario ni coste 
 
 Agenda recuperada del historial «Viabilidad de expansión cinematográfica» del 11 de diciembre de 2026. Se conservan secuencia, temas y objetivos; la columna de macroetapa es una correspondencia de planificación, no una renumeración. Las etapas transversales pueden apoyar varias macroetapas.
 
+La fila 17 conserva el hito del Observatorio en la v2. La revisión 17.2 quedó verificada en el [laboratorio privado v5](LABORATORY.md).
+
 | Etapa original | Tema / objetivo conservado | Macroetapa relacionada | Estado |
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
@@ -198,6 +200,8 @@ Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md
 
 ### 17.2 · Revisión de navegación · 21 de diciembre de 2026
 
+**Cierre de 17.2 · 22 de diciembre.** Navegación verificada en la v5 alojada desde Chrome, incluidas las vistas del perfil de sede y la red. [Evidencias](TESTS.md). Solo documentación sobre el PR #27. El alcance se limita al laboratorio privado.
+
 Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también en páginas abiertas por enlace directo. La versión privada 4 carece de controles uniformes entre administración, red, cartelera de sede y lobby. El cambio de día y Cultura sustituye el historial de la red. La fuente v4 y el Worker generado coinciden byte a byte. Sin avanzar a 18. Publicar únicamente con autorización para esta corrección.
 
 **22 de diciembre de 2026.** NAV-01 publicado en el laboratorio privado v5. La revisión se mantiene sobre 17.2. Sin avance a la etapa 18, cambios en producción ni apertura a otras cuentas.
@@ -207,3 +211,9 @@ Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también 
 Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites. Medir por separado el Worker de ensayo y el prototipo relacional. La hipótesis de 08 usa 1, 10 y 25 sedes. Se añade 50 como prueba de crecimiento, sin fijarlo como meta institucional. No enviar tráfico a servidores ni habilitar cuentas o un piloto. [Plan y reversión](SCALABILITY.md).
 
 **Resultado 18.** Incluido también el caso de dos sedes. Un mes de informes cabe en esa escala, con conflicto entre sedes si se parte de la misma revisión. En 180 días se alcanza el límite. Pruebas concluidas, crecimiento sin validar para uso real. Antes del piloto se necesita separar asistencia, revisión y permisos por sede y validar la recuperación de informes. Se mantiene la versión privada 5. Etapa 19 pendiente.
+
+### 18.1 · Correcciones previas al piloto
+
+[Plan de aislamiento](ISOLATION.md). Verificar independencia de programación, permisos y asistencia, recuperación por sede y consultas de versión ligeras en aislamiento. Las etapas 19 y 20 siguen pendientes.
+
+**Resultado 18.1.** Pruebas locales de una a 50 sedes y de recuperación por sede completadas. [Evidencia y condiciones](ISOLATION.md). Pendientes la validación de D1, las identidades en el alojamiento y los dispositivos autorizados. Laboratorio privado v5 y cartelera pública sin cambios. Sin inicio del piloto.

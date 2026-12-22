@@ -1,0 +1,381 @@
+{
+  "node": "v22.24.0",
+  "sqlite": "3.54.1",
+  "workerSha256": "5432ca0acc32d39f4680d45e2b290f8263060f934aa9cfba4ce40c838f6a4403",
+  "results": [
+    {
+      "sites": 1,
+      "baseBytes": 2608,
+      "views": {
+        "lobby": {
+          "samples": 30,
+          "p50ms": 2.497,
+          "p95ms": 3.56,
+          "bytes": 3284
+        },
+        "unchanged": {
+          "samples": 30,
+          "p50ms": 0.767,
+          "p95ms": 2.133,
+          "bytes": 0
+        },
+        "network": {
+          "samples": 30,
+          "p50ms": 0.865,
+          "p95ms": 1.175,
+          "bytes": 620
+        },
+        "networkUnchanged": {
+          "samples": 30,
+          "p50ms": 0.613,
+          "p95ms": 0.881,
+          "bytes": 0
+        },
+        "burst": {
+          "samples": 5,
+          "p50ms": 1.056,
+          "p95ms": 1.109,
+          "clients": 2,
+          "versionQueries": 2,
+          "bodyQueries": 0
+        },
+        "projectedMonth": {
+          "polls": 86400,
+          "fullResponseBytes": 591120,
+          "unchangedBodyQueries": 0
+        }
+      },
+      "edits": {
+        "writeThenRead": {
+          "samples": 30,
+          "p50ms": 3.925,
+          "p95ms": 8.98
+        },
+        "sameRevision": 2,
+        "conflicts": 1
+      },
+      "reports": {
+        "requiredBytes": 42807,
+        "required": 120,
+        "fit": 120,
+        "wholeDays": 30,
+        "insertMs": 255.18,
+        "restoredReports": 120,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.791,
+          "p95ms": 2.733,
+          "bytes": 0
+        }
+      },
+      "control": {
+        "screenings": 120,
+        "manifestBytes": 25900,
+        "restoreMs": 2.77,
+        "databaseBytes": 212992
+      }
+    },
+    {
+      "sites": 2,
+      "baseBytes": 3957,
+      "views": {
+        "lobby": {
+          "samples": 30,
+          "p50ms": 1.978,
+          "p95ms": 3.322,
+          "bytes": 3284
+        },
+        "unchanged": {
+          "samples": 30,
+          "p50ms": 0.479,
+          "p95ms": 0.761,
+          "bytes": 0
+        },
+        "network": {
+          "samples": 30,
+          "p50ms": 1.09,
+          "p95ms": 3.089,
+          "bytes": 1141
+        },
+        "networkUnchanged": {
+          "samples": 30,
+          "p50ms": 0.724,
+          "p95ms": 2.497,
+          "bytes": 0
+        },
+        "burst": {
+          "samples": 5,
+          "p50ms": 2.97,
+          "p95ms": 6.506,
+          "clients": 4,
+          "versionQueries": 4,
+          "bodyQueries": 0
+        },
+        "projectedMonth": {
+          "polls": 172800,
+          "fullResponseBytes": 1182240,
+          "unchangedBodyQueries": 0
+        }
+      },
+      "edits": {
+        "writeThenRead": {
+          "samples": 30,
+          "p50ms": 3.657,
+          "p95ms": 5.676
+        },
+        "sameRevision": 2,
+        "conflicts": 0
+      },
+      "reports": {
+        "requiredBytes": 84356,
+        "required": 240,
+        "fit": 240,
+        "wholeDays": 30,
+        "insertMs": 446.14,
+        "restoredReports": 120,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.484,
+          "p95ms": 1.22,
+          "bytes": 0
+        }
+      },
+      "control": {
+        "screenings": 240,
+        "manifestBytes": 25900,
+        "restoreMs": 1.63,
+        "databaseBytes": 253952
+      },
+      "sixMonths": {
+        "requiredBytes": 486356,
+        "required": 1440,
+        "fit": 1440,
+        "wholeDays": 180,
+        "insertMs": 2907.44,
+        "restoredReports": 720,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.443,
+          "p95ms": 1.031,
+          "bytes": 0
+        }
+      }
+    },
+    {
+      "sites": 10,
+      "baseBytes": 14749,
+      "views": {
+        "lobby": {
+          "samples": 30,
+          "p50ms": 2.154,
+          "p95ms": 3.163,
+          "bytes": 3284
+        },
+        "unchanged": {
+          "samples": 30,
+          "p50ms": 0.578,
+          "p95ms": 3.325,
+          "bytes": 0
+        },
+        "network": {
+          "samples": 30,
+          "p50ms": 1.579,
+          "p95ms": 5.651,
+          "bytes": 5309
+        },
+        "networkUnchanged": {
+          "samples": 30,
+          "p50ms": 1.193,
+          "p95ms": 7.698,
+          "bytes": 0
+        },
+        "burst": {
+          "samples": 5,
+          "p50ms": 6.736,
+          "p95ms": 8.839,
+          "clients": 20,
+          "versionQueries": 20,
+          "bodyQueries": 0
+        },
+        "projectedMonth": {
+          "polls": 864000,
+          "fullResponseBytes": 5911200,
+          "unchangedBodyQueries": 0
+        }
+      },
+      "edits": {
+        "writeThenRead": {
+          "samples": 30,
+          "p50ms": 3.864,
+          "p95ms": 12.502
+        },
+        "sameRevision": 10,
+        "conflicts": 0
+      },
+      "reports": {
+        "requiredBytes": 416748,
+        "required": 1200,
+        "fit": 1200,
+        "wholeDays": 30,
+        "insertMs": 2098.35,
+        "restoredReports": 120,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.719,
+          "p95ms": 1.878,
+          "bytes": 0
+        }
+      },
+      "control": {
+        "screenings": 1200,
+        "manifestBytes": 25900,
+        "restoreMs": 1.636,
+        "databaseBytes": 528384
+      }
+    },
+    {
+      "sites": 25,
+      "baseBytes": 34984,
+      "views": {
+        "lobby": {
+          "samples": 30,
+          "p50ms": 1.572,
+          "p95ms": 2.511,
+          "bytes": 3284
+        },
+        "unchanged": {
+          "samples": 30,
+          "p50ms": 0.703,
+          "p95ms": 1.935,
+          "bytes": 0
+        },
+        "network": {
+          "samples": 30,
+          "p50ms": 2.444,
+          "p95ms": 4.187,
+          "bytes": 13124
+        },
+        "networkUnchanged": {
+          "samples": 30,
+          "p50ms": 0.458,
+          "p95ms": 0.915,
+          "bytes": 0
+        },
+        "burst": {
+          "samples": 5,
+          "p50ms": 15.919,
+          "p95ms": 17.151,
+          "clients": 50,
+          "versionQueries": 50,
+          "bodyQueries": 0
+        },
+        "projectedMonth": {
+          "polls": 2160000,
+          "fullResponseBytes": 14778000,
+          "unchangedBodyQueries": 0
+        }
+      },
+      "edits": {
+        "writeThenRead": {
+          "samples": 30,
+          "p50ms": 3.078,
+          "p95ms": 5.248
+        },
+        "sameRevision": 25,
+        "conflicts": 0
+      },
+      "reports": {
+        "requiredBytes": 1039983,
+        "required": 3000,
+        "fit": 3000,
+        "wholeDays": 30,
+        "insertMs": 5763.94,
+        "restoredReports": 120,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.825,
+          "p95ms": 2.444,
+          "bytes": 0
+        }
+      },
+      "control": {
+        "screenings": 3000,
+        "manifestBytes": 25900,
+        "restoreMs": 2.18,
+        "databaseBytes": 1036288
+      }
+    },
+    {
+      "sites": 50,
+      "baseBytes": 68709,
+      "views": {
+        "lobby": {
+          "samples": 30,
+          "p50ms": 2.678,
+          "p95ms": 6.336,
+          "bytes": 3284
+        },
+        "unchanged": {
+          "samples": 30,
+          "p50ms": 0.766,
+          "p95ms": 2.774,
+          "bytes": 0
+        },
+        "network": {
+          "samples": 30,
+          "p50ms": 9.819,
+          "p95ms": 15.928,
+          "bytes": 26149
+        },
+        "networkUnchanged": {
+          "samples": 30,
+          "p50ms": 0.785,
+          "p95ms": 1.83,
+          "bytes": 0
+        },
+        "burst": {
+          "samples": 5,
+          "p50ms": 39.427,
+          "p95ms": 54.929,
+          "clients": 100,
+          "versionQueries": 100,
+          "bodyQueries": 0
+        },
+        "projectedMonth": {
+          "polls": 4320000,
+          "fullResponseBytes": 29556000,
+          "unchangedBodyQueries": 0
+        }
+      },
+      "edits": {
+        "writeThenRead": {
+          "samples": 30,
+          "p50ms": 3.895,
+          "p95ms": 6.09
+        },
+        "sameRevision": 50,
+        "conflicts": 0
+      },
+      "reports": {
+        "requiredBytes": 2078708,
+        "required": 6000,
+        "fit": 6000,
+        "wholeDays": 30,
+        "insertMs": 10780.47,
+        "restoredReports": 120,
+        "filled": {
+          "samples": 30,
+          "p50ms": 0.419,
+          "p95ms": 1.363,
+          "bytes": 0
+        }
+      },
+      "control": {
+        "screenings": 6000,
+        "manifestBytes": 25900,
+        "restoreMs": 2.493,
+        "databaseBytes": 1855488
+      }
+    }
+  ]
+}

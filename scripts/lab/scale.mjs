@@ -4,13 +4,14 @@ import {createHash,randomUUID} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import code from './build.mjs';
-import {localD1} from './fixture.mjs';
+import {saveVenueCopy,restoreVenueCopy} from './recovery.mjs';
+import {localD1,seedLegacy} from './fixture.mjs';
 import {nextDay,localDay} from '../central/pages.mjs';
 import {scenario,day} from '../central/rehearse.mjs';
 import {initialize,centralStore,dayQuery} from '../central/store.mjs';
 
 const lab=await import('data:text/javascript;base64,'+Buffer.from(code+
- '\nexport {initial,prepareCatalogs,obsRows,obsKey,digestLab};').toString('base64'));
+ '\nexport {initial,prepareCatalogs,obsRows,obsKey,digestLab,readLab};').toString('base64'));
 const size=x=>Buffer.byteLength(JSON.stringify(x));
 const now=()=>performance.now();
 function stats(samples){
@@ -35,13 +36,14 @@ function schedule(n,today,days=30){
  return lab.prepareCatalogs(state);
 }
 
-async function sandbox(){
- const db=localD1(),origin='https://ensayo.invalid',user='demo-18',owner=await lab.digestLab(user);
- let reads=0;
- const DB={prepare(sql){
-  if(sql.startsWith('SELECT rev, payload'))reads++;
-  return db.prepare(sql);
- }};
+async function sandbox(state){
+ let reads=0,bodies=0;
+ const origin='https://ensayo.invalid',user='demo-18',owner=await lab.digestLab(user);
+ const DB=localD1(sql=>{
+  if(sql.startsWith('SELECT h.shared'))reads++;
+  if(/^SELECT .*body FROM lab_/.test(sql))bodies++;
+ });
+ await seedLegacy(DB,owner,state);
  async function request(path,form){
   const headers={'oai-authenticated-user-id':user,origin,'X-CCU':'ensayo'};
   const response=await lab.default.fetch(new Request(origin+path,{headers,
@@ -55,46 +57,52 @@ async function sandbox(){
   return res.body;
  }
  await get('/');
- return {get,request,reads:()=>reads,
-  current:()=>db.prepare('SELECT rev,payload FROM lab_v1 WHERE owner=?').bind(owner).first(),
-  seed:state=>db.prepare('UPDATE lab_v1 SET payload=?,rev=1 WHERE owner=?').bind(JSON.stringify(state),owner).run()};
+ return {get,request,db:DB,owner,reads:()=>reads,bodies:()=>bodies,
+  current:()=>lab.readLab(DB,owner)};
 }
 
-async function attendance(box,state,today,days=30){
- const slots=lab.obsRows(state,'',nextDay(today,-days),nextDay(today,-1),today,0).reverse();
+async function attendance(state,today,days=30){
+ const box=await sandbox(state);
+ try{
+ const start=nextDay(today,-days),end=nextDay(today,-1);
+ const slots=lab.obsRows(state,'',start,end,today,0).reverse();
  assert.equal(slots.length,state.sites.length*4*days);
  const records=slots.map(r=>({...r,status:'held',count:45,capacity:100,revision:1}));
  const requiredBytes=size({...state,attendance:records});
- // Prefill to one slot before the predicted boundary, then use the real write path.
- let bytes=size(state),fit=0;
- for(const record of records){
-  const delta=size(record)+(fit?1:0);
-  if(bytes+delta>400000)break;
-  bytes+=delta;
-  fit++;
- }
- assert.ok(fit>0);
- await box.seed({...state,attendance:records.slice(0,fit-1)});
  function submit(r,rev){
   const query=new URLSearchParams({vista:'observatorio',perfil:'central',sede:r.alias,
    scope:r.alias,desde:r.date,hasta:r.date});
   return box.request('/guardar?'+query,{alias:r.alias,role:'central',rev,tab:'observatorio',
    op:'attendance',id:lab.obsKey(r),status:'held',capacity:100,count:45});
  }
- assert.equal((await submit(records[fit-1],1)).status,200);
- const last=await box.current();
- assert.equal(last.rev,2);
- assert.equal(Buffer.byteLength(last.payload),bytes);
- assert.deepEqual(JSON.parse(last.payload).attendance,records.slice(0,fit));
- let nextStatus=null;
- if(fit<records.length){
-  const rejected=await submit(records[fit],2);
-  assert.match(rejected.body,/capacidad/);
-  assert.equal(rejected.status,413);
-  nextStatus=rejected.status;
-  assert.deepEqual(await box.current(),last);
+ const {db,owner}=box;
+ const t=now();
+ for(const [i,row] of records.entries()){
+  const res=await submit(row,i+1);
+  assert.equal(res.status,200,res.body);
  }
- return {requiredBytes,required:slots.length,fit,bytes,wholeDays:Math.floor(fit/(state.sites.length*4)),nextStatus};
+ const insertMs=Number((now()-t).toFixed(2));
+ const {s,rev}=await lab.readLab(db,owner,{reports:{start,end}});
+ assert.equal(rev,records.length+1);
+ const ordered=list=>list.sort((a,b)=>lab.obsKey(a).localeCompare(lab.obsKey(b)));
+ assert.deepEqual(ordered(s.attendance),ordered([...records]));
+ const csv=await box.get('/?vista=observatorio&csv=1&desde='+start+'&hasta='+end);
+ assert.equal(csv.trim().split('\r\n').length,records.length+1);
+ const alias=records[0].alias,copy=await saveVenueCopy(db,owner,alias);
+ const neighbor=state.sites.find(v=>v.alias!==alias)?.alias;
+ const other=neighbor&&await saveVenueCopy(db,owner,neighbor);
+ assert.equal((await submit(records[0],rev)).status,200);
+ assert.notEqual((await saveVenueCopy(db,owner,alias)).checksum,copy.checksum);
+ await restoreVenueCopy(db,owner,alias,rev+1,copy);
+ assert.equal((await saveVenueCopy(db,owner,alias)).data,copy.data);
+ if(neighbor)assert.equal((await saveVenueCopy(db,owner,neighbor)).data,other.data);
+ const url=lobby('horizonte');
+ const check=url+'?version='+version(await box.get(url)),before=box.bodies();
+ const filled=await sample(()=>box.get(check,204),30);
+ assert.equal(box.bodies(),before);
+ return {requiredBytes,required:slots.length,fit:s.attendance.length,wholeDays:days,
+  insertMs,restoredReports:JSON.parse(copy.data).reports.length,filled};
+ }finally{box.db.close()}
 }
 
 const lobby=alias=>'/cartelera/'+alias+'/lobby/';
@@ -131,7 +139,7 @@ async function audience(box,state,count){
   network:await sample(()=>get(agenda),count),
   networkUnchanged:await sample(()=>get(agenda+'?version='+network.version,204),count)
  };
- const before=box.reads(),burst=[];
+ const before=box.reads(),docs=box.bodies(),burst=[];
  for(let i=0;i<5;i++){
   const start=now();
   await Promise.all([...checks,...checks].map(path=>get(path,204)));
@@ -139,9 +147,10 @@ async function audience(box,state,count){
  }
  const reads=box.reads()-before;
  assert.equal(reads,n*10);
+ assert.equal(box.bodies(),docs);
  const polls=n*86400;
- return {...metrics,burst:{...stats(burst),clients:n*2,readsPerBurst:reads/5},
-  projectedMonth:{polls,fullResponseBytes:sum*180,documentBytesRead:size(state)*polls}};
+ return {...metrics,burst:{...stats(burst),clients:n*2,versionQueries:reads/5,bodyQueries:(box.bodies()-docs)/5},
+  projectedMonth:{polls,fullResponseBytes:sum*180,unchangedBodyQueries:0}};
 }
 
 async function editing(box,state,count){
@@ -170,15 +179,18 @@ async function editing(box,state,count){
  const results=await Promise.all(edits.map(({alias},i)=>write(alias,i%state.sites.length,count+1,40+i%2)));
  const winner=results.findIndex(x=>x.status===200);
  assert.ok(winner>=0);
- results.forEach((r,i)=>assert.equal(r.status,i===winner?200:409));
+ const n=state.sites.length;
+ const conflicts=results.filter(r=>r.status===409).length;
+ assert.equal(conflicts,n===1?1:0);
+ assert.equal(results.filter(r=>r.status===200).length,n);
  const stored=await box.current();
- assert.equal(stored.rev,count+2);
- const shows=JSON.parse(stored.payload).shows;
+ assert.equal(stored.rev,count+1+n);
+ const shows=stored.s.shows;
  state.sites.forEach((_,i)=>{
-  assert.equal(shows[i*2].price,i===winner%state.sites.length?40+winner%2:i===0?30+count%2:0);
+  assert.equal(shows[i*2].price,40+(n===1?winner:i)%2);
   assert.deepEqual(shows[i*2+1],state.shows[i*2+1]);
  });
- return {writeThenRead:stats(times),sameRevision:results.length,conflicts:results.length-1};
+ return {writeThenRead:stats(times),sameRevision:results.length,conflicts};
 }
 
 // Separate control. This store manages screenings, not attendance.
@@ -227,17 +239,15 @@ function relational(n){
 
 export async function measure(n,count=30){
  const today=localDay('America/Mexico_City',new Date());
- const state=schedule(n,today),box=await sandbox();
- await box.seed(state);
- const views=await audience(box,state,count);
- const edits=await editing(box,state,count);
- const reports=await attendance(box,state,today);
- const url=lobby('horizonte');
- const check=url+'?version='+version(await box.get(url));
- const filled=await sample(()=>box.get(check,204),count);
- const result={sites:n,baseBytes:size(state),views,edits,reports,filled,control:relational(n)};
- if(n===2)result.sixMonths=await attendance(box,schedule(n,today,180),today,180);
- return result;
+ const state=schedule(n,today),box=await sandbox(state);
+ try{
+  const views=await audience(box,state,count);
+  const edits=await editing(box,state,count);
+  const reports=await attendance(state,today);
+  const result={sites:n,baseBytes:size(state),views,edits,reports,control:relational(n)};
+  if(n===2)result.sixMonths=await attendance(schedule(n,today,180),today,180);
+  return result;
+ }finally{box.db.close()}
 }
 
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
