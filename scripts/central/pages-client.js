@@ -74,7 +74,11 @@
     status.textContent='';return;
    }
    if([401,403,404].includes(result.status)){
-    dispose();document.body.textContent='Esta cartelera ya no está disponible.';clearInterval(poll);return;
+    dispose();
+    const links=document.querySelector('.lab-return');
+    document.body.textContent='Esta cartelera ya no está disponible.';
+    if(links&&result.status===404)document.body.prepend(links);
+    clearInterval(poll);return;
    }
    if(result.status!==200)throw Error();
    hideProgram();

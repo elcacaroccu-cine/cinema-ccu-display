@@ -376,3 +376,71 @@ test('17.2 · el archivo conserva las asociaciones de cultura y una actividad nu
  const t=(await (await get('/red/cultura.json')).json()).readings[0];
  assert.equal(t.cycle,'Miradas de agua');assert.equal(t.place,entry.place);assert.equal(t.signup,entry.signup);
 });
+
+test('NAV-01 · Inicio y Volver en administración, seis catálogos y edición',async()=>{
+ const {get}=fixture();
+ const routes=['agenda','offers','licenses','culture','venues','rooms','observatorio','catalog',
+  ...['films','cycles','clubs','people','tariffs','distributors'].map(k=>'catalog&tipo='+k),
+  'venues&editar=nueva','agenda&editar=valle-rio','catalog&tipo=films&editar=rio','observatorio&muestra=1'];
+ for(const tab of routes){
+  const r=await get('/?sede=valle&vista='+tab),page=await r.text();
+  assert.equal(r.status,200,tab);
+  assert.match(page,/id="lab-home" href="\/\?sede=valle&amp;perfil=central&amp;vista=agenda"/,tab);
+  assert.match(page,/id="lab-back" href="\/\?/,tab);
+  assert.equal(page.match(/src="\/volver.js"/g)?.length,1,tab);
+ }
+});
+test('NAV-01 · vistas de consulta y perfil de sede con regreso por enlace directo',async()=>{
+ const {get}=fixture();
+ for(const path of ['/?sede=valle&perfil=sede&vista=offers','/red/','/cartelera/valle/','/cartelera/valle/lobby/?fecha='+today]){
+  const page=await (await get(path)).text();
+  assert.equal(page.match(/id="lab-back"/g)?.length,1,path);
+  assert.equal(page.match(/id="lab-home"/g)?.length,1,path);
+  if(path.includes('perfil=sede'))assert.match(page,/sede=valle&amp;perfil=sede&amp;vista=agenda/);
+  if(path.includes('lobby'))assert.ok(page.includes('id="lab-back" href="/cartelera/valle/?fecha='+today+'"'));
+  for(const href of page.matchAll(/id="lab-(?:back|home)" href="([^"]+)"/g)){
+   assert.equal((await get(href[1].replaceAll('&amp;','&'))).status,200,href[1]);
+  }
+ }
+});
+test('NAV-01 · destinos locales, recursos protegidos y recuperación de errores',async()=>{
+ const {get}=fixture();
+ for(const path of ['/volver.js','/volver.css']){
+  assert.equal((await get(path,'')).status,401);assert.equal((await get(path)).status,200);
+ }
+ const html=async p=>(await get(p)).text();
+ assert.match(await html('/?sede=valle&vista=rooms'),/id="lab-back" href="\/\?sede=valle&amp;perfil=central&amp;vista=venues"/);
+ assert.match(await html('/?vista=catalog&tipo=films&editar=rio'),/id="lab-back" href="\/\?vista=catalog&amp;tipo=films"/);
+ assert.doesNotMatch(await html('/red/?return=https://example.invalid'),/example.invalid/);
+ assert.doesNotMatch(await html('/red/agenda.json'),/lab-home|lab-back/);
+ const r=await worker.fetch(new Request(origin+'/cartelera/otra/',{headers:{accept:'text/html','oai-authenticated-user-id':'a'}}),{DB:localD1()});
+ assert.equal(r.status,404);assert.match(await r.text(),/id="lab-home"/);
+});
+test('NAV-01 · dos regresos desde el lobby mantienen el perfil local sin depender de la API Navigation',async()=>{
+ const {runInNewContext}=await import('node:vm');
+ const {get}=fixture(),script=await (await get('/volver.js')).text();
+ const store=new Map(),sessionStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ const start='/?sede=valle&perfil=sede&vista=agenda',lobby='/cartelera/valle/lobby/',venue='/cartelera/valle/';
+ async function open(path,storage=sessionStorage){
+  const html=await (await get(path)).text();
+  const link=href=>({href,hasAttribute:()=>false,getAttribute:()=>href});
+  const elements=Object.fromEntries([...html.matchAll(/id="(lab-back|lab-home)" href="([^"]+)"/g)].map(m=>[m[1],link(m[2].replaceAll('&amp;','&'))]));
+  const handlers={},on=(name,callback)=>handlers[name]=callback;
+  const document={getElementById:id=>elements[id],addEventListener:on};
+  const history={state:null,replaceState(value){this.state=value}};
+  runInNewContext(script,{document,history,window:{addEventListener:on},location:new URL(path,origin),sessionStorage:storage,URL,URLSearchParams});
+  return {home:elements['lab-home'].href,back:elements['lab-back'].href,
+   follow:dest=>handlers.click({target:{closest:()=>elements[dest]||link(dest)},button:0})};
+ }
+ const first=await open(start);
+ first.follow(lobby);
+ const second=await open(lobby);
+ assert.equal(second.home,start);second.follow(venue);
+ const third=await open(venue);
+ assert.equal(third.back,lobby);third.follow('lab-back');
+ const fourth=await open(lobby);
+ assert.equal(fourth.home,start);assert.equal(fourth.back,start);
+ fourth.follow('https://example.invalid/');
+ assert.equal(store.size,0);
+ assert.equal((await open(lobby,null)).back,venue);
+});
