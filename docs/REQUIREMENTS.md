@@ -320,3 +320,5 @@ Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos s
 - ESC-04. Particionar por titular y sede. Conservar los informes por función, migrar una sola vez, comprobar la identidad histórica y recuperar una sede sin sustituir sus vecinas.
 - ESC-05. Admitir ediciones simultáneas independientes, bloquear revisiones obsoletas del mismo ámbito y validar los permisos por identidad en el servidor en lectura y escritura.
 - ESC-06. Resolver las consultas sin cambios mediante una versión que respete la sede, la fecha y el contenido vigente. Preservar las mediciones originales de 18.
+
+**Resultado 18.1.** ESC-04–06 comprobados en aislamiento. Los seis casos de volumen admitieron todos los informes. Las ediciones de sedes distintas se guardaron sin conflictos en las pruebas. La recuperación selectiva preservó las sedes vecinas. Sin validación en el proveedor ni altas de personas reales. [Alcance y reversión](ISOLATION.md).

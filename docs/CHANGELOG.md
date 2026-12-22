@@ -199,3 +199,7 @@ Sites confirmó la publicación privada v5. Se añadieron **Volver** e **Inicio*
 
 - Sin publicación. Cinco escalas locales, historial de dos sedes a 180 días, tráfico estimado, edición simultánea y restauración selectiva de programación. Se añade un ensayo reproducible con cinco pruebas de caracterización y dos juegos de resultados.
 - [Decisión](SCALABILITY.md). La revisión compartida y el máximo de 400 000 bytes requieren atención antes de ensayar con operadores reales. El piloto sigue pendiente. Sin cambios de código desplegable, dependencias, permisos o datos.
+
+## 22 de diciembre de 2026 · 18.1 · Aislamiento en la candidata
+
+Se separaron las sedes y los informes, se acotaron los conflictos de edición y se añadió el control de operadores por configuración del servidor. Las consultas de pantallas sin cambios comprueban versiones antes de cargar la programación. Se ensayaron la importación anterior, la restauración selectiva y la concurrencia. La copia anterior se conserva. [Alcance y pruebas](ISOLATION.md). No se publicó ni se modificó ningún acceso alojado.

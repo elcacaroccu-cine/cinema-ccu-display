@@ -653,3 +653,21 @@ Primera pasada exploratoria en Node 24 con 1, 10, 25 y 50 sedes. Después se agr
 Las pruebas automatizadas caracterizan la v5. Que pasen incluye detectar sus límites. La aceptación de un mes falló para 10, 25 y 50 sedes. A dos sedes dejaron de caber las capturas del día 148. Con una revisión común solo se aceptó una de las escrituras simultáneas. No se ejecutó carga remota, medición de gastos, prueba física, migración ni restauración de D1/R2. Node 22 emitió avisos de SQLite y agente de proxy experimentales. [Métricas y decisiones](SCALABILITY.md).
 
 Control documental mediante `git diff --check`, 21 filas consecutivas de la agenda 00–20, verificación de enlaces del informe, huella del Worker y comparación de resultados estructurales de los JSON. Para revertir, cerrar el borrador sin fusionar o revertir los commits de la entrega del más reciente al más antiguo en una rama nueva. Los ensayos locales se descartan al salir del proceso.
+
+## 18.1 · 22 de diciembre de 2026 · Aislamiento de sedes
+
+Base #28 en 2899165, plan e44de6c y corrección 39243a2 en `feat/18-1-aislamiento-sedes`. Incluye el cierre documental de 17.2 del #29. Linux x64, SQLite 3.54.1 en memoria, identidades ficticias y solicitudes internas al Worker. Sin despliegue.
+
+| Ejecución | Resultado |
+| --- | --- |
+| `node --test --test-reporter=tap tests/{laboratory,scalability}.test.mjs` antes de intervenir | 33/33 en Node 24.24.0, 3,123 s |
+| `node --test --test-reporter=tap tests/laboratory.test.mjs` durante la integración | Se detectaron la declaración repetida de readLab y una fecha local sin inicializar. Tras conectarlas, 22/28. Se corrigieron el alcance de la captura, la detección de conflictos antes de validar, el rechazo de permisos de otra sede y la preparación del registro antiguo. Después 28/28. |
+| `node --test --test-reporter=tap tests/{isolation,laboratory}.test.mjs` | 37/37 en Node 24. Las siete comprobaciones nuevas iniciales pasaron. Se añadieron la fecha original de la muestra y un fallo simulado al insertar el informe. El lote revirtió también la revisión. |
+| `node --test --test-reporter=tap tests/*.test.mjs` | Node 22.24.0, 278/278 en 31,904 s. Node 24.24.0, 278/278 en 26,562 s. Cero fallos y cero omitidas. Node 22 avisó del carácter experimental de SQLite y el agente de proxy. |
+| `node scripts/lab/scale.mjs` por runtime | El primer borrador tenía un salto de línea mal escapado. Tras corregirlo, la pasada exploratoria y las dos ejecuciones finales completaron las cinco escalas y el caso de 180 días. [Resultados y límites](ISOLATION.md). |
+| `node scripts/lab/build.mjs <archivo.mjs>`, `cmp` y `sha256sum` | Ambos motores generaron 169 696 bytes frente a 160 338 de v5. SHA-256 `5432ca0acc32d39f4680d45e2b290f8263060f934aa9cfba4ce40c838f6a4403`. El paquete de ensayo en directorio temporal pasó `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` con los scripts de la copia Sites. Se cotejó el contenido empaquetado. |
+| Comparación local de respuestas con la v5 | Se importaron ambos Workers con bases de datos independientes y el mismo usuario ficticio. Se compararon los cuerpos de 17 GET tras eliminar solo las versiones variables de 64 caracteres. Coincidieron la portada, sedes y alta, salas, catálogos, distribución, derechos, cultura, observatorio, muestra y CSV, perfil de Del Valle, red, cartelera y lobby de Del Valle y ambos JSON de red. |
+
+La suite de escala envía 12 000 altas de asistencia por ejecución entre los seis casos, además de las correcciones de recuperación. Se comprobó que las consultas 204 no seleccionan los documentos, que los errores de permisos no conceden acceso a otra sede y que un informe duplicado revierte la importación completa. El control relacional de programación sigue ejecutándose aparte. La preparación de v5 ahora crea su fila antigua antes de arrancar el Worker para ejercitar la conversión real en memoria.
+
+No se efectuaron pruebas en D1 alojado, R2, dispositivos, navegador de la candidata, lectores de pantalla ni sesiones de usuarios reales. Tampoco se ejecutó una migración remota. Los cambios de visibilidad de enlaces se comprobaron en el HTML del perfil asignado. Reversión, restricciones y posibles regresiones de rendimiento en [ISOLATION.md](ISOLATION.md).

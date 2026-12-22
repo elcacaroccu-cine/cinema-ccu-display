@@ -215,3 +215,5 @@ Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites.
 ### 18.1 · Correcciones previas al piloto
 
 [Plan de aislamiento](ISOLATION.md). Verificar independencia de programación, permisos y asistencia, recuperación por sede y consultas de versión ligeras en aislamiento. Las etapas 19 y 20 siguen pendientes.
+
+**Resultado 18.1.** Pruebas locales de una a 50 sedes y de recuperación por sede completadas. [Evidencia y condiciones](ISOLATION.md). Pendientes la validación de D1, las identidades en el alojamiento y los dispositivos autorizados. Laboratorio privado v5 y cartelera pública sin cambios. Sin inicio del piloto.
