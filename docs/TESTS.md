@@ -617,3 +617,21 @@ Rama `fix/17-2-navegacion-laboratorio` sobre el PR #26 en baea901. GitHub 6ca7c5
 - `node scripts/lab/build.mjs <salida>`, `cmp` y `sha256sum`. Ambos motores generaron el mismo Worker de 160 338 bytes. El archivo probado en Chrome y el extraído del paquete tras `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` coincidieron, SHA-256 `d317d2d2c9fa7ff145cda2d3fedf094990b318d2ed1e8ebdd16e6590c9284722`.
 - Sites confirmó éxito en el laboratorio privado v5 y la correspondencia del despliegue con la fuente `7a7e5778ed06f1a9aab4b965983aa4b0247a7da5`. Un titular, cero visitantes externos. No se hizo una sesión de navegación en la URL alojada, ni pruebas físicas de TV, iOS, Android o lector de pantalla. No se escribieron datos de prueba en el alojamiento.
 - Reversión. Usar un commit inverso de f9b6cfc en una rama independiente. Con autorización específica, restaurar la versión privada 4, comprobar la audiencia y volver a probar la cartelera y la red. No hay migración ni se requiere borrar datos. La reversión no se ejecutó.
+
+## 2026-12-22 · Etapa 18 · Escalabilidad local
+
+Rama `test/etapa-18-escalabilidad-2026-12-22` sobre `737897e` del PR #27. Plan `0761c74` y pruebas `86aa6da`. Linux x64, SQLite 3.54.1 en memoria. El ensayo importa el Worker y añade exportaciones de funciones para preparar el escenario. Usa Request/Response dentro del proceso, un origen .invalid y el adaptador de prueba. El Worker compilado sin las exportaciones coincide por bytes con la copia de Sites privada v5, SHA-256 `d317d2d2c9fa7ff145cda2d3fedf094990b318d2ed1e8ebdd16e6590c9284722`.
+
+| Comando ejecutado desde la raíz | Node 22.24.0 | Node 24.24.0 |
+| --- | --- | --- |
+| `node --test --test-reporter=tap tests/{central,laboratory}.test.mjs` antes del código | Sin pasada separada | 44/44, 665 ms |
+| `node --test --test-reporter=tap tests/scalability.test.mjs` | Incluida en la regresión | 5/5, 3 244 ms |
+| `node scripts/lab/scale.mjs` | [5 escalas](evidence/scale-v22.json) | [5 escalas](evidence/scale-v24.json) |
+| `node --test --test-reporter=tap tests/*.test.mjs` | 269/269, 4 836 ms | 269/269, 5 666 ms |
+| `node scripts/lab/build.mjs <ruta-temporal.mjs>` y `cmp` contra la compilación de partida | Idéntico | Idéntico |
+
+Primera pasada exploratoria en Node 24 con 1, 10, 25 y 50 sedes. Después se agregó el caso de dos y su horizonte de 180 días. En cada runtime, red y lobby devolvieron los horarios esperados y 204 sin cambios. Se verificó el precio tras cada edición, la invalidación por revisión, la respuesta 413 sin alteración del último estado y la recuperación de una sede en el prototipo relacional. El comando de escala emite JSON por salida estándar. Los identificadores aleatorios tienen longitud fija. Los tiempos y páginas de SQLite pueden variar.
+
+Las pruebas automatizadas caracterizan la v5. Que pasen incluye detectar sus límites. La aceptación de un mes falló para 10, 25 y 50 sedes. A dos sedes dejaron de caber las capturas del día 148. Con una revisión común solo se aceptó una de las escrituras simultáneas. No se ejecutó carga remota, medición de gastos, prueba física, migración ni restauración de D1/R2. Node 22 emitió avisos de SQLite y agente de proxy experimentales. [Métricas y decisiones](SCALABILITY.md).
+
+Control documental mediante `git diff --check`, 21 filas consecutivas de la agenda 00–20, verificación de enlaces del informe, huella del Worker y comparación de resultados estructurales de los JSON. Para revertir, cerrar el borrador sin fusionar o revertir los commits de la entrega del más reciente al más antiguo en una rama nueva. Los ensayos locales se descartan al salir del proceso.

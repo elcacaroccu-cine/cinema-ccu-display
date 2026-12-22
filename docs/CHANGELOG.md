@@ -192,3 +192,8 @@ Publicación privada v4 confirmada en Sites. Se agregaron seis catálogos, búsq
 ## 22 de diciembre de 2026 · Corrección NAV-01 de 17.2
 
 Sites confirmó la publicación privada v5. Se añadieron **Volver** e **Inicio** en la cabecera del laboratorio. El primer ensayo en Chrome detectó pérdida del perfil local al volver al lobby. Se corrigió y se añadió una prueba de regresión. Las plantillas de consulta usan la navegación nueva solo en el laboratorio. No se modificaron D1, permisos, datos institucionales, dependencias, workflows, main ni la cartelera pública. [Pruebas y reversión](TESTS.md).
+
+## 2026-12-22 · Etapa 18 · Capacidad y concurrencia
+
+- Sin publicación. Cinco escalas locales, historial de dos sedes a 180 días, tráfico estimado, edición simultánea y restauración selectiva de programación. Se añade un ensayo reproducible con cinco pruebas de caracterización y dos juegos de resultados.
+- [Decisión](SCALABILITY.md). La revisión compartida y el máximo de 400 000 bytes requieren atención antes de ensayar con operadores reales. El piloto sigue pendiente. Sin cambios de código desplegable, dependencias, permisos o datos.

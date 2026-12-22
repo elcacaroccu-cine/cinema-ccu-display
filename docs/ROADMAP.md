@@ -1,6 +1,6 @@
 # Hoja de ruta — Cinema CCU
 
-Fecha de corte: 2026-12-20, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
+Fecha de corte: 2026-12-22, America/Mexico_City. Responsable de aprobación: titular del proyecto. Protocolo: [AGENTS.md](../AGENTS.md).
 
 ## Macroetapas y puertas de salida
 
@@ -41,7 +41,7 @@ Agenda recuperada del historial «Viabilidad de expansión cinematográfica» de
 | 15 | Aplicación multisede — red de consulta | 3 Implementación | [Aplicación de consulta](NETWORK_APP.md) · En revisión local, sin publicar |
 | 16 | Cultura cinematográfica — contenidos | 3 Implementación | [Cultura cinematográfica](CULTURE.md) · En revisión local, sin publicar |
 | 17 | Observatorio de públicos — impacto | 2 Diseño / 3 Implementación | [Laboratorio privado v2](OBSERVATORY.md) |
-| 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | Pendiente |
+| 18 | Pruebas de escalabilidad — crecimiento | 3 Implementación / 4 Piloto | [Pruebas locales ejecutadas](SCALABILITY.md) · capacidad mensual insuficiente desde 10 sedes ensayadas |
 | 19 | Prueba piloto — validación | 4 Piloto | Pendiente |
 | 20 | Producción y documentación — liberación | 5 Expansión gradual | Pendiente; requiere autorización de publicación |
 
@@ -205,3 +205,5 @@ Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también 
 ### Etapa 18 · Pruebas de escalabilidad · 22 de diciembre de 2026
 
 Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites. Medir por separado el Worker de ensayo y el prototipo relacional. La hipótesis de 08 usa 1, 10 y 25 sedes. Se añade 50 como prueba de crecimiento, sin fijarlo como meta institucional. No enviar tráfico a servidores ni habilitar cuentas o un piloto. [Plan y reversión](SCALABILITY.md).
+
+**Resultado 18.** Incluido también el caso de dos sedes. Un mes de informes cabe en esa escala, con conflicto entre sedes si se parte de la misma revisión. En 180 días se alcanza el límite. Pruebas concluidas, crecimiento sin validar para uso real. Antes del piloto se necesita separar asistencia, revisión y permisos por sede y validar la recuperación de informes. Se mantiene la versión privada 5. Etapa 19 pendiente.
