@@ -177,13 +177,19 @@
   }catch{if(pending===request)unavailable()}
   finally{clearTimeout(timeout);if(pending===request)pending=null}
  }
- function bookmark(){
+ function bookmark(record=true){
   if(sample)return;
   const hash=new URLSearchParams({dia:when});
   if(alias)hash.set('sede',alias);
-  history.replaceState(null,'','#'+hash);
+  const target='#'+hash;
+  if(document.getElementById('lab-back')&&record&&location.hash!==target){
+   const labFrom=location.pathname+location.search+location.hash;
+   const labTrail=[...(history.state?.labTrail||[]),labFrom].slice(-20);
+   history.pushState({...history.state,labTrail},'',target);
+   window.dispatchEvent(new Event('ccu-return'));
+  }else history.replaceState(history.state,'',target);
  }
- function selectDay(value){
+ function selectDay(value,record=true){
   when=value;
   const culture=when==='cultura';
   if(!culture)lastDay=when;
@@ -196,15 +202,15 @@
   document.title=document.querySelector('h1').firstChild.textContent+' · Cinema CCU';
   if(date)date.value=when.length===10?when:'';
   for(const b of days)b.setAttribute('aria-pressed',String(b.dataset.day===when));
-  bookmark();
+  bookmark(record);
   load(true);
  }
  function open(){
   const hash=new URLSearchParams(location.hash.slice(1));
   const day=hash.get('dia')||'0',key=hash.get('sede')||'';
   alias=/^[a-z0-9-]{1,50}$/.test(key)?key:'';
-  if((!sample&&day==='cultura')||sample?.culture)return selectDay('cultura');
-  selectDay(/^[012]$/.test(day)||(!sample&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(day))?day:'0');
+  if((!sample&&day==='cultura')||sample?.culture)return selectDay('cultura',false);
+  selectDay(/^[012]$/.test(day)||(!sample&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(day))?day:'0',false);
  }
  toggle.onclick=()=>{selectDay(when==='cultura'?lastDay:'cultura');(when==='cultura'?search:query).focus()};
  destination.onchange=()=>{alias=destination.value;bookmark();render()};

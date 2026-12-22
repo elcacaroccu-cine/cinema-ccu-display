@@ -57,3 +57,9 @@ Para revertir, usar un commit inverso en otra rama. Si se autoriza retirar el ca
 ### Versión 4 · Catálogos
 
 Entrar en **Coordinación → Catálogos** para registrar películas, ciclos, cineclubes, distribuidores, responsables ficticios y tarifas. En **Sedes → Salas** se puede añadir, renombrar y suspender salas. Para reutilizar una película entre sedes, pulsar **Distribuir** en su ficha, seleccionar un ciclo y marcar los destinos. Consultar la [guía de registro, programación y captura](CATALOGS.md). El laboratorio solo permite ensayos con la cuenta titular.
+
+### Versión 5 · Volver e Inicio
+
+En la cabecera, **Inicio** abre la cartelera del panel de trabajo. Si entraste desde un perfil de sede, conserva esa sede y el perfil. **Volver** permite desandar las vistas internas recientes en la misma pestaña, incluidos los cambios de día y el paso a Cultura en la red. Guarda tus cambios antes de salir de un formulario.
+
+Al entrar al lobby mediante un enlace directo, **Volver** abre la cartelera de esa sede y conserva la fecha solicitada. Desde Salas permite regresar a Sedes. Al abrir la red directamente, Inicio usa la sede inicial del laboratorio. Si el navegador no permite recordar la ruta, los controles conservan un enlace interno de respaldo.

@@ -36,6 +36,7 @@ async function handleLab(req,env){
  const resource=path==='/cartelera/ccu.png'?'/red/ccu.png':path;
  if(Object.hasOwn(assets,resource)){
   const [body,type]=assets[resource];
+  if(resource==='/red/')return sendLab(labPage(body,u));
   return sendLab(type==='image/png'?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):body,type);
  }
  const match=path.match(/^\/cartelera\/([a-z0-9-]{1,50})\/(lobby\/)?$/);
@@ -76,7 +77,7 @@ async function handleLab(req,env){
   return jsonLab({url:'/?'+dest});
  }
  if(observing&&q.get('csv')==='1')return obsCsv(obsView(s,q,today,obsClock(now)));
- if(path==='/')return sendLab(adminLab(s,rev,today,q,obsClock(now)));
+ if(path==='/')return sendLab(labPage(adminLab(s,rev,today,q,obsClock(now)),u,q.get('sede')));
  const selected=q.get('fecha')??today;
  requireLab(screeningDate(selected)&&selected>='1900-01-01'&&selected<='2199-12-31','Fecha no válida.');
  const lobby=!!match?.[2];
@@ -84,12 +85,16 @@ async function handleLab(req,env){
   audienceLab(s,today,path==='/red/cultura.json'?'cultura':q.get('dia')??'0');
  const version=await digestLab(JSON.stringify([lobby,model]));
  if(q.get('version')===version)return sendLab(null,'text/plain',204);
- return match?sendLab(documentFor(model,lobby,version,true)):jsonLab({...model,version});
+ return match?sendLab(labPage(documentFor(model,lobby,version,true),u,venue.alias)):jsonLab({...model,version});
 }
 export default {async fetch(req,env){
  try{return await handleLab(req,env)}catch(error){
   const status=Number.isInteger(error.status)?error.status:500;
   const msg=status===500?'No se pudo cargar el laboratorio. Vuelve a intentarlo.':error.message;
+  if(req.method==='GET'&&status!==401&&req.headers.get('accept')?.includes('text/html')){
+   const html='<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinema CCU</title><link rel="stylesheet" href="/lab.css"></head><body><header><b>Cinema CCU</b></header><main><h1>'+esc(msg)+'</h1></main></body></html>';
+   return sendLab(labPage(html,new URL('/',req.url)),'text/html',status);
+  }
   return req.method==='POST'?jsonLab({error:msg},status):sendLab(msg,'text/plain',status);
  }
 }};

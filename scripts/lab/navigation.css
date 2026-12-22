@@ -1,0 +1,6 @@
+.lab-return{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lab-return a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:7px;min-height:44px;padding:8px 14px;border:1px solid #aba99f;border-radius:8px;color:#262822;background:#fffefa;text-decoration:none;font:700 15px/1.2 Arial,sans-serif}
+.lab-return a:hover{color:#9c1526;border-color:currentColor}
+.lab-return a:focus-visible{outline:3px solid #177bb4;outline-offset:2px}
+.lab-return svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+@media(max-width:650px){.lab-return a{padding:8px 12px}.lab-return{gap:8px}}

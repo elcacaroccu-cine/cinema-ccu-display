@@ -8,6 +8,8 @@ const file=p=>read(new URL(p,import.meta.url),'utf8');
 const manifest=JSON.parse(file('../../dist/app/manifest.webmanifest'));
 Object.assign(manifest,{name:'Cinema CCU · Red de ensayo',short_name:'CCU Ensayo',description:'Consulta privada con datos ficticios.'});
 const assets={
+ '/volver.css':[file('navigation.css'),'text/css'],
+ '/volver.js':[file('navigation.js'),'text/javascript'],
  '/lab.css':[file('lab.css')+'\n'+file('observatory.css')+'\n'+file('catalog.css'),'text/css'],
  '/lab.js':[file('client.js'),'text/javascript'],
  '/cartelera/estilo.css':[pageCss,'text/css'],
@@ -31,7 +33,7 @@ const code=[
  file('../../dist/scripts/util.js').split('\n').filter(x=>/^export const (money|esc|pretty)=/.test(x)).join('\n'),
  file('../../dist/scripts/screenings.js'),part('export const nextDay','export function pageLinks'),
  part('function cardMarkup').replace('Ensayo local','Laboratorio privado'),
- file('../../dist/scripts/event-youtube.js'),file('catalogs.js'),file('program.js'),file('model.js'),file('observatory.js'),file('observatory-view.js'),file('catalog-view.js'),file('admin.js'),file('worker.js')
+ file('../../dist/scripts/event-youtube.js'),file('catalogs.js'),file('program.js'),file('model.js'),file('observatory.js'),file('observatory-view.js'),file('catalog-view.js'),file('admin.js'),file('return.js'),file('worker.js')
 ].join('\n').replace(/^export (?=(?:function|const) )/gm,'');
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href&&process.argv[2])writeFileSync(process.argv[2],code);
 export default code;
