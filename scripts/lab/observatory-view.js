@@ -1,4 +1,4 @@
-function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
+function obsPanel(s,rev,today,q,minute,{link,field,select,hidden},assigned){
  const sample=!!s.sampleEnd;
  const {start,end,scope,film,cycle,room,rows,selected,names,central,site,totals:t}=obsView(s,q,today,minute);
  const profile={sede:site,perfil:central?'central':'sede',vista:'observatorio'};
@@ -62,7 +62,7 @@ function obsPanel(s,rev,today,q,minute,{link,field,select,hidden}){
  const paging=pages>1?`<div class="bar">${page>1?link(url({pagina:page-1})+'#detalle','← Anterior'):''} Página ${page} de ${pages} ${page<pages?link(url({pagina:page+1})+'#detalle','Siguiente →'):''}</div>`:'';
  return `<div class="obs"><div class="obsNote"><div><b>${sample?'Muestra independiente · Datos ficticios':'Funciones del laboratorio privado'}</b>
  <p>${sample?'Puedes practicar aquí sin cambiar la programación ni sus reportes.':'Solo aparecen funciones cuyo horario de término ya pasó en Puebla.'}</p></div>
- ${central||sample||['horizonte','valle'].includes(site)?link(fresh(!sample),sample?'Volver a mis funciones':'Probar con datos de muestra','outline'):''}</div>
+ ${assigned?'':central||sample||['horizonte','valle'].includes(site)?link(fresh(!sample),sample?'Volver a mis funciones':'Probar con datos de muestra','outline'):''}</div>
  ${filters}${stats}
  <p class="obsHelp">Se cuentan visitas, no personas únicas. La ocupación usa el aforo de las funciones realizadas. Las cancelaciones cuentan para la cobertura.</p>
  <div class="comparisons">${central&&scope==='all'?comparison('alias','Por sede'):comparison('cycle','Por ciclo')}${comparison('film','Por película')}</div>

@@ -58,6 +58,7 @@ function obsSave(s,p,today,minute){
  const records=s.attendance??=[];
  const index=records.findIndex(r=>obsKey(r)===obsKey(row));
  if(index<0)records.push(record);else records[index]=record;
+ return record;
 }
 function obsExample(today){
  const first=nextDay(today,-7),last=nextDay(today,-1);
@@ -78,14 +79,18 @@ function obsTotals(rows){
  return {held:held.length,pending,cancelled:rows.length-pending-held.length,count,free,capacity,
   paid:count-free,occupancy:capacity?100*count/capacity:null,coverage:rows.length?100*(rows.length-pending)/rows.length:null};
 }
+function obsPeriod(q,today,sampleEnd){
+ const end=q.get('hasta')||sampleEnd||today,start=q.get('desde')||nextDay(end,-6);
+ period(start,end);
+ requireLab(Date.parse(end)-Date.parse(start)<=365*86400000&&end<=today,'Elige hasta 366 días y termina el periodo a más tardar hoy.');
+ return {start,end};
+}
 function obsView(s,q,today,minute){
  const site=q.get('sede')||'horizonte',central=q.get('perfil')!=='sede';
  requireLab(s.sites.some(x=>x.alias===site));
  const scope=q.get('scope')||(central?'all':site);
  requireLab((scope==='all'&&central)||(s.sites.some(v=>v.alias===scope)&&(central||scope===site)),'Filtro de sede no permitido.',403);
- const end=q.get('hasta')||s.sampleEnd||today,start=q.get('desde')||nextDay(end,-6);
- period(start,end);
- requireLab(Date.parse(end)-Date.parse(start)<=365*86400000&&end<=today,'Elige hasta 366 días y termina el periodo a más tardar hoy.');
+ const {start,end}=obsPeriod(q,today,s.sampleEnd);
  const rows=obsRows(s,scope==='all'?'':scope,start,end,today,minute);
  const film=q.get('obra')||'',cycle=q.get('ciclo')||'',room=q.get('sala')||'';
  const selected=rows.filter(x=>(!film||film===x.film)&&(!cycle||cycle===x.cycle)&&(!room||room===x.room));

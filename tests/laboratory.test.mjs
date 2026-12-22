@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import code from '../scripts/lab/build.mjs';
-import {localD1} from '../scripts/lab/fixture.mjs';
+import {localD1,seedLegacy} from '../scripts/lab/fixture.mjs';
 import {nextDay,localDay} from '../scripts/central/pages.mjs';
-const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {default:worker,initial:legacy,digestLab}=await import('data:text/javascript;base64,'+Buffer.from(code+'\nexport {initial,digestLab};').toString('base64'));
 const origin='https://ensayo.invalid',today=localDay('America/Mexico_City',new Date());
 const baseline={op:'show',id:'horizonte-rio',grant:'horizonte-rio',price:30,start:today,end:nextDay(today,14),times:'19:30,17:15'};
 function fixture(){
@@ -141,13 +141,11 @@ test('OBS · corrección, revisión obsoleta, cancelación y aislamiento por tit
 test('OBS · compatibilidad con la agenda previa, conservación histórica y salida segura',async()=>{
  const early=nextDay(today,-2);
  const lab=localD1(),call=async(path,fields)=>worker.fetch(new Request(origin+path,{headers:{'oai-authenticated-user-id':'a',Origin:origin,'X-CCU':'ensayo'},...fields&&{method:'POST',body:new URLSearchParams(fields)}}),{DB:lab});
- await call('/');
- const state=await lab.prepare('SELECT owner,payload FROM lab_v1').first();
- const s=JSON.parse(state.payload);
+ const s=legacy(today);
  assert.ok(!s.attendance);
  const slot=s.shows[0];slot.start=early;s.grants[0].start=early;
  s.films[0].title='=SUM(1,2) "prueba"';s.sites[0].name=' +nombre';
- await lab.prepare('UPDATE lab_v1 SET payload=? WHERE owner=?').bind(JSON.stringify(s),state.owner).run();
+ await seedLegacy(lab,await digestLab('a'),s);
  const capture={...countRow,alias:'horizonte',id:'horizonte|Sala 1|'+early+'|17:00',role:'horizonte',rev:1};
  const query=obs+'&perfil=sede&sede=horizonte';
  assert.equal((await call('/guardar'+query,capture)).status,200);

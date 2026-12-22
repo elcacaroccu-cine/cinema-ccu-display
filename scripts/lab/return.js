@@ -1,7 +1,7 @@
 // These controls belong to the private rehearsal, never the public player.
-function labPage(html,url,alias){
+function labPage(html,url,alias,assigned){
  const {pathname,searchParams:q}=url;
- const profile=pathname==='/'&&q.get('perfil')==='sede'?'sede':'central';
+ const profile=(assigned||(pathname==='/'&&q.get('perfil')==='sede'))?'sede':'central';
  const base='/?sede='+encodeURIComponent(alias||'horizonte')+'&perfil='+profile+'&vista=';
  const home=base+'agenda';
  let previous=home;
