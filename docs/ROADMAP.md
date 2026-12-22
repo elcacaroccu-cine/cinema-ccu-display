@@ -21,6 +21,8 @@ Finalizar una etapa no autoriza la siguiente. No se promete calendario ni coste 
 
 Agenda recuperada del historial «Viabilidad de expansión cinematográfica» del 11 de diciembre de 2026. Se conservan secuencia, temas y objetivos; la columna de macroetapa es una correspondencia de planificación, no una renumeración. Las etapas transversales pueden apoyar varias macroetapas.
 
+La fila 17 conserva el hito del Observatorio en la v2. La revisión 17.2 quedó verificada en el [laboratorio privado v5](LABORATORY.md).
+
 | Etapa original | Tema / objetivo conservado | Macroetapa relacionada | Estado |
 | --- | --- | --- | --- |
 | 00 | Protocolo permanente de desarrollo | 0 Gobierno | Entregada: PR #1, `6c86790`; sin fusionar |
@@ -197,6 +199,8 @@ Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md
 **Entrega 17.2 · 21 de diciembre de 2026.** Publicada únicamente la versión 4 del laboratorio privado. Incluye seis catálogos, gestión de salas, distribución por destinos, excepciones de calendario e historial separado por función. [Alcance real](CATALOGS.md) y [resultados](TESTS.md). Se conservan los límites de acceso y los pendientes institucionales. Sin iniciar la etapa 18.
 
 ### 17.2 · Revisión de navegación · 21 de diciembre de 2026
+
+**Cierre de 17.2 · 22 de diciembre.** Navegación verificada en la v5 alojada desde Chrome, incluidas las vistas del perfil de sede y la red. [Evidencias](TESTS.md). Solo documentación sobre el PR #27. El alcance se limita al laboratorio privado.
 
 Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también en páginas abiertas por enlace directo. La versión privada 4 carece de controles uniformes entre administración, red, cartelera de sede y lobby. El cambio de día y Cultura sustituye el historial de la red. La fuente v4 y el Worker generado coinciden byte a byte. Sin avanzar a 18. Publicar únicamente con autorización para esta corrección.
 
