@@ -195,3 +195,7 @@ Contrastar lo visible con los formularios, guardado y retiro disponibles en las 
 Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md) en el laboratorio privado. Priorizar la identidad de la función, el registro de películas, ciclos, directorio, derechos, precios y excepciones. Conservar la agenda 00–20 sin iniciar 18. [Alcance y reversión](CATALOGS.md).
 
 **Entrega 17.2 · 21 de diciembre de 2026.** Publicada únicamente la versión 4 del laboratorio privado. Incluye seis catálogos, gestión de salas, distribución por destinos, excepciones de calendario e historial separado por función. [Alcance real](CATALOGS.md) y [resultados](TESTS.md). Se conservan los límites de acceso y los pendientes institucionales. Sin iniciar la etapa 18.
+
+### 17.2 · Revisión de navegación · 21 de diciembre de 2026
+
+Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también en páginas abiertas por enlace directo. La versión privada 4 carece de controles uniformes entre administración, red, cartelera de sede y lobby. El cambio de día y Cultura sustituye el historial de la red. La fuente v4 y el Worker generado coinciden byte a byte. Sin avanzar a 18. Publicar únicamente con autorización para esta corrección.

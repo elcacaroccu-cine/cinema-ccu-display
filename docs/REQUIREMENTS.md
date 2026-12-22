@@ -296,3 +296,9 @@ Para cada dato operativo visible identificar dónde se da de alta, quién puede 
 - CAT-04. Comprobar las vistas de lectura, su aislamiento y la trazabilidad de los datos editables, sin transferir información interna de derechos o responsables. Las funciones comerciales del CCU siguen independientes.
 
 **Estado del 21 de diciembre de 2026.** CAT-01–04 implementados en la versión privada 4 con datos de ensayo. [Entradas, dependencias y límites](CATALOGS.md). Roles simulados bajo la cuenta titular. Los enlaces de TMDB y tráiler son consultas externas voluntarias. Los medios y la visibilidad de registros anteriores del producto público quedan fuera de esta publicación.
+
+### NAV-01 · Navegación del laboratorio
+
+Ofrecer Inicio y Volver en cada pantalla interactiva. Inicio abre Cartelera en el contexto de sede y perfil de trabajo. Volver recupera la vista interna anterior, incluidas las lecturas y fechas de la red, o una ruta interna segura si se llegó directamente. No incluir controles de gestión en la aplicación pública. Mantener la navegación disponible con teclado y tras un error recuperable.
+
+Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos son regresar a otra cuenta o sitio, perder filtros, duplicar guardados, mostrar información tras una suspensión o depender del almacenamiento del navegador. Sin servicios ni datos de negocio nuevos. Probar navegación interna y directa con datos ficticios. Para revertir, hacer un commit inverso en rama y, si se autorizó una publicación, solicitar autorización para restaurar la v4 compatible sin alterar D1.
