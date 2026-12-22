@@ -299,6 +299,8 @@ Para cada dato operativo visible identificar dónde se da de alta, quién puede 
 
 ### NAV-01 · Navegación del laboratorio
 
+**Verificación alojada del 22 de diciembre.** CAT-01–04 y NAV-01 mantienen su alcance de ensayo privado. Se confirmó acceso a los seis catálogos y se probaron Inicio y Volver en Chrome con sesión titular. Las operaciones de escritura y recuperación de registros se probaron únicamente en aislamiento. [Evidencia y límites](TESTS.md).
+
 Ofrecer Inicio y Volver en cada pantalla interactiva. Inicio abre Cartelera en el contexto de sede y perfil de trabajo. Volver recupera la vista interna anterior, incluidas las lecturas y fechas de la red, o una ruta interna segura si se llegó directamente. No incluir controles de gestión en la aplicación pública. Mantener la navegación disponible con teclado y tras un error recuperable.
 
 Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos son regresar a otra cuenta o sitio, perder filtros, duplicar guardados, mostrar información tras una suspensión o depender del almacenamiento del navegador. Sin servicios ni datos de negocio nuevos. Probar navegación interna y directa con datos ficticios. Para revertir, hacer un commit inverso en rama y, si se autorizó una publicación, solicitar autorización para restaurar la v4 compatible sin alterar D1.
