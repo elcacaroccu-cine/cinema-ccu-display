@@ -609,6 +609,24 @@ Los ocho casos nuevos cubren sustitución con 45 asistentes, corrección a 46 y 
 
 ## 22 de diciembre de 2026 · NAV-01 · Inicio y Volver
 
+### Comprobación posterior en la dirección privada · 22 de diciembre
+
+Rama `docs/cierre-17-2-verificacion-privada` sobre `737897e` del PR #27. Se comprobó el sitio activo v5 desde Chrome con la sesión titular, sin enviar formularios de escritura. Esta pasada completa la comprobación de navegación que faltaba en el registro inicial de abajo.
+
+| Recorrido ejecutado en la versión alojada | Resultado observado |
+| --- | --- |
+| Cartelera → Catálogos → Películas, Ciclos, Cineclubes, Distribuidores, Responsables y Tarifas | Se abrieron las seis vistas. Volver desde Tarifas recuperó Responsables. Inicio recuperó Cartelera de Coordinación. |
+| Distribución → Derechos → Cultura → Sedes → Dar de alta sede | Se abrió el formulario. Volver recuperó Sedes. Desde Observatorio también se regresó a Sedes. |
+| Del Valle → Perfil de sede → lobby → cartelera de la sede → Volver → Inicio | Regreso al lobby y después a la cartelera de Del Valle en el perfil de sede. |
+| Perfil de Del Valle → Red → Mañana → Cultura cinematográfica → Volver tres veces | Se recuperaron Mañana, Hoy y el perfil de Del Valle en ese orden. |
+| Chrome a 390 × 844 píxeles CSS | Inicio regresó desde la cartelera y la red al perfil local. En Coordinación, Volver desde Salas recuperó Sedes. Sin desbordamiento horizontal en las vistas medidas. Se restableció la ventana de 1786 × 857. |
+
+Se repitió `node --test --test-reporter=tap tests/*.test.mjs` en la base exacta de 17.2. Pasaron 264/264 en Node 22.24.0 (3,213 s) y 264/264 en Node 24.24.0 (3,535 s), sin omisiones. `node scripts/lab/build.mjs <salida>`, `cmp` y `sha256sum` comprobaron igualdad en ambos motores con la copia de la fuente Sites `7a7e577` citada abajo. Los cinco ensayos posteriores de escalabilidad pertenecen a otra rama.
+
+No se validaron escrituras alojadas, sesiones de varios operadores, dispositivos físicos ni lectores de pantalla. El cierre afecta a la navegación y a la disponibilidad de pantallas en el laboratorio. No altera los límites documentados en [Catálogos](CATALOGS.md). Para deshacer este cierre documental, cerrar el borrador o revertir su commit en rama. No se requiere un despliegue.
+
+### Registro inicial de la corrección
+
 Rama `fix/17-2-navegacion-laboratorio` sobre el PR #26 en baea901. GitHub 6ca7c5c registra el alcance y f9b6cfc la corrección. El Worker inicial coincidió por bytes con la fuente privada v4, b52346c. Se recuperó la rama después de las desconexiones del 21 de diciembre y se verificó el estado real antes de escribir.
 
 - `node --test --test-reporter=tap tests/laboratory.test.mjs`. Base 24/24. Primera implementación 27/27. La primera prueba interactiva detectó un fallo al regresar de la cartelera de Del Valle al lobby. Inicio apuntaba al perfil de Coordinación. Se corrigió conservando hasta veinte rutas internas por pestaña y el contexto del panel, sin almacenar campos de POST. Resultado final 28/28, incluido un caso sin la API Navigation y otro sin almacenamiento de sesión.

@@ -191,6 +191,8 @@ Publicación privada v4 confirmada en Sites. Se agregaron seis catálogos, búsq
 
 ## 22 de diciembre de 2026 · Corrección NAV-01 de 17.2
 
+**Cierre verificado en la dirección privada.** Se recorrieron los seis catálogos, el alta sin guardar, Salas y las rutas de retorno entre el panel, el lobby, la cartelera y la red. Se confirmó el perfil de Del Valle y el historial de fechas. Se documenta la prueba sobre la v5 ya publicada. Sin cambio funcional ni nueva publicación.
+
 Sites confirmó la publicación privada v5. Se añadieron **Volver** e **Inicio** en la cabecera del laboratorio. El primer ensayo en Chrome detectó pérdida del perfil local al volver al lobby. Se corrigió y se añadió una prueba de regresión. Las plantillas de consulta usan la navegación nueva solo en el laboratorio. No se modificaron D1, permisos, datos institucionales, dependencias, workflows, main ni la cartelera pública. [Pruebas y reversión](TESTS.md).
 
 ## 2026-12-22 · Etapa 18 · Capacidad y concurrencia
