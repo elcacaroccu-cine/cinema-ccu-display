@@ -304,3 +304,9 @@ Ofrecer Inicio y Volver en cada pantalla interactiva. Inicio abre Cartelera en e
 Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos son regresar a otra cuenta o sitio, perder filtros, duplicar guardados, mostrar información tras una suspensión o depender del almacenamiento del navegador. Sin servicios ni datos de negocio nuevos. Probar navegación interna y directa con datos ficticios. Para revertir, hacer un commit inverso en rama y, si se autorizó una publicación, solicitar autorización para restaurar la v4 compatible sin alterar D1.
 
 **Estado NAV-01 · 22 de diciembre de 2026.** Incorporado en la versión privada 5. En la misma pestaña se recuerda la procedencia interna, la sede y el perfil del panel. El regreso a la red conserva las fechas y cambios de sección. Los enlaces directos tienen un destino de respaldo. Si el navegador bloquea el almacenamiento de sesión puede usarse la ruta de respaldo en lugar del recorrido exacto. La navegación no guarda borradores ni cambia permisos.
+
+### Etapa 18 · Criterios de prueba
+
+- ESC-01 / MUL-01, MUL-03, MUL-05. Medir con datos sintéticos el crecimiento del documento, el trabajo por consulta, los cuerpos completos y las respuestas sin cambios. Separar resultados locales de proyecciones y costos facturados.
+- ESC-02 / HIS-14, MUL-02. Ensayar escrituras con una misma revisión, actualización visible de la sede correcta y respuesta ante el límite de capacidad. Detectar pérdida o mezcla de datos. Medir la contención entre sedes aun cuando el rechazo sea seguro.
+- ESC-03 / MUL-04–06. Verificar programación y recuperación selectiva local con otras sedes activas. Documentar alcance, límites de transferencia de resultados y condiciones que impiden avanzar a un piloto.

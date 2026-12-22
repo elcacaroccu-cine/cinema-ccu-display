@@ -201,3 +201,7 @@ Partir del PR #25 en 6dba119. Atender los hallazgos de [entradas](INPUT_AUDIT.md
 Sobre el PR #26, baea901. Verificar Inicio y Volver en el laboratorio, también en páginas abiertas por enlace directo. La versión privada 4 carece de controles uniformes entre administración, red, cartelera de sede y lobby. El cambio de día y Cultura sustituye el historial de la red. La fuente v4 y el Worker generado coinciden byte a byte. Sin avanzar a 18. Publicar únicamente con autorización para esta corrección.
 
 **22 de diciembre de 2026.** NAV-01 publicado en el laboratorio privado v5. La revisión se mantiene sobre 17.2. Sin avance a la etapa 18, cambios en producción ni apertura a otras cuentas.
+
+### Etapa 18 · Pruebas de escalabilidad · 22 de diciembre de 2026
+
+Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites. Medir por separado el Worker de ensayo y el prototipo relacional. La hipótesis de 08 usa 1, 10 y 25 sedes. Se añade 50 como prueba de crecimiento, sin fijarlo como meta institucional. No enviar tráfico a servidores ni habilitar cuentas o un piloto. [Plan y reversión](SCALABILITY.md).
