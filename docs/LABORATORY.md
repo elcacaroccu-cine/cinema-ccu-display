@@ -63,3 +63,7 @@ Entrar en **Coordinación → Catálogos** para registrar películas, ciclos, ci
 En la cabecera, **Inicio** abre la cartelera del panel de trabajo. Si entraste desde un perfil de sede, conserva esa sede y el perfil. **Volver** permite desandar las vistas internas recientes en la misma pestaña, incluidos los cambios de día y el paso a Cultura en la red. Guarda tus cambios antes de salir de un formulario.
 
 Al entrar al lobby mediante un enlace directo, **Volver** abre la cartelera de esa sede y conserva la fecha solicitada. Desde Salas permite regresar a Sedes. Al abrir la red directamente, Inicio usa la sede inicial del laboratorio. Si el navegador no permite recordar la ruta, los controles conservan un enlace interno de respaldo.
+
+### Versión 6 · Programación y asistencia por sede
+
+La actualización 18.1 es interna. Para comprobarla, abrir **Observatorio → Probar con datos de muestra**. Elegir un informe de cada sede en pestañas separadas y guardar ambos. Los informes de la muestra son independientes de las funciones del laboratorio. Un formulario antiguo de la misma sede muestra un aviso si alguien ya guardó un cambio. Actualizar y revisar los datos antes de volver a guardar. El cambio de perfil de la cuenta titular sirve para simular la vista local. No otorga acceso a otras personas.
