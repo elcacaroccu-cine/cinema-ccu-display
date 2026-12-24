@@ -65,7 +65,7 @@ function saveVenue(s,site,p){
   if(p.second)capacities[1]=capacity(p.second);
   else requireLab(creating||!site.capacities?.[1],'Conserva el aforo de la segunda sala.');
  }
- const fields={alias,name,address,club:owner.name,clubId:owner.id,capacities,manager:p.manager??(creating?'':site.manager||''),
+ const fields={...brandData(p,creating?null:site),alias,name,address,club:owner.name,clubId:owner.id,capacities,manager:p.manager??(creating?'':site.manager||''),
   contact:cleanLab(p.contact??(creating?'':site.contact||''),140,true),map:linkValue(p.map??(creating?'':site.map)),logo:linkValue(p.logo??(creating?'':site.logo))};
  if(!creating&&site.rooms){
   site.rooms.forEach((r,i)=>r.capacity=capacities[i]);

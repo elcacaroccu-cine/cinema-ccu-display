@@ -122,8 +122,9 @@ function adminLab(s,rev,today,q,minute,assigned){
     <div class="slots">${rooms.map(text=>'<span>'+esc(text)+'</span>').join('')}</div>
     <div class="bar">${link(route('agenda',x.alias,false),'Administrar sede','primary')}${central?link(route(tab,x.alias)+'#editor','Editar','outline'):''}
     ${central?link(route('rooms',x.alias),'Salas','outline'):''}
-    ${x.paused?'':link(url,'Ver cartelera ↗','text')+link(url+'lobby/','Abrir lobby ↗','text')}</div></article>`;
+    ${x.paused?'':link(url,'Ver cartelera ↗','text')+link(url+'lobby/','Abrir lobby ↗','text')}</div>${x.paused?'':installLinks(venueApp(x.alias),'Aplicación y QR de la sede')}</article>`;
   }).join('');
+  list+=installLinks('/red/?app=1','Aplicación y QR de toda la red');
   const x=creating?{}:v;
   const capacity=(i,required)=>field(i?'second':'first','Aforo de '+(x.rooms?.[i]?.name?esc(x.rooms[i].name):'Sala '+(i+1))+(required?'':' (opcional)'),x.capacities?.[i]??'','number','min="1" max="100000" '+(required?'required':''));
   editor=intro(creating?'Nueva sede':'Datos de la sede',creating?'Usa datos ficticios. La sede comenzará sin funciones ni permisos.':'El nombre y la ubicación se actualizan en la cartelera y el lobby.');
@@ -134,7 +135,7 @@ function adminLab(s,rev,today,q,minute,assigned){
    field('club','Nombre del cineclub nuevo','','text','maxlength="80"')+
    select('manager','Responsable de ensayo',[['','Sin asignar'],...options(s.people.filter(r=>r.duty!=='operator'))],x.manager)+
    field('contact','Contacto público de ensayo',x.contact)+field('map','Enlace HTTPS al mapa',x.map,'url')+field('logo','Enlace HTTPS al logotipo',x.logo,'url')+
-   field('address','Ubicación',x.address,'text','maxlength="110" '+(creating?'required':''))+
+   brandingFields(x,field,select)+field('address','Ubicación',x.address,'text','maxlength="110" '+(creating?'required':''))+
    (creating?field('slug','Identificador del enlace (opcional)','','text','maxlength="50" placeholder="ejemplo-centro"')+'<p>Si lo dejas vacío, se genera a partir del nombre. El enlace será permanente.</p>':'<p>Enlace fijo · '+esc(path)+'</p>')+
    capacity(0,creating||!!x.capacities?.[0])+capacity(1,!!x.capacities?.[1])+
    '<p>Horario de Puebla. '+(creating||x.capacities?.length===1?'Deja el segundo aforo vacío si solo hay una sala.':'Configura las salas por separado en Salas.')+'</p>',

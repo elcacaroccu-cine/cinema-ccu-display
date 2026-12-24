@@ -90,7 +90,7 @@ export function venuePages(db,program,access,{now=()=>new Date()}={}){
  return {read,handle};
 }
 
-function cardMarkup(card){
+function cardMarkup(card,app=false){
  const {title,year,room,minutes,version,price,poster,times}=card;
  const art=poster?`<img class="poster" alt="Cartel de ${esc(title)}" src="${esc(poster)}">`:'';
  const fallback=`<div class="art" aria-hidden="true" ${poster?'hidden':''}><i></i><b>${esc(title)}</b></div>`;
@@ -99,27 +99,36 @@ function cardMarkup(card){
    <h3>${esc(title)}</h3><p class="facts">${[year,minutes?minutes+' min':'',card.rating,card.cycle].filter(Boolean).map(esc).join(' · ')}</p>
    <div class="times" aria-label="Horarios">${times.map(h=>`<time datetime="${esc(h)}">${esc(h)}</time>`).join('')}</div>
    <div class="price">${card.rate?esc(card.rate)+' · ':''}${price===0?'Entrada libre':esc(money(price))+' MXN'}</div>
+   ${app?filmExtras(card):''}
   </div></article>`;
 }
-export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector=''}={}){
+function filmExtras(card){
+ const copy=[card.synopsis,card.awards].filter(Boolean).map(s=>'<p>'+esc(s)+'</p>').join('');
+ const refs=[[card.trailer,'Ver tráiler'],[card.tmdb?'https://www.themoviedb.org/movie/'+card.tmdb:'','Ficha en TMDB']]
+  .filter(([href])=>href).map(([href,label])=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(href)+'">'+label+' ↗</a>').join('');
+ return copy||refs?'<details class="film-more"><summary>Sobre la película</summary>'+copy+refs+'</details>':'';
+}
+export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector='',app}={}){
+ if(app)logo=app.icon;
  const {profile:v,days,today,selected,cards,next}=model;
- const path='/cartelera/'+encodeURIComponent(v.alias)+'/';
+ const path=(app?'/aplicacion/':'/cartelera/')+encodeURIComponent(v.alias)+'/';
  const href=link??((date,mode)=>path+(mode?'lobby/':'')+(date===today?'':'?fecha='+date));
  const links=days.map((d,i)=>`<a href="${href(d,lobby)}" ${d===selected?'aria-current="date"':''}>${['Hoy','Mañana',weekday(d)][i]} <span>${esc(pretty(d))}</span></a>`).join('');
  const label=weekday(selected)+' '+pretty(selected)+' de '+selected.slice(0,4);
  const count=cards.reduce((n,c)=>n+c.times.length,0);
  const empty=`<div class="empty"><h3>Sin funciones este día</h3>${next?`<a href="${href(next,lobby)}">Próxima función · ${pretty(next)} de ${next.slice(0,4)} →</a>`:'<p>Consulta otra fecha para ver la programación.</p>'}</div>`;
  return `<div class="page${lobby?' lobby':''}" data-zone="${esc(v.zone)}">
-  <header><div class="brand"><img ${v.logo?'src="'+esc(v.logo)+'"':logo?'src="'+logo+'"':''} alt="" width="44" height="44"><b>Cinema CCU</b></div>
-   <div class="tools">${selector}<a id="mode" href="${href(selected,!lobby)}">${lobby?'Ver cartelera':'Pantalla de lobby'} →</a></div></header>
+  <header><div class="brand"><img ${v.logo?'src="'+esc(v.logo)+'"':logo?'src="'+logo+'"':''} alt="" width="44" height="44"><b>${app?'Expansión Cinematográfica BUAP':'Cinema CCU'}</b></div>
+   ${app?app.install:`<div class="tools">${selector}<a id="mode" href="${href(selected,!lobby)}">${lobby?'Ver cartelera':'Pantalla de lobby'} →</a></div>`}</header>
   <main><section class="mast"><div><p class="kicker">${esc(v.club===v.name?'Expansión Cinematográfica BUAP':v.club)}</p>
    <h1>${esc(v.name)}</h1>${v.address?`<p class="address">${esc(v.address)}</p>`:''}
    ${!lobby&&v.contact?`<p class="address">${esc(v.contact)}</p>`:''}
-   ${!lobby&&v.map?`<a href="${esc(v.map)}" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>`:''}</div>
+   ${!lobby&&v.map?`<a href="${esc(v.map)}" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>`:''}
+   ${app?'<div class="tools"><a href="/red/?app=1">Toda la red →</a>'+app.links+'</div>':''}</div>
    <div class="clock"><time></time><small>Hora local · ${esc(v.zone==='America/Mexico_City'?'Ciudad de México':v.zone.split('/').pop().replaceAll('_',' '))}</small></div></section>
   <nav aria-label="Fecha de exhibición">${links}${link?'':`<form method="get"><label>Otra fecha<input aria-label="Otra fecha" type="date" name="fecha" value="${selected}" min="1900-01-01" max="2199-12-31" required></label><button>Ver</button></form>`}</nav>
   <div class="heading"><h2>${esc(label)}</h2><span>${count} ${count===1?'función':'funciones'}</span></div>
-  <div class="cards">${cards.map(cardMarkup).join('')||empty}</div>
+  <div class="cards">${cards.map(card=>cardMarkup(card,app)).join('')||empty}</div>
   ${lobby&&cards.length>1?`<div class="rotation" hidden><button id="prev" aria-label="Función anterior">←</button><span id="counter"></span><button id="next" aria-label="Función siguiente">→</button><button id="pause">Pausar</button></div>`:''}
   </main><footer><span>${link?'Demostración sin conexión · Fechas simuladas':'Ensayo local · Datos ficticios'}</span><span role="status"></span></footer></div>`;
 }
