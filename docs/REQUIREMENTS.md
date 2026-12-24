@@ -326,3 +326,21 @@ Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos s
 **23 de diciembre de 2026.** ESC-04 y ESC-05 con verificación parcial en D1 privado v6. Se comprobaron la separación de informes, dos guardados desde una misma revisión y el rechazo de una edición obsoleta. Falta probar dos cuentas alojadas independientes y una recuperación alojada. ESC-06 mantiene la medición local. No se realizó una prueba de carga en el proveedor.
 
 **24 de diciembre de 2026 · ESC-04 y ESC-05.** Comprobar en cada sentido que revocar un operador impide sus lecturas, exportaciones y escrituras y mantiene el acceso del titular y de la otra sede. Cubierto localmente. La comprobación con identidades alojadas continúa pendiente.
+
+## ID-01 para responsables y operadores de sede
+
+**18.2 · Requisito registrado el 24 de diciembre de 2026. Pendiente de implementación.**
+
+En el [alta de usuarios de sede](USER_ACCESS.md), la persona responsable u operadora debe identificarse con **uno** de los siguientes datos.
+
+- Número de trabajador
+- Matrícula
+- CURP (Clave Única de Registro de Población)
+
+El formulario ofrecerá un selector de tipo y un solo campo de texto para el valor. Cada opción será suficiente por sí sola. Conservar los ceros iniciales. Al cambiar de tipo, limpiar el valor anterior. Validar también en el servidor y rechazar altas sin identificación, con más de un identificador o con un tipo desconocido. Confirmar las reglas de formato institucionales antes de aplicarlas.
+
+El dato corresponde a la persona. Mantener separado el identificador interno de la sede. Conservar la autenticación y la asignación de permisos por sede. Conocer el dato no permite entrar ni obtener permisos. Evitar la recaptura de la identificación cuando una misma persona gestione más de una sede, sin revelar el dato a otra sede.
+
+La consulta y la instalación de las aplicaciones informativas, tanto locales como de la red, seguirán sin pedir estos datos. Restringir la consulta del identificador al personal autorizado para verificarlo. Excluirlo de la cartelera, el lobby, los QR, las URL, los informes de asistencia, las exportaciones públicas y los registros técnicos.
+
+Antes de recopilar datos reales, definir la finalidad, los permisos de consulta, el plazo de conservación y el tratamiento de las cuentas existentes. Probar con datos ficticios. Este registro no modifica las cuentas actuales.

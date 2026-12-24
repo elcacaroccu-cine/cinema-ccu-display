@@ -211,3 +211,7 @@ Publicación autorizada de 18.1 con acceso limitado a la cuenta titular. Se veri
 ## 24 de diciembre de 2026 · Permisos de ensayo
 
 Se registraron las invitaciones privadas autorizadas y se añadieron dos pruebas de revocación en memoria. Sin cambios en el programa publicado ni en la audiencia de producción.
+
+## 24 de diciembre de 2026 · Identificación de usuarios de sede
+
+Se registró ID-01 para el alta de responsables y operadores. Basta con el número de trabajador, la matrícula o la CURP. El cambio es documental. Las cuentas y los despliegues se mantienen sin cambios. No se recopilaron identificadores.

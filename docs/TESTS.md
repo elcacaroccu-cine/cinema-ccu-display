@@ -693,3 +693,14 @@ Sin prueba alojada entre dos cuentas distintas. Una sola persona titular, sin ed
 - Se recuperaron los archivos de la rama en e7ea14c. La primera compilación local de la copia parcial falló por faltar dist/scripts/media-signature.js. Se recuperó el archivo de la misma revisión y se verificó su contenido contra GitHub. Node 24.24.0, `node --test --test-reporter=tap tests/{laboratory,isolation}.test.mjs` antes del cambio 37/37. Después 39/39 en 1,612 s, sin omisiones. Las dos pruebas adicionales comprueban acceso por sede, CSV, escritura, revocación y continuidad del otro operador y Coordinación, con identidades sintéticas y SQLite en memoria.
 - `node scripts/lab/build.mjs check.mjs`, `cmp` y `sha256sum` confirmaron que el Worker conserva la suma registrada el 23 de diciembre. No se repitió la suite completa ni Node 22 en esta comprobación.
 - D1 conservaba los tres ámbitos y las revisiones observadas antes de la invitación. Sin asignación compartida activa. Pendiente la prueba con dos sesiones reales. [Alcance y reversión](ISOLATION.md).
+
+## 24 de diciembre de 2026 · ID-01
+
+Revisión documental sobre dd21e56. Se comprobaron las tres alternativas, la referencia entre requisitos y hoja de ruta, la conservación de las 21 etapas de 00 a 20 y la ausencia de cambios en los textos anteriores. Para revertir, cerrar el borrador sin fusionar o revertir el commit documental en una rama independiente.
+
+Pruebas funcionales pendientes para la implementación, con datos ficticios.
+
+- Completar tres altas independientes, una por tipo, sin pedir datos adicionales de identificación. Verificar los ceros iniciales y el cambio de tipo.
+- Rechazar en el servidor la ausencia de valor, los espacios en blanco, los tipos desconocidos y el envío de más de un identificador.
+- Comprobar que el identificador no permite iniciar sesión, cambiar de rol ni consultar datos de otra sede.
+- Verificar instalación y consulta sin identificación y ausencia del dato en las vistas públicas, QR, URL, exportaciones de asistencia y registros técnicos.
