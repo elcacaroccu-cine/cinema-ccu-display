@@ -322,3 +322,5 @@ Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos s
 - ESC-06. Resolver las consultas sin cambios mediante una versión que respete la sede, la fecha y el contenido vigente. Preservar las mediciones originales de 18.
 
 **Resultado 18.1.** ESC-04–06 comprobados en aislamiento. Los seis casos de volumen admitieron todos los informes. Las ediciones de sedes distintas se guardaron sin conflictos en las pruebas. La recuperación selectiva preservó las sedes vecinas. Sin validación en el proveedor ni altas de personas reales. [Alcance y reversión](ISOLATION.md).
+
+**23 de diciembre de 2026.** ESC-04 y ESC-05 con verificación parcial en D1 privado v6. Se comprobaron la separación de informes, dos guardados desde una misma revisión y el rechazo de una edición obsoleta. Falta probar dos cuentas alojadas independientes y una recuperación alojada. ESC-06 mantiene la medición local. No se realizó una prueba de carga en el proveedor.

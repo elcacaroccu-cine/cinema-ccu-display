@@ -203,3 +203,7 @@ Sites confirmó la publicación privada v5. Se añadieron **Volver** e **Inicio*
 ## 22 de diciembre de 2026 · 18.1 · Aislamiento en la candidata
 
 Se separaron las sedes y los informes, se acotaron los conflictos de edición y se añadió el control de operadores por configuración del servidor. Las consultas de pantallas sin cambios comprueban versiones antes de cargar la programación. Se ensayaron la importación anterior, la restauración selectiva y la concurrencia. La copia anterior se conserva. [Alcance y pruebas](ISOLATION.md). No se publicó ni se modificó ningún acceso alojado.
+
+## 23 de diciembre de 2026 · Laboratorio privado v6
+
+Publicación autorizada de 18.1 con acceso limitado a la cuenta titular. Se verificaron el funcionamiento del panel y el lobby, los informes de la muestra en la base alojada y el manejo de conflictos. Sin cambios en producción. La prueba entre cuentas sigue pendiente. [Registro de pruebas](TESTS.md).

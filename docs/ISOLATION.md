@@ -77,3 +77,19 @@ El p95 usa las 30 lecturas individuales previas a la captura, tras tres de calen
 3. Medir las pantallas físicas y los costes observados. Los resultados de este documento proceden de SQLite local y no certifican la plataforma remota. El piloto permanece pendiente.
 
 [Evidencia Node 22](evidence/isolated-v22.json) · [Evidencia Node 24](evidence/isolated-v24.json) · [Procedimiento y pruebas](TESTS.md).
+
+## Validación privada autorizada · 23 de diciembre de 2026
+
+Base de código del PR #30 en 90be551. Alcance restringido al laboratorio, con D1 DB, sin cambiar la audiencia, la cartelera pública, las cuentas o las ramas principales de GitHub. Antes de la publicación hay un titular sin operadores autorizados y dos filas anteriores. El lector de Sites acorta los documentos extensos. No considerarlos una exportación integral. Conservar las filas anteriores, cotejar revisiones y probar el guardado solo en la muestra ficticia si es posible. Sin servicios nuevos. La comparación de permisos de dos cuentas alojadas requiere una segunda identidad ya autorizada. Antes de revertir revisar las escrituras según el procedimiento anterior.
+
+### Resultado de la publicación privada
+
+**Versión 6 publicada el 23 de diciembre de 2026.** La candidata del PR #30 se instaló en el laboratorio privado. La revisión de Sites corresponde a `085e9e79b81aab2fe673b99945f486318f877c60`. Sustituye el estado anterior de la candidata en rama. Se mantuvo la audiencia de la v5, con una única cuenta titular. Ningún cambio en la cartelera pública, usuarios, variables de entorno o la rama main de GitHub.
+
+El primer acceso convirtió las estructuras previas. El lector de D1 mostró dos filas de lab_v1 antes y después. Coincidieron las revisiones y las porciones visibles de los documentos. El lector acorta ambos documentos antiguos, por lo que esta inspección no sirve como copia integral. Los registros nuevos se pudieron revisar completos. Las dos revisiones de partida se conservaron en sus ámbitos correspondientes y la muestra quedó separada.
+
+La validación en Chrome utilizó el formulario de corrección de dos informes de la muestra independiente. Ambos guardados partieron de la misma revisión. Se conservaron cifras y aforos y se incrementaron las revisiones. Un intento posterior con un formulario anterior de la misma sede produjo el aviso de conflicto. No se corrigieron informes ni se editaron funciones fuera de la muestra.
+
+**Pendiente de verificación entre cuentas.** La audiencia solo contiene al titular y la asignación compartida no está configurada. El cambio de perfil de la interfaz permite ensayar una sede con esa misma identidad. Los resultados con operadores distintos siguen siendo locales. Para una verificación de permisos alojada se necesita una segunda identidad autorizada, una asignación explícita a la sede de prueba, la configuración privada del servidor y sesiones separadas. Comprobar la lectura y escritura permitidas, la denegación en la otra sede, el alcance de la exportación CSV y la revocación sin modificar la cartelera pública. No se enviaron invitaciones ni se concedieron permisos.
+
+Reversión. La v5 puede ignorar las escrituras en las nuevas tablas. Detener primero las ediciones, conservar ambas estructuras y extraer los cambios desde la revisión de corte, incluida la muestra. Solo después de verificar una copia reconciliada en aislamiento y obtener autorización para el despliegue, restaurar una versión compatible. La reversión no se ejecutó. [Evidencias](TESTS.md).

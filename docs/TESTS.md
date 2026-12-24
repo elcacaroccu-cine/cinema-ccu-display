@@ -671,3 +671,18 @@ Base #28 en 2899165, plan e44de6c y corrección 39243a2 en `feat/18-1-aislamient
 La suite de escala envía 12 000 altas de asistencia por ejecución entre los seis casos, además de las correcciones de recuperación. Se comprobó que las consultas 204 no seleccionan los documentos, que los errores de permisos no conceden acceso a otra sede y que un informe duplicado revierte la importación completa. El control relacional de programación sigue ejecutándose aparte. La preparación de v5 ahora crea su fila antigua antes de arrancar el Worker para ejercitar la conversión real en memoria.
 
 No se efectuaron pruebas en D1 alojado, R2, dispositivos, navegador de la candidata, lectores de pantalla ni sesiones de usuarios reales. Tampoco se ejecutó una migración remota. Los cambios de visibilidad de enlaces se comprobaron en el HTML del perfil asignado. Reversión, restricciones y posibles regresiones de rendimiento en [ISOLATION.md](ISOLATION.md).
+
+## 18.1 · Publicación privada del 23 de diciembre de 2026
+
+Rama `ops/18-1-validacion-privada-2026-12-23`. Código `90be551` del PR #30. Solo se documenta la operación en GitHub. La publicación utiliza el Worker de esa revisión sin cambios funcionales.
+
+| Prueba ejecutada | Resultado |
+| --- | --- |
+| `node --test --test-reporter=tap tests/*.test.mjs` | 278/278 en Node 22.24.0, 29,607 s. 278/278 en Node 24.24.0, 26,578 s. Cero omitidas. |
+| `node scripts/lab/build.mjs <archivo.mjs>`, `cmp` y `sha256sum` | Ambos archivos y el Worker del paquete coincidieron con SHA-256 `5432ca0acc32d39f4680d45e2b290f8263060f934aa9cfba4ce40c838f6a4403`. |
+| Comparación y publicación | La copia inicial de Sites en 7a7e577 coincidió con la v5. Tras un error de certificado Git se usó el certificado de confianza del entorno sin desactivar la verificación. Solo cambió worker/index.js en la fuente del laboratorio. `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` completados. Archivo de 73 138 bytes. Sites confirmó versión 6 activa, despliegue correcto y fuente 085e9e7. |
+| Chrome sobre la dirección alojada | Panel de Coordinación, lobby, Inicio, Observatorio, muestra independiente, perfil de Del Valle y red. La red mostró cinco funciones en dos sedes. El panel ajeno a la muestra permaneció en revisión 2. |
+| Escrituras en la muestra independiente | Dos pestañas guardaron simultáneamente con la misma identidad y revisión 1, en sedes distintas. Se reabrieron ambos informes con revisión individual 2 y se conservaron 48 de 120 y 59 de 80. La revisión de la muestra llegó a 3. Una tercera pestaña con la primera revisión mostró el aviso de conflicto y no incrementó la revisión. |
+| D1 y registros | lab_v1 mantuvo las dos filas y las revisiones visibles. lab_head mostró tres ámbitos incluyendo la muestra, lab_venue seis filas y lab_report 32 informes exclusivamente de muestra. Se comprobaron los enlaces de los 12 periodos, las 32 claves únicas y 1 798 asistencias ficticias. La consulta de errores de los diez minutos previos devolvió cero eventos. |
+
+Sin prueba alojada entre dos cuentas distintas. Una sola persona titular, sin editores, grupos ni visitantes externos. Sin carga masiva alojada, dispositivos físicos, restauración remota ni copia completa de los documentos anteriores. [Condiciones y reversión](ISOLATION.md).
