@@ -215,3 +215,9 @@ Se registraron las invitaciones privadas autorizadas y se añadieron dos pruebas
 ## 24 de diciembre de 2026 · Identificación de usuarios de sede
 
 Se registró ID-01 para el alta de responsables y operadores. Basta con el número de trabajador, la matrícula o la CURP. El cambio es documental. Las cuentas y los despliegues se mantienen sin cambios. No se recopilaron identificadores.
+
+## 24 de diciembre de 2026 · 18.2 · Solo laboratorio v7
+
+- Aplicaciones informativas independientes de cada sede y de la red. Enlaces, QR descargables, color, redes sociales, icono, instalación y aviso sin conexión.
+- Identificación ficticia en altas de responsables u operadores, sin guardar el valor. Solo se comprueba el formato. Se mantienen los accesos existentes.
+- Publicación privada autorizada. [Alcance, límites y reversión](APPS_18_2.md). Sin fusión ni publicación general.

@@ -226,4 +226,8 @@ Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites.
 
 ### 18.2 · Requisito de alta por sede
 
-[ID-01](REQUIREMENTS.md#id-01-para-responsables-y-operadores-de-sede) amplía el alta de la etapa 10. Antes del piloto, verificar que el responsable u operador pueda usar un solo identificador, que se conserven los permisos por sede y que el público pueda instalar y consultar la aplicación sin identificarse. Pendiente de implementación. Continúa abierta la verificación de la etapa 18.1.
+[ID-01](REQUIREMENTS.md#id-01-para-responsables-y-operadores-de-sede) amplía el alta de la etapa 10. Antes del piloto, verificar que el responsable u operador pueda usar un solo identificador, que se conserven los permisos por sede y que el público pueda instalar y consultar la aplicación sin identificarse. Captura ficticia disponible en el laboratorio v7. Continúa abierta la verificación de la etapa 18.1.
+
+### 18.2 · Aplicación de cada sede y red general
+
+[Laboratorio v7](APPS_18_2.md) publicado y revisado en Chrome. Aplicaciones y códigos QR diferenciados para sedes y red. Pendientes las instalaciones físicas, la validación alojada de escritura de iconos y la comprobación entre cuentas de 18.1. Etapa 19 sin iniciar.
