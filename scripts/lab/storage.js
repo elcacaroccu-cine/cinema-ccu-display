@@ -110,6 +110,7 @@ async function commitLab(db,owner,s,p,record){
    WHERE owner=? AND alias=? AND EXISTS(SELECT 1 FROM lab_head WHERE owner=? AND tag=?)`)
    .bind(owner,owner,p.alias,owner,tag),reportWrite(db,owner,tag,[record],true));
  }else statements.push(venueWrite(db,owner,tag,local?[units.get(p.alias)]:[...units.values()]));
+ addIconChanges(db,owner,tag,p,statements);
  const [result]=await db.batch(statements);
  requireLab(result.meta.changes===1,labStale,409);
 }

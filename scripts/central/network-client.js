@@ -104,6 +104,9 @@
    const info=element('div'),local=element('div',undefined,'local'),clock=element('time');
    if(v.name!==v.club)info.append(element('p',v.club,'eyebrow'));
    info.append(element('h3',v.name));
+   if(!sample&&new URLSearchParams(location.search).get('app')==='1'&&/^[a-z0-9-]+$/.test(v.alias)){
+    const link=element('a','Aplicación de la sede ↗');link.className='venue-link';link.href='/aplicacion/'+v.alias+'/';info.append(link);
+   }
    if(v.address)info.append(element('p',v.address));
    if(v.contact)info.append(element('p',v.contact));
    external(info,'Ver ubicación',v.map);

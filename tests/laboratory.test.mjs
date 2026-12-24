@@ -323,7 +323,7 @@ test('17.2 · directorio compartido, salas, privacidad y pausa sin borrar period
  const h=lab.prepareCatalogs(lab.initial(today)),save=p=>lab.saveLab(h,{...central,...p},today);
  save({op:'catalog',kind:'clubs',id:h.clubs[0].id,name:'Red Norte'});
  save({op:'catalog',kind:'cycles',id:h.cycles[0].id,name:'Retrospectiva'});
- for(const kind of ['people','distributors'])save({op:'catalog',kind,name:'Interno',note:'Confidencial'});
+ for(const kind of ['people','distributors'])save({op:'catalog',kind,idKind:'worker',idValue:'000DEMO',name:'Interno',note:'Confidencial'});
  save({op:'venue',name:'Nueva sede',address:'Calle de prueba',manager:h.people[0].id,contact:'Recepción'});
  save({op:'license',offer:'horizonte-rio',room:'Sala 1',version:'Subtitulada',start:today,end:tomorrow,quota:'3',ceiling:'50',distributor:h.distributors[0].id,terms:'Reservado'});
  save({op:'room',name:'Foro',capacity:'110'});

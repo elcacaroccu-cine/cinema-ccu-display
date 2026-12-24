@@ -1,4 +1,5 @@
 // Private rehearsal. Actors and the verified directory come from the server.
+import {registerId} from './identification-store.mjs';
 import {roles} from '../../dist/scripts/util.js';
 import {atomic,check,enableKeys,id,localRole} from './store.mjs';
 
@@ -45,7 +46,7 @@ export function accessStore(db,{principals,coordinators=[]}){
   return atomic(db,()=>{
    const local=authority(venue,actor);
    check(command&&typeof command==='object'&&Object.keys(command).every(k=>
-    ['target','role','action','revision','requestId'].includes(k)),'Datos inesperados.');
+    ['target','role','action','revision','requestId',...(command.action==='add'?['idKind','idValue']:[])].includes(k)),'Datos inesperados.');
    const {target,role=null,action,revision,requestId}=command;
    check(['add','role','suspend','enable','remove'].includes(action),'Acción inválida.');
    const assigns=action==='add'||action==='role';
@@ -66,6 +67,7 @@ export function accessStore(db,{principals,coordinators=[]}){
    if(action==='add'||action==='enable'||action==='role')check(directory.has(target),'La identidad no figura en el directorio de prueba.');
    if(action==='add'){
     check(!old,'Ya existe un acceso para esta identidad.',409);
+    registerId(db,target,command);
     db.prepare('INSERT INTO memberships (venue_id,principal,role,active) VALUES(?,?,?,1)').run(venue,target,role);
    }else{
     check(old,'Acceso inexistente.',404);

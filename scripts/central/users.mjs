@@ -1,4 +1,5 @@
 // Local, server-rendered rehearsal only. Nothing in dist/ serves this application.
+import {idFields} from './identification.js';
 import {DatabaseSync} from 'node:sqlite';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
@@ -26,10 +27,11 @@ export const directory={
  coordinators:['coordinacion']
 };
 const names={add:'Alta',role:'Cambio de rol',enable:'Reactivación',suspend:'Suspensión',remove:'Baja'};
+const idClient=readFileSync(new URL('./identification-client.js',import.meta.url),'utf8');
 const css=readFileSync(new URL('./users.css',import.meta.url),'utf8');
 const html=(body,status=200)=>new Response(`<!doctype html><html lang="es"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Gestión de sedes y usuarios · Cinema CCU</title><link rel="stylesheet" href="/users.css"></head>
+ <title>Gestión de sedes y usuarios · Cinema CCU</title><link rel="stylesheet" href="/users.css"><script defer src="/identification.js"></script></head>
  <body><header><strong>Cinema CCU</strong><span>Ensayo local · Datos ficticios</span></header><main>${body}</main></body></html>`,
  {status,headers:{'content-type':'text/html; charset=utf-8'}});
 const targetInput='<label>Identificador de prueba<input required name="target" maxlength="150" pattern="[A-Za-z0-9_\\-]+" autocomplete="off" placeholder="Ej. apoyo"></label>';
@@ -42,7 +44,7 @@ function forms(path,view){
 function panel(view,actor,form){
  const remove='<label class="confirm"><input required type="checkbox" name="confirm" value="yes"> Confirmo la baja en esta sede</label><button class="danger" name="action" value="remove">Retirar acceso</button>';
  if(!view.local)return `<h2>Responsables de sede</h2><p>Indica la identidad de prueba. Coordinación no puede consultar el padrón local.</p>
-  ${form('Designar responsable',targetInput+'<input type="hidden" name="role" value="Administrador"><button name="action" value="add">Designar responsable</button>')}
+  ${form('Designar responsable',targetInput+idFields(true)+'<input type="hidden" name="role" value="Administrador"><button name="action" value="add">Designar responsable</button>')}
   ${form('Retirar responsable',targetInput+remove)}`;
  const rows=view.members.map(m=>{
   const who=esc(m.principal),target=`<input type="hidden" name="target" value="${who}">`;
@@ -53,7 +55,7 @@ function panel(view,actor,form){
     '<details><summary>Retirar acceso</summary>'+form('Baja de '+who,target+remove)+'</details>'}</article>`;
  }).join('');
  return `<h2>Dar acceso</h2><p>Usa <b>apoyo</b> o <b>visitante</b> para practicar. Elige el permiso mínimo necesario.</p>
-  ${form('Alta de acceso',targetInput+selectRole('Consulta')+'<button name="action" value="add">Dar acceso</button>')}
+  ${form('Alta de acceso',targetInput+idFields(true)+selectRole('Consulta')+'<button name="action" value="add">Dar acceso</button>')}
   <h2>Equipo de la sede</h2><div class="team">${rows}</div>
   <h2>Actividad reciente</h2><ol>${view.log.map(e=>`<li>${esc(e.created_at)} UTC · ${esc(e.actor)} · ${names[e.action]} de ${esc(e.target)} ${e.role?'· '+esc(e.role):''}</li>`).join('')||'<li>Sin cambios registrados.</li>'}</ol>`;
 }
@@ -74,6 +76,7 @@ export async function startUsers({now}={}){
   const receipts=new Map();
   const server=await serveLocal(directory.principals,async(actor,req)=>{
    const url=new URL(req.url),path=url.pathname;
+   if(path==='/identification.js'&&req.method==='GET')return new Response(idClient,{headers:{'content-type':'text/javascript'}});
    if(path==='/users.css'&&req.method==='GET')return new Response(css,{headers:{'content-type':'text/css'}});
    try{
     if(path.startsWith('/red/'))return consultation.handle(req);

@@ -8,7 +8,7 @@ import {directory,startUsers} from '../scripts/central/users.mjs';
 import {populate,scenario,day} from '../scripts/central/rehearse.mjs';
 
 const central='coordinacion',a='demo-a',b='demo-b',local='admin-demo-a';
-const create=(changes={})=>({action:'create',revision:0,requestId:randomUUID(),club:'',newClub:'Cineclub Río',
+const create=(changes={})=>({action:'create',idKind:'worker',idValue:'000DEMO',revision:0,requestId:randomUUID(),club:'',newClub:'Cineclub Río',
  alias:'rio-sur',name:'Sede Sur',address:'Plaza de ensayo 28',manager:'apoyo',room:'1',capacity:'60',zone:'America/Mexico_City',...changes});
 function fixture(t){
  const db=new DatabaseSync(':memory:');
@@ -60,7 +60,7 @@ test('11 · Reject forged grants, invalid data and cross-venue changes, includin
  }
  const change={action:'profile',name:'Otro',address:'Calle 3',revision:0,requestId:'q'};
  assert.throws(()=>s.change(local,b,change),{status:403});
- access.change(a,local,{target:'apoyo',role:'Administrador',action:'add',requestId:'1',revision:0});
+ access.change(a,local,{target:'apoyo',role:'Administrador',action:'add',idKind:'worker',idValue:'000DEMO',requestId:'1',revision:0});
  s.change('apoyo',a,change);
  access.change(a,local,{target:'apoyo',action:'suspend',requestId:'2',revision:1});
  assert.throws(()=>s.change('apoyo',a,change),{status:403});

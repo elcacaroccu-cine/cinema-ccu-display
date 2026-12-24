@@ -52,7 +52,7 @@ function saveVenue(s,site,p){
  const name=cleanLab(p.name,55),address=cleanLab(p.address,110,!creating);
  const owner=p.clubId?available(s.clubs,p.clubId):ensureName(s.clubs,cleanLab(p.club??(creating?'':site.club),80),()=>crypto.randomUUID());
  requireLab(enabled(owner),'Ese cineclub está archivado.');
- if(p.manager)available(s.people,p.manager);
+ if(p.manager)requireLab(available(s.people,p.manager).duty!=='operator','Selecciona un responsable.');
  const key=venueKey(name);
  requireLab(key&&!s.sites.some(x=>(creating||x!==site)&&venueKey(x.name)===key),'Elige un nombre de sede diferente.');
  const alias=creating?(cleanLab(p.slug??'',50,true).toLowerCase()||key.slice(0,50).replace(/-$/,'')):site.alias;
@@ -65,7 +65,7 @@ function saveVenue(s,site,p){
   if(p.second)capacities[1]=capacity(p.second);
   else requireLab(creating||!site.capacities?.[1],'Conserva el aforo de la segunda sala.');
  }
- const fields={alias,name,address,club:owner.name,clubId:owner.id,capacities,manager:p.manager??(creating?'':site.manager||''),
+ const fields={...brandData(p,creating?null:site),alias,name,address,club:owner.name,clubId:owner.id,capacities,manager:p.manager??(creating?'':site.manager||''),
   contact:cleanLab(p.contact??(creating?'':site.contact||''),140,true),map:linkValue(p.map??(creating?'':site.map)),logo:linkValue(p.logo??(creating?'':site.logo))};
  if(!creating&&site.rooms){
   site.rooms.forEach((r,i)=>r.capacity=capacities[i]);

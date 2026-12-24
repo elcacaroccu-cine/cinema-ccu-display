@@ -1,4 +1,5 @@
 // Synthetic in-memory network. Resolve all permissions again inside each transaction.
+import {registerId} from './identification-store.mjs';
 import {randomUUID} from 'node:crypto';
 import {roomLabel} from '../../dist/scripts/screenings.js';
 import {sha256} from '../ops/recovery.mjs';
@@ -16,7 +17,7 @@ function seats(value){
  return Number(value);
 }
 const fields={
- create:['club','newClub','alias','name','address','zone','manager','room','capacity'],
+ create:['idKind','idValue','club','newClub','alias','name','address','zone','manager','room','capacity'],
  profile:['name','address'],room:['room','capacity'],capacity:['roomId','capacity'],
  disable:['roomId'],enable:['roomId']
 };
@@ -72,6 +73,7 @@ export function venueStore(db,{principals,coordinators}){
   const key=randomUUID();
   db.prepare('INSERT INTO venues(venue_id,name,zone) VALUES(?,?,?)').run(key,clean(c.name,100),zone);
   db.prepare('INSERT INTO venue_profiles VALUES(?,?,?,?)').run(key,club,alias,clean(c.address,200));
+  registerId(db,c.manager,c);
   addRoom(key,c);
   db.prepare("INSERT INTO memberships VALUES(?,?,'Administrador',1)").run(key,c.manager);
   return key;
@@ -106,7 +108,7 @@ export function venueStore(db,{principals,coordinators}){
    check(Object.hasOwn(fields,action)&&(action==='create')===(scope===''),'Acción incorrecta.');
    check(Object.keys(c).every(k=>['action','revision','requestId',...fields[action]].includes(k)),'Campo inesperado.');
    check(Number.isSafeInteger(revision)&&revision>=0,'Revisión inválida.');
-   const fingerprint=sha256(JSON.stringify([scope,Object.entries(c).sort(([a],[b])=>a.localeCompare(b))]));
+   const fingerprint=sha256(JSON.stringify([scope,Object.entries(c).filter(([k])=>k!=='idValue').sort(([a],[b])=>a.localeCompare(b))]));
    const prior=db.prepare('SELECT * FROM venue_log WHERE actor=? AND request_id=?').get(actor,id(requestId));
    if(prior){
     check(prior.fingerprint===fingerprint,'Solicitud reutilizada con otros datos.',409);

@@ -1,0 +1,14 @@
+.venue-app{--red:#a2162d;border-top:5px solid var(--red);min-height:100vh}
+.venue-app.azul{--red:#174572}.venue-app.pino{--red:#135947}.venue-app.ciruela{--red:#66245b}
+.venue-app .brand{font-size:1.06rem;letter-spacing:-.03em}.venue-app .brand img{object-fit:contain}
+.venue-app header{gap:.6rem}.venue-app header a,.venue-app .tools a{font-size:.94rem;border:0;padding:.5rem 0;color:var(--red)}
+.venue-app .mast{padding:1.6rem 0}.venue-app .clock{display:none}
+.venue-app .meta{color:var(--red)}.venue-app .tools{gap:1rem}
+.venue-app nav [aria-current]{background:var(--red);color:white}
+.venue-app details p{line-height:1.55;margin:.65rem 0}.venue-app summary,.install summary{cursor:pointer;font-weight:700;padding:.7rem 0;min-height:44px}
+.install{max-width:100%;font-size:1rem;letter-spacing:0;text-transform:none}
+.install[open]{flex-basis:100%;max-width:40rem}.install p{font-weight:400}
+.venue-app .film-more{margin-top:1rem;border-top:1px solid var(--line)}
+.venue-app .film-more a{margin:.3rem .3rem 0 0}
+@media(max-width:580px){.venue-app h1{font-size:2.05rem}.venue-app .mast{padding:1.1rem 0}.venue-app nav{gap:.4rem}.venue-app nav a{font-size:.87rem;padding:.55rem}.venue-app .heading h2{font-size:1.15rem}.venue-app nav form{flex-wrap:wrap}.venue-app .brand{max-width:100%}.venue-app .brand b{min-width:0}}
+.venue-link,.venue-link:visited{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:.22em}.venue-link:focus-visible{outline:3px solid #fcda82;outline-offset:2px}

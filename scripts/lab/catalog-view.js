@@ -18,6 +18,8 @@ function catalogView(s,q,{field,form,hidden,link,route,editing,today}){
  const text=(key,label,size)=>`<label>${label}<textarea name="${key}" maxlength="${size}" rows="3">${esc(record[key]||'')}</textarea></label>`;
  const url=(key,title)=>field(key,title,record[key],'url','maxlength="600" placeholder="https://"');
  let fields=type+field(film?'title':'name',film?'Título':'Nombre',film?record.title:record.name,'text','required maxlength="'+(film?100:80)+'"');
+ if(kind==='people')fields+=editing?'<p>La edición no cambia la identificación ni los permisos.</p>':
+  '<label>Función de ensayo<select name="duty"><option value="manager">Responsable</option><option value="operator">Operador</option></select></label>'+idFields();
  if(film)fields+=`<div class="pair">${field('year','Año',record.year??today.slice(0,4),'number','required min="1888" max="2199"')}${field('minutes','Duración (min)',record.minutes??90,'number','required min="1" max="360"')}</div>
  <details ${editing?'open':''}><summary>Ficha, imagen y tráiler</summary>
  ${field('rating','Clasificación',record.rating,'text','maxlength="20"')}${field('tmdb','ID de TMDB',record.tmdb,'text','maxlength="12" inputmode="numeric"')}
@@ -38,7 +40,7 @@ function catalogView(s,q,{field,form,hidden,link,route,editing,today}){
   const detail=film?[r.year,r.minutes+' min',r.rating].filter(Boolean).join(' · '):
    cycle?[r.start&&r.start+' – '+r.end,r.description].filter(Boolean).join(' · '):
    kind==='tariffs'?(r.price?money(r.price):'Entrada libre'):
-   kind==='clubs'?s.sites.filter(v=>v.clubId===r.id).length+' sedes':r.note;
+   kind==='clubs'?s.sites.filter(v=>v.clubId===r.id).length+' sedes':kind==='people'?[r.duty==='operator'?'Operador':'Responsable',r.note].filter(Boolean).join(' · '):r.note;
   const image=film?r.poster:r.image;
   return `<article class="box entryCard" data-title="${esc(title(r))} ${r.year||''}">
    ${image?'<img src="'+esc(image)+'" alt="" referrerpolicy="no-referrer" loading="lazy">':''}

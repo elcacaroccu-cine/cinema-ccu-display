@@ -1,3 +1,4 @@
+import {idFields} from './identification.js';
 import {pageLinks} from './pages.mjs';
 import {esc} from '../../dist/scripts/util.js';
 
@@ -30,7 +31,7 @@ export function venuePanel(view,form,coordinator){
    <fieldset><legend>3 · Primera sala y responsable</legend>${room}
     ${input('Cuenta del administrador local','manager',150,'','placeholder="apoyo"')}
     <small>Prueba con apoyo o visitante. Usa solo datos ficticios.</small></fieldset>
-   <button name="action" value="create">Guardar sede</button>`)}`;
+   ${idFields(true)}<button name="action" value="create">Guardar sede</button>`)}`;
  return `<h1>${esc(v.name)}</h1><nav>${coordinator?'<a href="/sedes">Cineclubes y sedes</a>':''}
   <a href="/sede/${v.venue_id}">Usuarios de esta sede</a><a href="/">Inicio</a>${pageLinks(v)}</nav>
   <p>${esc(v.club)} · ${esc(v.alias)} · ${esc(v.zone)}</p>

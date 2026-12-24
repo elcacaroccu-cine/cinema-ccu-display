@@ -704,3 +704,25 @@ Pruebas funcionales pendientes para la implementación, con datos ficticios.
 - Rechazar en el servidor la ausencia de valor, los espacios en blanco, los tipos desconocidos y el envío de más de un identificador.
 - Comprobar que el identificador no permite iniciar sesión, cambiar de rol ni consultar datos de otra sede.
 - Verificar instalación y consulta sin identificación y ausencia del dato en las vistas públicas, QR, URL, exportaciones de asistencia y registros técnicos.
+
+## 18.2 · Preparación y alta de ensayo · 24 de diciembre
+
+Base parcial del PR #32. El primer arranque no encontró la muestra multisede y los recorridos de cultura y derechos. Se recuperaron los originales de la misma revisión. Al completar la copia, 134/135 y, al restaurar el recorrido de derechos, 13/13 en su archivo. El Worker de partida coincide con la huella de v6.
+
+En Node 24.24.0 se ejecutó `node --test --test-reporter=tap tests/{access,venues,laboratory,isolation,pages,network,distribution}.test.mjs`. Primera pasada 78/79. Una comprobación prohibía incluso el nuevo script externo local que limpia el campo. Se permitió exclusivamente ese elemento y se añadió el caso de reutilización sin recaptura. Segunda pasada 80/80.
+
+## 18.2 · Aplicaciones y publicación privada · 24 de diciembre de 2026
+
+Revisión de código `abc68c4` sobre `51e7350`. Copia parcial verificada del repositorio. Se ejecutaron los 13 archivos disponibles para este alcance, no toda la batería histórica. Orden reproducible en un checkout completo con Bash y cada versión de Node.
+
+```sh
+node --test --test-reporter=tap tests/{access,apps,central,culture,distribution,isolation,laboratory,network,pages,rights,scalability,users,venues}.test.mjs
+node scripts/lab/build.mjs /tmp/cinema-lab.mjs
+sha256sum /tmp/cinema-lab.mjs
+```
+
+- Primer recorrido de integración 67/67. Regresión final Node 22.24.0 y 24.24.0, 141/141 en cada uno sin omisiones. Incluye identificación, aislamiento simulado, derechos, suspensión, creación y edición, iconos, red, carteleras y escalabilidad. No mide capacidad del servicio alojado.
+- Comparación binaria idéntica, SHA-256 `13faf0b155114acb410e96101bc65df8a77265133851ac52d38ea585882d9076`. El Worker pasó de 169 696 a 241 100 bytes sin comprimir. Incluye el módulo QR local MIT, entregado al generar el QR. No es peso de transferencia de la página. La base v6 coincidió con `5432ca0acc32d39f4680d45e2b290f8263060f934aa9cfba4ce40c838f6a4403`.
+- Chromium local temporal. El ejecutable inicial no estaba disponible y se volvió a extraer antes de repetir el recorrido. Crear Aurora con icono, abrir sus detalles, leer su QR mediante jsQR y comprobar destino exacto. Cambiar de tipo de identificación limpia el valor. Cero errores de instalabilidad en Aurora, Horizonte y red, con ámbitos separados. Sin desbordamiento horizontal en esas tres vistas, lobby Del Valle y Sedes a 320 × 640, 390 × 844 y 1366 × 768. La navegación sin conexión devolvió el aviso 503 previsto. Se corrigió el contraste del enlace de sede y se comprobó el foco, texto blanco y altura de 44 px. Se repitieron las dos regresiones y el recorrido tras el ajuste.
+- En la fuente privada, `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` validaron el módulo. Sites confirmó despliegue v7 exitoso, misma política privada y dos visitantes. Lectura de lab_head con secuencias 1, 2 y 3 antes y después. No se modificaron registros para probar la versión alojada.
+- En Chrome con sesión autorizada, abrir la red y las dos sedes. Se observaron 5 funciones en conjunto, 3 en Horizonte y 2 en Del Valle, y «Instalar ahora» en las tres. En Sedes se generaron tres QR de 540 px con enlaces de descarga. En Catálogos → Responsables se vieron ambos roles y los tres tipos de identificación. La lectura del QR y las escrituras se probaron solo en local. Sin instalación física, sin verificación institucional ni validación cruzada de cuentas alojadas.

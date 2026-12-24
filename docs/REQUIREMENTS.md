@@ -329,7 +329,7 @@ Se reutilizan el Worker, los estilos y el historial del navegador. Los riesgos s
 
 ## ID-01 para responsables y operadores de sede
 
-**18.2 · Requisito registrado el 24 de diciembre de 2026. Pendiente de implementación.**
+**18.2 · Captura de ensayo en el laboratorio v7. Verificación institucional pendiente.**
 
 En el [alta de usuarios de sede](USER_ACCESS.md), la persona responsable u operadora debe identificarse con **uno** de los siguientes datos.
 
@@ -344,3 +344,7 @@ El dato corresponde a la persona. Mantener separado el identificador interno de 
 La consulta y la instalación de las aplicaciones informativas, tanto locales como de la red, seguirán sin pedir estos datos. Restringir la consulta del identificador al personal autorizado para verificarlo. Excluirlo de la cartelera, el lobby, los QR, las URL, los informes de asistencia, las exportaciones públicas y los registros técnicos.
 
 Antes de recopilar datos reales, definir la finalidad, los permisos de consulta, el plazo de conservación y el tratamiento de las cuentas existentes. Probar con datos ficticios. Este registro no modifica las cuentas actuales.
+
+## Aplicaciones por sede y general · 18.2
+
+Cada sede activa dispone de su enlace y QR, identidad de instalación, nombre, imagen, color, ubicación, redes y cartelera propia. La aplicación general reúne la programación accesible y enlaza cada sede. Mantener un único origen de programación, la vigencia de derechos y los permisos por sede. No incluir controles administrativos, números de identificación ni datos de sesión en los QR. [Ensayo privado v7](APPS_18_2.md). La apertura pública y las pruebas en dispositivos quedan pendientes.

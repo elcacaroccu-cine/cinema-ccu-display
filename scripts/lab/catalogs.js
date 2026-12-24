@@ -91,6 +91,10 @@ function saveCatalog(s,p){
  const name=cleanLab(p.name,80),norm=catalogKey(name);
  requireLab(norm&&!list.some(x=>x!==old&&catalogKey(x.name)===norm),'Ese nombre ya está registrado. Revisa también los archivados.');
  const fields={name};
+ if(kind==='people'&&!old){
+  fields.identification=idKindOf(p,false,requireLab);
+  requireLab(!p.duty||['manager','operator'].includes(p.duty));fields.duty=p.duty||'manager';
+ }
  if(kind==='tariffs')fields.price=integer(p.price,5000);
  if(kind==='cycles'){
   fields.start=p.start||'';fields.end=p.end||'';

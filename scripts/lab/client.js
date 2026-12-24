@@ -12,7 +12,9 @@ for(const form of document.querySelectorAll('form[method="post"]'))form.addEvent
  if(!message){message=document.createElement('p');message.setAttribute('role','alert');form.append(message)}
  message.textContent='Guardando…';
  try{
-  const r=await fetch(form.action,{method:'POST',body:new URLSearchParams(new FormData(form)),headers:{'X-CCU':'ensayo'},redirect:'error'});
+  const params=new URLSearchParams(new FormData(form));
+  try{await appIcon(form,params)}catch(e){message.textContent=e.name==='Error'?e.message:'No se pudo leer la imagen. Revisa el archivo.';return}
+  const r=await fetch(form.action,{method:'POST',body:params,headers:{'X-CCU':'ensayo'},redirect:'error'});
   const data=await r.json();
   if(!r.ok){message.textContent=data.error;return}
   location.assign(data.url);
