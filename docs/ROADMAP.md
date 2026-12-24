@@ -223,3 +223,7 @@ Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites.
 [Versión 6 publicada y probada en D1](ISOLATION.md). Comprobada la edición independiente desde una cuenta. Pendiente la comparación alojada entre cuentas autorizadas. La etapa 19 sigue detenida.
 
 **24 de diciembre de 2026 · 18.1.** Acceso de visita autorizado en el laboratorio privado. Faltan la identificación de las sesiones independientes, asignación por sede y comprobación de permisos en el alojamiento. La etapa 19 sigue pendiente.
+
+### 18.2 · Requisito de alta por sede
+
+[ID-01](REQUIREMENTS.md#id-01-para-responsables-y-operadores-de-sede) amplía el alta de la etapa 10. Antes del piloto, verificar que el responsable u operador pueda usar un solo identificador, que se conserven los permisos por sede y que el público pueda instalar y consultar la aplicación sin identificarse. Pendiente de implementación. Continúa abierta la verificación de la etapa 18.1.
