@@ -704,3 +704,9 @@ Pruebas funcionales pendientes para la implementación, con datos ficticios.
 - Rechazar en el servidor la ausencia de valor, los espacios en blanco, los tipos desconocidos y el envío de más de un identificador.
 - Comprobar que el identificador no permite iniciar sesión, cambiar de rol ni consultar datos de otra sede.
 - Verificar instalación y consulta sin identificación y ausencia del dato en las vistas públicas, QR, URL, exportaciones de asistencia y registros técnicos.
+
+## 18.2 · Preparación y alta de ensayo · 24 de diciembre
+
+Base parcial del PR #32. El primer arranque no encontró la muestra multisede y los recorridos de cultura y derechos. Se recuperaron los originales de la misma revisión. Al completar la copia, 134/135 y, al restaurar el recorrido de derechos, 13/13 en su archivo. El Worker de partida coincide con la huella de v6.
+
+En Node 24.24.0 se ejecutó `node --test --test-reporter=tap tests/{access,venues,laboratory,isolation,pages,network,distribution}.test.mjs`. Primera pasada 78/79. Una comprobación prohibía incluso el nuevo script externo local que limpia el campo. Se permitió exclusivamente ese elemento y se añadió el caso de reutilización sin recaptura. Segunda pasada 80/80.

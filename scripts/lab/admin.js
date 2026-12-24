@@ -132,7 +132,7 @@ function adminLab(s,rev,today,q,minute,assigned){
    field('name','Nombre de la sede',x.name,'text','required maxlength="55"')+
    select('clubId','Cineclub o institución',[['','Nuevo cineclub'],...options(s.clubs)],x.clubId)+
    field('club','Nombre del cineclub nuevo','','text','maxlength="80"')+
-   select('manager','Responsable de ensayo',[['','Sin asignar'],...options(s.people)],x.manager)+
+   select('manager','Responsable de ensayo',[['','Sin asignar'],...options(s.people.filter(r=>r.duty!=='operator'))],x.manager)+
    field('contact','Contacto público de ensayo',x.contact)+field('map','Enlace HTTPS al mapa',x.map,'url')+field('logo','Enlace HTTPS al logotipo',x.logo,'url')+
    field('address','Ubicación',x.address,'text','maxlength="110" '+(creating?'required':''))+
    (creating?field('slug','Identificador del enlace (opcional)','','text','maxlength="50" placeholder="ejemplo-centro"')+'<p>Si lo dejas vacío, se genera a partir del nombre. El enlace será permanente.</p>':'<p>Enlace fijo · '+esc(path)+'</p>')+

@@ -50,7 +50,7 @@ test('13 · A cycle pins ordered revisions, independent destinations and unchang
 });
 test('13 · A second site of the same club receives only explicitly addressed offers',t=>{
  const {central,center,changeAt,view,venues}=fixture(t);
- const key=venues.change(net,'',{action:'create',revision:0,requestId:'new',club:a,newClub:'',
+ const key=venues.change(net,'',{action:'create',idKind:'worker',idValue:'000DEMO',revision:0,requestId:'new',club:a,newClub:'',
   alias:'otra',name:'Otra sala',address:'Patio',manager:'apoyo',room:'1',capacity:'60',zone:'America/Mexico_City'}).key;
  central({...send,venues:[key]});
  const offer=center().offers[0].offer;
@@ -75,7 +75,7 @@ test('13 · Validate membership, ownership, forbidden roles and suspension even 
  access.change(a,admin,{action:'suspend',target:op,requestId:'stop',revision:0});
  assert.throws(()=>change(op,a,c),{status:403});
  assert.throws(()=>view(op,a),{status:403});
- access.change(a,admin,{action:'add',target:'apoyo',requestId:'viewer',role:'Consulta',revision:1});
+ access.change(a,admin,{action:'add',idKind:'worker',idValue:'000DEMO',target:'apoyo',requestId:'viewer',role:'Consulta',revision:1});
  assert.throws(()=>view('apoyo',a),{status:403});
 });
 test('13 · Atomic rollback for missing, repeated or oversized destinations and titles',t=>{
@@ -151,7 +151,7 @@ test('13 · Twenty venues receive the same reference without copying the movie',
  const {venues,central,center,db}=fixture(t);
  const sites=[a,b];
  for(let i=0;i<18;i++){
-  const {key}=venues.change(net,'',{action:'create',revision:i,requestId:'n'+i,club:a,newClub:'',
+  const {key}=venues.change(net,'',{action:'create',idKind:'worker',idValue:'000DEMO',revision:i,requestId:'n'+i,club:a,newClub:'',
    alias:'prueba-'+i,name:'Sede '+i,address:'Patio',manager:'apoyo',room:'1',capacity:'60',zone:'America/Mexico_City'});
   sites.push(key);
  }

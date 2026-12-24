@@ -47,7 +47,7 @@ test('12 · Local midnight and rollover follow each site',t=>{
 });
 test('12 · Two new venues in one club receive independent pages before and after scheduling',t=>{
  const {settings:s,program,read}=fixture(t);
- const data={action:'create',revision:0,requestId:'one',club:'',newClub:'Nube',alias:'nube-sur',
+ const data={action:'create',idKind:'worker',idValue:'000DEMO',revision:0,requestId:'one',club:'',newClub:'Nube',alias:'nube-sur',
   name:'Sede Sur',address:'Patio',manager:'apoyo',room:'1',capacity:'60',zone:'America/Mexico_City'};
  const {key}=s.change(central,'',data);
  const club=s.view(central).clubs.find(c=>c.name==='Nube').club_id;

@@ -27,7 +27,7 @@ function fixture(t,published=[a,b],clock=now){
 
 test('15 · Only explicitly listed venues, even on creation in the same club',t=>{
  const {snapshot,settings}=fixture(t,[a,a,'missing']);
- settings.change('coordinacion','',{action:'create',revision:0,requestId:'one',club:a,newClub:'',alias:'private',
+ settings.change('coordinacion','',{action:'create',idKind:'worker',idValue:'000DEMO',revision:0,requestId:'one',club:a,newClub:'',alias:'private',
   name:'Sede interna',address:'Patio',manager:'apoyo',room:'1',capacity:'60',zone:'America/Mexico_City'});
  assert.deepEqual(snapshot().sites.map(s=>s.alias),[a]);
  assert.deepEqual(fixture(t,[]).snapshot().sites,[]);

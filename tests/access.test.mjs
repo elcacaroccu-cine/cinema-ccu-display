@@ -17,7 +17,7 @@ function fixture(t){
  return {db,s,access,file,dir};
 }
 function cmd(revision,action='add',role,target=staff){
- return {target,revision,action,...role&&{role},requestId:'request-'+revision};
+ return {target,revision,action,...action==='add'&&{idKind:'student',idValue:'000DEMO'},...role&&{role},requestId:'request-'+revision};
 }
 
 test('10 · Membership lifecycle, audit and immediate loss of programming privileges',t=>{
@@ -155,7 +155,9 @@ test('10 · Local panel requires authentication and renders forms restricted to 
  assert.match(markup,/lang="es"/);
  assert.match(markup,/aria-label="Alta de acceso"/);
  assert.match(markup,/<label>Rol<select name="role">/);
- assert.doesNotMatch(markup,/admin-demo-b|claveTemporal|<script/i);
+ const script='<script defer src="/identification.js"></script>';
+ assert.ok(markup.includes(script));
+ assert.doesNotMatch(markup.replace(script,''),/admin-demo-b|claveTemporal|<script/i);
  const net=await (await get(network,route)).text();
  assert.match(net,/Designar responsable/);
  assert.doesNotMatch(net,/admin-demo-a|operador|Actividad reciente/);
@@ -192,4 +194,17 @@ test('10 · Invalid origins, foreign headers, wrong type, oversized and repeated
  assert.equal((await get(admin,route,{...body,target:'a'.repeat(4200)})).status,413);
  assert.equal((await get(admin,route,[...Object.entries(body),['target','visitante']])).status,400);
  assert.equal((await get(admin,route,body)).status,303);
+});
+
+test('18.2 · ID-01 rechaza altas vacías y solo conserva la clase en el directorio de ensayo',t=>{
+ const {db,access}=fixture(t);
+ const grant=cmd(0,'add','Consulta');
+ for(const fields of [{idValue:'  '},{idKind:'otro'},{idKind:'curp'},{idKind:'known',idValue:''},{curp:'segundo'}]){
+  assert.throws(()=>access.change(a,admin,{...grant,...fields}),{status:400});
+ }
+ access.change(a,admin,grant);
+ access.change(b,other,{...grant,idKind:'known',idValue:''});
+ assert.equal(db.prepare('SELECT count(*) n FROM rehearsal_id').get().n,1);
+ assert.doesNotMatch(JSON.stringify(access.list(a,admin)),/000DEMO|idValue|student/);
+ assert.throws(()=>access.places('000DEMO'),{status:403});
 });

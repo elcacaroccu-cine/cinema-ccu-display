@@ -65,7 +65,10 @@ async function handleLab(req,env){
   const raw=await req.text();
   requireLab(new TextEncoder().encode(raw).length<=65536,'Formulario demasiado largo.',413);
   const parsed=new URLSearchParams(raw);
+  for(const key of ['idKind','idValue'])requireLab(parsed.getAll(key).length<=1,'Indica una sola identificación.');
   p=Object.fromEntries(parsed);
+  if(p.op==='catalog'&&p.kind==='people')requireLab(Object.keys(p).every(k=>
+   ['op','role','alias','id','rev','tab','kind','name','duty','note','idKind','idValue'].includes(k)),'Campo inesperado.');
   for(const key of ['targets','weekdays'])if(parsed.has(key))p[key]=parsed.getAll(key).filter(Boolean).join(',');
   if(assigned)requireLab(p.alias===assigned&&p.role===assigned&&['show','remove','accept','decline','attendance'].includes(p.op),
     'Acción no permitida en esta sede.',403);
