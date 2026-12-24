@@ -13,12 +13,13 @@ const config=JSON.stringify({owner,operators:{[await lab.digestLab('a')]:'horizo
 const urls={a:'/cartelera/horizonte/lobby/',b:'/cartelera/valle/lobby/'};
 const obs='?vista=observatorio&desde='+yesterday+'&hasta='+yesterday;
 function fixture(t,trace){
+ const access=JSON.parse(config);
  const DB=localD1(trace);
  t.after(()=>DB.close());
  const send=(user,path='/',fields)=>lab.default.fetch(new Request(origin+path,{
   headers:{'oai-authenticated-user-id':user,Origin:origin,'X-CCU':'ensayo'},
   ...fields&&{method:'POST',body:new URLSearchParams(fields)}
- }),{DB,LAB_ACCESS:config});
+ }),{DB,LAB_ACCESS:JSON.stringify(access)});
  const post=(user,data,query='')=>send(user,'/guardar'+query,data);
  const html=async(user,path)=>{
   const response=await send(user,path);
@@ -26,7 +27,7 @@ function fixture(t,trace){
   return response.text();
  };
  const version=async user=>(await html(user,urls[user])).match(/data-version="(\w+)"/)[1];
- return {DB,send,post,html,version};
+ return {DB,send,post,html,version,access};
 }
 function show(alias,price=31,rev=1){
  const id=alias+'-rio';
@@ -183,3 +184,26 @@ test('18.1 · si falla la escritura final, retroceden también las revisiones',a
  assert.deepEqual(await saveVenueCopy(DB,owner,'horizonte'),before);
  assert.equal((await post('a',capture('horizonte'),obs)).status,200);
 });
+
+for(const [user,other] of [['a','b'],['b','a']]){
+ test('18.1 · revocar un operador conserva la otra sede y Coordinación · '+user,async t=>{
+  const {access,send,post}=fixture(t);
+  const key=await lab.digestLab(user);
+  const mine=access.operators[key],foreign=access.operators[await lab.digestLab(other)];
+  const csv=site=>'/'+obs+'&csv=1&scope='+site;
+  const report=await send(user,csv(mine));
+  assert.equal(report.status,200);
+  assert.match(report.headers.get('content-type'),/csv/);
+  assert.equal((await send(user,csv(foreign))).status,403);
+  assert.equal((await send(user,urls[other])).status,403);
+  assert.equal((await post(user,show(foreign))).status,403);
+  assert.equal((await post(user,show(mine))).status,200);
+  delete access.operators[key];
+  for(const path of ['/',urls[user],csv(mine),'/red/agenda.json']){
+   assert.equal((await send(user,path)).status,403,path);
+  }
+  assert.equal((await post(user,show(mine,35,2))).status,403);
+  assert.equal((await send(other,urls[other])).status,200);
+  assert.equal((await send('root')).status,200);
+ });
+}

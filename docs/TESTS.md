@@ -686,3 +686,10 @@ Rama `ops/18-1-validacion-privada-2026-12-23`. Código `90be551` del PR #30. Sol
 | D1 y registros | lab_v1 mantuvo las dos filas y las revisiones visibles. lab_head mostró tres ámbitos incluyendo la muestra, lab_venue seis filas y lab_report 32 informes exclusivamente de muestra. Se comprobaron los enlaces de los 12 periodos, las 32 claves únicas y 1 798 asistencias ficticias. La consulta de errores de los diez minutos previos devolvió cero eventos. |
 
 Sin prueba alojada entre dos cuentas distintas. Una sola persona titular, sin editores, grupos ni visitantes externos. Sin carga masiva alojada, dispositivos físicos, restauración remota ni copia completa de los documentos anteriores. [Condiciones y reversión](ISOLATION.md).
+
+## 24 de diciembre de 2026 · Validación de acceso de 18.1
+
+- En Sites se comprobó la v6 activa. Al consultar de nuevo la audiencia tras las invitaciones autorizadas, seguía privada, con la cuenta titular, dos visitantes externos y ningún editor adicional. No consta recepción del correo ni inicio de sesión por esta comprobación. No se copiaron credenciales o roles de la versión pública.
+- Se recuperaron los archivos de la rama en e7ea14c. La primera compilación local de la copia parcial falló por faltar dist/scripts/media-signature.js. Se recuperó el archivo de la misma revisión y se verificó su contenido contra GitHub. Node 24.24.0, `node --test --test-reporter=tap tests/{laboratory,isolation}.test.mjs` antes del cambio 37/37. Después 39/39 en 1,612 s, sin omisiones. Las dos pruebas adicionales comprueban acceso por sede, CSV, escritura, revocación y continuidad del otro operador y Coordinación, con identidades sintéticas y SQLite en memoria.
+- `node scripts/lab/build.mjs check.mjs`, `cmp` y `sha256sum` confirmaron que el Worker conserva la suma registrada el 23 de diciembre. No se repitió la suite completa ni Node 22 en esta comprobación.
+- D1 conservaba los tres ámbitos y las revisiones observadas antes de la invitación. Sin asignación compartida activa. Pendiente la prueba con dos sesiones reales. [Alcance y reversión](ISOLATION.md).

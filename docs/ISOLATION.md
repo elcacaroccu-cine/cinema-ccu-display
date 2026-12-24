@@ -93,3 +93,11 @@ La validación en Chrome utilizó el formulario de corrección de dos informes d
 **Pendiente de verificación entre cuentas.** La audiencia solo contiene al titular y la asignación compartida no está configurada. El cambio de perfil de la interfaz permite ensayar una sede con esa misma identidad. Los resultados con operadores distintos siguen siendo locales. Para una verificación de permisos alojada se necesita una segunda identidad autorizada, una asignación explícita a la sede de prueba, la configuración privada del servidor y sesiones separadas. Comprobar la lectura y escritura permitidas, la denegación en la otra sede, el alcance de la exportación CSV y la revocación sin modificar la cartelera pública. No se enviaron invitaciones ni se concedieron permisos.
 
 Reversión. La v5 puede ignorar las escrituras en las nuevas tablas. Detener primero las ediciones, conservar ambas estructuras y extraer los cambios desde la revisión de corte, incluida la muestra. Solo después de verificar una copia reconciliada en aislamiento y obtener autorización para el despliegue, restaurar una versión compatible. La reversión no se ejecutó. [Evidencias](TESTS.md).
+
+## 24 de diciembre de 2026 · Preparación de la prueba de permisos
+
+Objetivo. Ensayar lectura, escritura, exportación y revocación en ambas sedes ficticias de 18.1, sin copiar usuarios, expedientes ni permisos de producción. Se conserva la aplicación v6. Solo se modifica la prueba local con Node y SQLite en memoria. Sin dependencias nuevas ni cambios de esquema.
+
+Riesgo. La autorización para visitar el sitio no otorga un rol compartido. El identificador de una invitación y el correo no sirven para deducir el identificador autenticado dentro del laboratorio. No inferir identidades por el orden de llegada. Comprobar la correspondencia de cada sesión antes de activar la asignación privada. Hasta entonces, cada visitante que entre dispone de un espacio de ensayo propio.
+
+Reversión. Revertir el cambio de pruebas en rama mediante un commit nuevo. La retirada de visitantes se gestiona por separado en la audiencia privada, únicamente bajo autorización. Si se activa la colaboración, revocar también la asignación en el servidor y comprobar la denegación con las sesiones previas. Conservar el acceso del titular y los datos.

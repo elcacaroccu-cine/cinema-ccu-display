@@ -207,3 +207,7 @@ Se separaron las sedes y los informes, se acotaron los conflictos de edición y 
 ## 23 de diciembre de 2026 · Laboratorio privado v6
 
 Publicación autorizada de 18.1 con acceso limitado a la cuenta titular. Se verificaron el funcionamiento del panel y el lobby, los informes de la muestra en la base alojada y el manejo de conflictos. Sin cambios en producción. La prueba entre cuentas sigue pendiente. [Registro de pruebas](TESTS.md).
+
+## 24 de diciembre de 2026 · Permisos de ensayo
+
+Se registraron las invitaciones privadas autorizadas y se añadieron dos pruebas de revocación en memoria. Sin cambios en el programa publicado ni en la audiencia de producción.
