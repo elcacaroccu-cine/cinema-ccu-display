@@ -1,0 +1,9 @@
+# 18.3.1 · Aplicación para visitantes del CCU
+
+28 de diciembre de 2026. Alcance previo a la intervención. Rama independiente desde c1c569e, base de la entrega pública de Sites 29 (de17678). El Worker de esa base recompilado con node scripts/build-worker.mjs coincide byte por byte con la fuente de Sites. La rama multisede se mantiene fuera de esta entrega.
+
+Objetivo. Facilitar la visita al CCU, regresar a la cartelera y compartir la aplicación. Conservar programación, estreno por periodo, carteles, renta, redes, accesibilidad, enlaces y créditos. Añadir una imagen editorial ilustrativa independiente de la película destacada. Respetar los destinos del QR administrable y del lobby. Sin formularios de identidad, cambios de datos ni dependencias de pago.
+
+Riesgos. El mapa abre un tercero solo por acción de la persona. Usar la dirección oficial, sin prometer servicios ni rutas de transporte sin verificar. Evitar que el QR o el enlace compartido incluyan sesiones, búsquedas, rutas de edición o datos personales. Mantener el ámbito de caché de la aplicación y verificar la actualización y el uso sin conexión. Revisar peso, foco y anchos móviles.
+
+La publicación general sigue bloqueada por RELEASE_GATE.json. Antes de desplegar, verificar protección de ramas, nueva copia independiente D1/R2, restauración del corte, ensayo autenticado con roles distintos y autorización específica del titular. Reversión antes del despliegue mediante cierre del borrador o nuevo commit. Después, con autorización, volver al artefacto de Sites 29, comprobar actualización de caché en clientes existentes y revisar app, administración y lobby. No reponer datos por un cambio visual.

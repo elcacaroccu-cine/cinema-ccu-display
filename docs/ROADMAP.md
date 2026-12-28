@@ -141,3 +141,7 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## Entrega 11.1 · 17 de diciembre de 2026
 
 [Publicación verificada en Sites 29](RELEASE_11_1.md) del alcance 03–07. La tabla recoge el estado vigente y las anotaciones anteriores conservan su contexto histórico. Se mantienen 08–11 en aislamiento y 12 sin iniciar. La autorización puntual se agotó con esta entrega.
+
+### 18.3.1 · Candidata independiente para la aplicación pública
+
+Rama desde la publicación 11.1, fuera de la línea multisede. Mantener las etapas originales 00–20 y la planificación de 18.4–18.8 en la rama multisede. [Alcance y reversión](PUBLICA_18_3_1.md). Pendiente de ensayo alojado y publicación.

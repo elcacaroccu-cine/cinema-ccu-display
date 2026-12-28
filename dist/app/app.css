@@ -52,3 +52,39 @@
  .visitActions{align-items:stretch}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Visita y navegación de la aplicación pública */
+html{scroll-padding-top:68px}
+.shortcuts,.shareActions{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
+.shortcuts{position:sticky;top:0;z-index:9;background:white;border-block:1px solid var(--line);font-size:.9rem}
+.shortcuts a,.shortcuts button,.visitGrid a,.sharing a{display:inline-flex;align-items:center;min-height:44px;color:#90172a;font-weight:650;text-underline-offset:4px}
+.shortcuts a,.shortcuts button{background:white;text-decoration:none;border:0;padding:0}
+.shortcuts a:nth-last-child(2){margin-left:auto}
+.shortcuts a:hover,.shortcuts button:hover{text-decoration:underline}
+.shortcuts [hidden],.sharing [hidden]{display:none}
+.visitCover{position:relative;isolation:isolate;overflow:hidden;background:#100e0f;color:white;display:flex;align-items:end;min-height:clamp(190px,23vw,320px);padding:clamp(20px,4vw,56px)}
+.visitCover img,.visitCover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.visitCover:after{content:"";z-index:-1;background:linear-gradient(85deg,#0c0809ed,transparent 90%)}
+.visitCover .eyebrow{color:#ffe3ba}
+.visitCover h2,.sharing h2{font:400 clamp(2rem,4vw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:8px 0}
+.visitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:32px}
+.visitGrid h3{font-size:1.18rem;margin:0}
+.visitGrid p,.sharing p{color:#48494c;max-width:52ch}
+.sharing{display:flex;justify-content:space-between;align-items:center;padding:32px clamp(16px,4vw,54px);background:#f7f4ef;gap:24px}
+.sharing>div{min-width:0}
+.sharing .qrLink{flex-direction:column;gap:10px;flex-shrink:0}
+.sharing .qrLink img{background:white}
+.sharing #publicLink{font-size:.9rem;overflow-wrap:anywhere;display:block;padding-block:12px}
+#shareStatus{margin:0}
+.shortcuts :focus-visible,.visit :focus-visible,.sharing :focus-visible{outline:3px solid #135dac;outline-offset:2px}
+@media(max-width:760px){
+ .visitGrid{grid-template-columns:1fr;gap:12px;padding-top:22px}
+ .visitGrid>div+div{border-top:1px solid var(--line);padding-top:18px}
+ .visitGrid p{margin:8px 0}
+ .sharing{flex-direction:column;align-items:stretch}
+ .shortcuts{font-size:.825rem;gap:0 10px;justify-content:space-between}
+ .shortcuts a:nth-last-child(2){margin-left:0}
+ .visitCover:after{background:linear-gradient(0deg,#10090af5,transparent 95%)}
+}
+@media(max-width:340px){.shortcuts{font-size:.78rem;gap:0 4px}}
+@media(max-height:420px){.shortcuts{position:static}}

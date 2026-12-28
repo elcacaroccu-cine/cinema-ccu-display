@@ -5,10 +5,14 @@
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cinema CCU"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; media-src https://cinema-ccu-display.diosdelcine.chatgpt.site; connect-src 'self' https://cinema-ccu-display.diosdelcine.chatgpt.site; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>Cinema CCU · Cine para encontrarnos</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./cinema-icon-192.png"><link rel="apple-touch-icon" href="./cinema-icon-180.png"><link rel="stylesheet" href="./app.css"><script defer src="./startup.js"></script><script type="module" src="./app.js"></script>
-</head><body>
+<script defer src="./visita.js"></script></head><body id="inicio">
 <a class="skip" href="#cartelera">Ir a la cartelera</a>
 <header class="brand"><a class="brandLink" href="./" aria-label="Cinema CCU, inicio"><span class="brandCrop"><img src="./brand-original.png" alt="Cinema CCU" width="1920" height="1080"></span><span class="brandDescriptor">Salas de Cine de Arte<br>BUAP · Puebla</span></a><div class="brandTools"><a class="facebookShortcut" href="https://www.facebook.com/salasdecinedearte/" target="_blank" rel="noopener noreferrer" aria-label="Cinema CCU en Facebook"><img src="./facebook.svg" width="40" height="40" alt=""></a><button id="install" class="install" type="button">Instalar app</button></div></header>
 <main>
+<nav class="shortcuts" aria-label="Navegación rápida">
+<a href="#inicio">Inicio</a><button hidden id="backSection" type="button">← Volver</button>
+<a href="#visita">Tu visita</a><a href="#compartir">Compartir</a>
+</nav>
 <section id="featured" class="featured" aria-label="Película destacada"><div class="featureCopy"><p class="eyebrow">Salas de Cine de Arte · BUAP</p><h1>Cine para<br>encontrarnos.</h1><p>Historias que abren otras formas de mirar.</p><a class="primary" href="#cartelera">Explorar cartelera</a></div></section>
 <div class="connection"><p id="status" role="status">Cargando la cartelera compartida…</p><button id="refresh" type="button" aria-label="Actualizar cartelera">Actualizar</button></div>
 <div id="startupProblem" class="empty" role="status" hidden><p>La cartelera tarda en cargar. Revisa tu conexión y vuelve a intentarlo.</p><button id="reloadApp" type="button">Volver a cargar</button><p><a href="https://elcacaroccu-cine.github.io/cinema-ccu-display/app/">Abrir Cinema CCU en GitHub Pages</a></p></div>
@@ -21,12 +25,23 @@
 </nav>
 <section id="cartelera" aria-labelledby="filmsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">Una invitación a mirar distinto</p><h2 id="filmsTitle">En cartelera<span>.</span></h2></div><label class="search"><span class="srOnly">Buscar película</span><input id="search" type="search" placeholder="Buscar una película" autocomplete="off"></label></div><div id="days" class="days" aria-label="Fecha de las funciones"></div><p class="hint">Horarios de Puebla · Programación sujeta a cambios.</p><div id="films" class="films"><p class="empty">Cargando películas…</p></div></section>
 <section id="banner" aria-label="Información publicada por Cinema CCU" hidden></section>
-<section id="eventos" aria-labelledby="eventsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El cine continúa</p><h2 id="eventsTitle">En el horizonte<span>.</span></h2></div><p class="sectionNote">Próximas películas y encuentros.</p></div><div id="events" class="events"></div></section>
+<section id="eventos" aria-labelledby="eventsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El cine continúa</p><h2 id="eventsTitle">Estrenos y encuentros<span>.</span></h2></div><p class="sectionNote">Próximas películas y encuentros.</p></div><div id="events" class="events"></div></section>
 <section id="dulceria" aria-labelledby="candyTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El ritual de ir al cine</p><h2 id="candyTitle">Algo para acompañar<span>.</span></h2></div><p class="sectionNote">Encuéntralo en nuestra dulcería.</p></div><div id="candy" class="products"></div></section>
 <aside id="social" hidden></aside>
 <nav class="communityLinks" id="networks" aria-label="Redes sociales" hidden></nav>
 <aside class="communityLinks" id="partners" aria-label="Patrocinadores" hidden></aside>
-<section id="acerca" class="about pageSection" aria-labelledby="aboutTitle"><div><p class="eyebrow">Cinema CCU · BUAP</p><h2 id="aboutTitle">Un lugar para el cine.<br>Un espacio para ti.</h2><p>Consulta la programación de las Salas de Cine de Arte del Complejo Cultural Universitario, en Puebla.</p><div class="visitActions">
+<section class="pageSection visit" id="visita" aria-labelledby="visitTitle">
+<div class="visitCover"><img src="./butacas.jpg" width="1440" height="480" alt="" loading="lazy">
+<div><p class="eyebrow">Salas de Cine de Arte · BUAP</p><h2 id="visitTitle">Prepara tu visita</h2></div></div>
+<div class="visitGrid">
+<div><h3>Cómo llegar</h3><p>Complejo Cultural Universitario<br>Vía Atlixcáyotl 2299, Puebla, Pue.</p>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps ↗</a></div>
+<div><h3>Antes de salir</h3><p>Revisa la sala, el horario y el precio de tu función. También puedes consultar la dulcería antes de llegar.</p>
+<a href="#cartelera">Ver funciones</a> · <a href="#dulceria">Dulcería</a></div>
+<div><h3>Accesibilidad y servicios</h3><p>¿Necesitas una ruta sin escalones o apoyo para entrar a la sala? Consulta al CCU antes de tu visita.</p>
+<a href="https://www.complejocultural.buap.mx/contacto/" target="_blank" rel="noopener noreferrer">Contactar al CCU ↗</a></div>
+</div></section>
+<section id="acerca" class="about pageSection" aria-labelledby="aboutTitle"><div><p class="eyebrow">Cinema CCU · BUAP</p><h2 id="aboutTitle">Conoce Cinema CCU</h2><p>En las Salas de Cine de Arte de la BUAP reunimos películas que pocas veces llegan a las pantallas comerciales de Puebla. Cada ciclo propone una conversación entre obras, épocas y miradas. La invitación está abierta a la comunidad universitaria y al público en general.</p><div class="visitActions">
 <button type="button" id="rental" hidden aria-expanded="true" aria-controls="rentalInfo">Renta de salas de cine</button>
 <div id="rentalInfo">
 <h3>Renta de salas de cine</h3>
@@ -34,8 +49,15 @@
 <p>Extensiones <strong>2617, 2645 y 2514</strong></p>
 </div>
 <a class="textLink facebookLink" href="https://www.facebook.com/salasdecinedearte/" target="_blank" rel="noopener noreferrer"><img src="./facebook.svg" width="40" height="40" alt=""><span>Sigue conversando en Facebook</span></a></div></div><div class="credits"><a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer"><img class="tmdbLogo" src="./tmdb-logo.svg" alt="TMDB" width="90"></a><h3>Acerca de la información</h3><p>Cinema CCU publica las funciones, salas, precios y actividades. En cada película puedes abrir su ficha externa para seguir explorando.</p><p>Algunos datos e imágenes se obtienen de <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer">TMDB</a>. Las fichas pueden estar incompletas.</p><p class="attribution">Este producto utiliza la API de TMDB, pero no está avalado ni certificado por TMDB.</p><p class="attribution" lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div></section>
+<section class="pageSection sharing" id="compartir" aria-labelledby="shareTitle">
+<div><p class="eyebrow">Cartelera en tu celular</p><h2 id="shareTitle">Comparte Cinema CCU</h2>
+<p>Escanea el código para abrir la cartelera. En tu teléfono, toca «Instalar app» para tenerla a la mano.</p>
+<div class="shareActions"><button type="button" id="sendApp" class="primary" hidden>Compartir</button><button type="button" id="copyApp" hidden>Copiar enlace</button></div>
+<a id="publicLink" href="https://cinema-ccu-display.diosdelcine.chatgpt.site/app/">cinema-ccu-display.diosdelcine.chatgpt.site/app/</a>
+<p role="status" id="shareStatus"></p></div>
+<a class="qrLink" href="./qr-cinema.svg" download="Cinema-CCU.svg"><img width="164" height="164" loading="lazy" src="./qr-cinema.svg" alt="Código QR de la cartelera de Cinema CCU">Descargar QR</a></section>
 </main>
 <footer><span class="footerMark"><img src="./brand-symbol-original.png" width="1795" height="1418" alt=""></span><p><strong>Cinema CCU</strong><br>Salas de Cine de Arte · BUAP · Puebla</p><span>Cine para ver, pensar y compartir.</span></footer>
-<dialog id="installHelp" aria-labelledby="installTitle"><h2 id="installTitle">El cine, más cerca.</h2><p>Guarda Cinema CCU en la pantalla de inicio de tu celular.</p><p><strong>Android</strong><br>En el menú de Chrome, elige «Agregar a la pantalla principal» y luego «Instalar» si aparece.</p><p><strong>iPhone o iPad</strong><br>En Safari, toca Compartir y elige «Agregar a inicio». Si aparece «Abrir como app web», actívalo y toca Agregar.</p><p>Si estás dentro de WhatsApp o Facebook, abre primero el enlace en el navegador de tu teléfono.</p><button id="closeInstall" type="button">Cerrar</button></dialog>
+<dialog id="installHelp" aria-labelledby="installTitle"><h2 id="installTitle">El cine, más cerca.</h2><p>Abre la cartelera en el navegador del teléfono donde quieres instalarla. Si ya ves el icono de Cinema CCU en tu pantalla de inicio, abre la aplicación desde allí.</p><p><strong>Android</strong><br>En el menú de Chrome, elige «Agregar a la pantalla principal» y luego «Instalar» si aparece.</p><p><strong>iPhone o iPad</strong><br>En Safari, abre el menú si no ves el botón Compartir. Toca Compartir y elige «Agregar a inicio». Si aparece «Abrir como app web», actívalo y toca Agregar.</p><p>Si estás dentro de WhatsApp o Facebook, abre primero el enlace en el navegador de tu teléfono.</p><button id="closeInstall" type="button">Cerrar</button></dialog>
 <noscript>Activa JavaScript para consultar la programación actualizada.</noscript>
 </body></html>

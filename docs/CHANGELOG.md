@@ -137,3 +137,8 @@ Herramientas aisladas de exportación y recuperación. Se retiró el acceso temp
 ## 2026-12-17 · Entrega intermedia 11.1
 
 Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se confirmó la custodia de 153 y se renovó la verificación hasta 164. Se retiraron las herramientas de prueba y exportación. Se observó una actualización pendiente de la PWA y se probó el botón de actualización. La custodia en disco de 164 está por confirmar. [Decisión, evidencias y reversión](RELEASE_11_1.md). El desarrollo multisede sigue aislado.
+
+## 28 de diciembre de 2026 · 18.3.1 · Candidata para revisión
+
+- Nueva navegación, presentación, visita y difusión en la aplicación pública. Imagen ilustrativa generada para esta entrega, independiente de la ficha destacada. Orientación para instalación en Safari. Caché de la interfaz v8 y tipo MIME JPEG en el compilador.
+- Sin despliegue. Producción en Sites 29. [Límites y reversión](PUBLICA_18_3_1.md).

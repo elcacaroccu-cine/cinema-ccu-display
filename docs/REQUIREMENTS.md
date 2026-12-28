@@ -193,3 +193,7 @@ MUL-01–06, HIS-13 y HIS-14. Alta transaccional de cineclub, varias sedes por c
 ## Estado al 17 de diciembre de 2026 · 11.1
 
 La excepción autorizada cubre una publicación de 03–07 en Sites. Los requisitos anteriores y HIS-01–19 se conservan. UX-03 se observó en el lobby. UX-01 y UX-02 se comprobaron en la PWA tras actualizarla. ADM-01–07 se incluyen en la entrega, con inspección de controles en producción y pruebas de escritura limitadas al ensayo privado. El detalle de cobertura y sus límites figura en [TESTS](TESTS.md) y [11.1](RELEASE_11_1.md). Las pruebas físicas siguen pendientes. Las funciones multisede 08–11 se mantienen aisladas.
+
+### 18.3.1 · Visita y difusión
+
+Inicio y Volver dentro de la app, presentación del CCU, guía de visita, mapa por enlace, contacto para accesibilidad, portada ilustrativa y QR descargable de /app/. Compartir solo la URL pública canónica. Conservar la fuente única, créditos, privacidad y accesos existentes. No sustituir el QR administrable ni cambiar controles de taquilla o lobby.
