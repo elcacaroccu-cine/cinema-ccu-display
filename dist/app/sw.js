@@ -1,4 +1,4 @@
-const CACHE='cinema-ccu-app-shell-v8';
+const CACHE='cinema-ccu-app-shell-v9';
 const SHELL=['./','./index.html','./app.css','./app.js','./startup.js','./visita.js','./catalog.js','./branding.js','./public-links.js','./references.js','./brand-original.png','./util.js','./screenings.js','./manifest.webmanifest','./cinema-icon-180.png','./cinema-icon-192.png','./cinema-icon-512.png','./placeholder.svg'];
 const OPTIONAL=['./butacas.jpg','./qr-cinema.svg','./tmdb-logo.svg','./brand-symbol-original.png','./facebook.svg'];
 const ROOT=new URL('./',self.location.href);

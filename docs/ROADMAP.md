@@ -145,3 +145,5 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ### 18.3.1 · Candidata independiente para la aplicación pública
 
 Rama desde la publicación 11.1, fuera de la línea multisede. Mantener las etapas originales 00–20 y la planificación de 18.4–18.8 en la rama multisede. [Alcance y reversión](PUBLICA_18_3_1.md). Pendiente de ensayo alojado y publicación.
+
+Avance de 18.3.1. Entrada cultural y precios verificados con la sesión del administrador en el ensayo de recuperación v6. Continúan pendientes las condiciones de publicación general.

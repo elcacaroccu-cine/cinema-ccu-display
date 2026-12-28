@@ -11,3 +11,7 @@ La publicación general sigue bloqueada por RELEASE_GATE.json. Antes de desplega
 ## Ajuste de la entrada antes del ensayo
 
 La portada debe abrir el recorrido cultural. Conectar la primera pantalla con la película destacada, los estrenos, la visita y la conversación sobre cine. Usar preguntas editoriales propias sobre montaje, sonido y fuera de campo. Mantener el catálogo como única fuente. Evitar estrenos ficticios y enlaces a fichas ocultas por filtros. Volver al diseño anterior mediante reversión del commit en rama. Se conserva la versión 4 del entorno de recuperación para una reversión autorizada del ensayo, sin modificar sus datos.
+
+### Precios opcionales
+
+Si falta el precio o es inválido, indicar «Precio por confirmar» y mantener la gratuidad explícita. No inferir gratuidad por ausencia del dato. Probar importes y fichas incompletas. Renovar la caché de la aplicación sin afectar el catálogo. La corrección se revierte mediante un commit nuevo. Conservar la fuente de v5 del ensayo.

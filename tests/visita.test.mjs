@@ -56,3 +56,8 @@ test('Entrada · la película destacada usa la agenda, escapa títulos y admite 
  cards.push({title:'<cine>',room:'Sala 1',free:true,schedule:[{date:'2027-01-18',times:['17:00','19:00']}]});
  render();assert.doesNotMatch(box.innerHTML,/<cine>/);assert.match(box.innerHTML,/17:00 \/ 19:00 · Sala 1 · Entrada libre/);
 });
+test('Precio ausente o inválido nunca equivale a entrada libre ni produce NaN',async()=>{
+ const {money}=await import('../dist/app/util.js');
+ for(const value of [undefined,null,'','  ',NaN,Infinity,'pendiente',false,-5])assert.equal(money(value),'Precio por confirmar');
+ assert.equal(money(50),'$50');assert.equal(money('35.50'),'$35.50');assert.equal(money(0),'$0');
+});

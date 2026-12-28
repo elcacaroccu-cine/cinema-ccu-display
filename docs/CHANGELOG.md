@@ -142,3 +142,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 
 - Nueva navegación, presentación, visita y difusión en la aplicación pública. Imagen ilustrativa generada para esta entrega, independiente de la ficha destacada. Orientación para instalación en Safari. Caché de la interfaz v8 y tipo MIME JPEG en el compilador.
 - Sin despliegue. Producción en Sites 29. [Límites y reversión](PUBLICA_18_3_1.md).
+
+## 18.3.1 · Entrada cultural en el ensayo privado de recuperación
+
+La imagen de butacas abre la aplicación junto con los accesos a cartelera, estrenos y Mirar de cerca. Preguntas propias sobre montaje, sonido y fuera de campo. Ensayo v5 y corrección de precio en v6 con caché de interfaz v9. En producción se conserva Sites 29.
