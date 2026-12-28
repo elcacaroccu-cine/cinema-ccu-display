@@ -221,3 +221,9 @@ Se registró ID-01 para el alta de responsables y operadores. Basta con el núme
 - Aplicaciones informativas independientes de cada sede y de la red. Enlaces, QR descargables, color, redes sociales, icono, instalación y aviso sin conexión.
 - Identificación ficticia en altas de responsables u operadores, sin guardar el valor. Solo se comprueba el formato. Se mantienen los accesos existentes.
 - Publicación privada autorizada. [Alcance, límites y reversión](APPS_18_2.md). Sin fusión ni publicación general.
+
+## 28 de diciembre de 2026 · 18.3 · Candidata en rama
+
+- Coordinación personaliza y previsualiza la identidad de la sede. El nombre corto aparece en el manifiesto de instalación. La red reutiliza la presentación, el color y el logotipo o icono propio.
+- Portadas opcionales de 1440 × 480 px por sede con recorte proporcional. Datos de llegada y accesibilidad en «Prepara tu visita».
+- Sin cambios en cuentas, roles, URL de instalación, controles del lobby ni cartelera pública. [Operación y reversión](IDENTITY_18_3.md).

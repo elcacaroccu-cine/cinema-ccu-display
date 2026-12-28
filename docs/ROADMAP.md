@@ -231,3 +231,7 @@ Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites.
 ### 18.2 · Aplicación de cada sede y red general
 
 [Laboratorio v7](APPS_18_2.md) publicado y revisado en Chrome. Aplicaciones y códigos QR diferenciados para sedes y red. Pendientes las instalaciones físicas, la validación alojada de escritura de iconos y la comprobación entre cuentas de 18.1. Etapa 19 sin iniciar.
+
+### 18.3 · Identidad por sede
+
+[Candidata probada localmente](IDENTITY_18_3.md) sobre el PR #33. Portada, presentación, nombre corto, datos de visita y continuidad visual en la red. La comprobación de permisos entre cuentas de 18.1 espera el regreso de los colaboradores. Pendientes las pruebas físicas, la escritura alojada de medios y las comprobaciones de recuperación. La etapa 19 continúa sin iniciar.

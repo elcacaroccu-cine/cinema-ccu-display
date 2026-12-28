@@ -13,6 +13,11 @@ for(const form of document.querySelectorAll('form[method="post"]'))form.addEvent
  message.textContent='Guardando…';
  try{
   const params=new URLSearchParams(new FormData(form));
+  const cover=form.querySelector('[data-cover]');
+  if(cover?.files[0]){
+   if(!cover.encoded){message.textContent='Revisa la vista previa de la portada.';return}
+   params.set('cover',cover.encoded);
+  }
   try{await appIcon(form,params)}catch(e){message.textContent=e.name==='Error'?e.message:'No se pudo leer la imagen. Revisa el archivo.';return}
   const r=await fetch(form.action,{method:'POST',body:params,headers:{'X-CCU':'ensayo'},redirect:'error'});
   const data=await r.json();

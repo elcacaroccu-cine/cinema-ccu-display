@@ -120,11 +120,11 @@ export function pageBody(model,lobby,{logo='/cartelera/ccu.png',link,selector=''
  return `<div class="page${lobby?' lobby':''}" data-zone="${esc(v.zone)}">
   <header><div class="brand"><img ${v.logo?'src="'+esc(v.logo)+'"':logo?'src="'+logo+'"':''} alt="" width="44" height="44"><b>${app?'Expansión Cinematográfica BUAP':'Cinema CCU'}</b></div>
    ${app?app.install:`<div class="tools">${selector}<a id="mode" href="${href(selected,!lobby)}">${lobby?'Ver cartelera':'Pantalla de lobby'} →</a></div>`}</header>
-  <main><section class="mast"><div><p class="kicker">${esc(v.club===v.name?'Expansión Cinematográfica BUAP':v.club)}</p>
-   <h1>${esc(v.name)}</h1>${v.address?`<p class="address">${esc(v.address)}</p>`:''}
+  <main>${app?.cover||''}<section class="mast"><div><p class="kicker">${esc(v.club===v.name?'Expansión Cinematográfica BUAP':v.club)}</p>
+   <h1>${esc(v.name)}</h1>${app?.presentation||''}${v.address?`<p class="address">${esc(v.address)}</p>`:''}
    ${!lobby&&v.contact?`<p class="address">${esc(v.contact)}</p>`:''}
    ${!lobby&&v.map?`<a href="${esc(v.map)}" target="_blank" rel="noopener noreferrer">Ver ubicación ↗</a>`:''}
-   ${app?'<div class="tools"><a href="/red/?app=1">Toda la red →</a>'+app.links+'</div>':''}</div>
+   ${app?'<div class="tools"><a href="/red/?app=1">Toda la red →</a>'+app.links+'</div>'+app.visit:''}</div>
    <div class="clock"><time></time><small>Hora local · ${esc(v.zone==='America/Mexico_City'?'Ciudad de México':v.zone.split('/').pop().replaceAll('_',' '))}</small></div></section>
   <nav aria-label="Fecha de exhibición">${links}${link?'':`<form method="get"><label>Otra fecha<input aria-label="Otra fecha" type="date" name="fecha" value="${selected}" min="1900-01-01" max="2199-12-31" required></label><button>Ver</button></form>`}</nav>
   <div class="heading"><h2>${esc(label)}</h2><span>${count} ${count===1?'función':'funciones'}</span></div>

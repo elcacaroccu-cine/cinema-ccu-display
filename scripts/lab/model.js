@@ -148,6 +148,7 @@ function audienceLab(s,today,when){
  requireLab(screeningDate(date));
  return {when,sites:s.sites.filter(x=>!x.paused).map(v=>{
   const {profile,cards,next}=projection(s,v,today,date);
-  return {...profile,date,cards,next};
+  const brand={tone:v.tone||'carmesi',intro:v.intro||'',icon:v.iconTag?appIconUrl(v,192):''};
+  return {...profile,brand,date,cards,next};
  })};
 }

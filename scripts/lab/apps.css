@@ -1,5 +1,4 @@
-.venue-app{--red:#a2162d;border-top:5px solid var(--red);min-height:100vh}
-.venue-app.azul{--red:#174572}.venue-app.pino{--red:#135947}.venue-app.ciruela{--red:#66245b}
+.venue-app{--red:var(--accent,#a2162d);border-top:5px solid var(--red);min-height:100vh}
 .venue-app .brand{font-size:1.06rem;letter-spacing:-.03em}.venue-app .brand img{object-fit:contain}
 .venue-app header{gap:.6rem}.venue-app header a,.venue-app .tools a{font-size:.94rem;border:0;padding:.5rem 0;color:var(--red)}
 .venue-app .mast{padding:1.6rem 0}.venue-app .clock{display:none}
@@ -12,3 +11,18 @@
 .venue-app .film-more a{margin:.3rem .3rem 0 0}
 @media(max-width:580px){.venue-app h1{font-size:2.05rem}.venue-app .mast{padding:1.1rem 0}.venue-app nav{gap:.4rem}.venue-app nav a{font-size:.87rem;padding:.55rem}.venue-app .heading h2{font-size:1.15rem}.venue-app nav form{flex-wrap:wrap}.venue-app .brand{max-width:100%}.venue-app .brand b{min-width:0}}
 .venue-link,.venue-link:visited{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;text-underline-offset:.22em}.venue-link:focus-visible{outline:3px solid #fcda82;outline-offset:2px}
+.venue-cover{display:block;width:100%;height:auto;aspect-ratio:3/1;border-radius:.55rem;margin-top:1rem}
+.presentation{font:italic clamp(1.12rem,1.75vw,1.55rem)/1.32 Georgia,serif;max-width:54ch;margin:.7rem 0;color:var(--red)}
+.visit{border-top:1px solid var(--line);max-width:60ch;margin-top:.5rem}
+.visit summary{color:var(--red)}
+.head[data-tone]{background:var(--accent,#1b3031)}
+.head[data-tone]>div{max-width:100%;overflow-wrap:anywhere}
+.head .site-mark{float:left;background:white;object-fit:contain;border-radius:8px;margin:0 .8rem .5rem 0}
+.head .venue-intro{font:italic 1.12rem/1.4 Georgia,serif;max-width:52ch;clear:both}
+.head[data-tone] a{color:white}
+@media(min-width:960px){
+ .venue-app main:has(>.venue-cover){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0 2rem}
+ .venue-app main>.venue-cover{grid-area:1/2;align-self:center;margin:1rem 0}
+ .venue-app main>.venue-cover+.mast{grid-area:1/1;align-items:center}
+ .venue-app main>:is(nav,.heading,.cards){grid-column:1/-1}
+}
