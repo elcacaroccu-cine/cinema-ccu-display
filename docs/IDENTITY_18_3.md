@@ -27,3 +27,5 @@ La portada se convierte localmente a JPEG. Solo su versión procesada viaja en e
 La escritura de la sede y el cambio de imagen usan la misma transacción con control de revisión. El cuerpo máximo con portada se amplía a 720 000 bytes para admitir además los dos iconos codificados. Sin portada se mantienen los límites anteriores. El navegador solicita la foto con la sesión del laboratorio. La imagen de portada es independiente de los medios del lobby.
 
 La comparación técnica de cuentas de 18.1 queda en pausa durante las vacaciones. Esta rama no configura cuentas ni habilita el piloto.
+
+**Actualización de 18.3**. Publicada en el laboratorio privado v8 el 28 de diciembre de 2026. Ver [pruebas y pendientes](TESTS.md). Se conserva la pausa de 18.1.

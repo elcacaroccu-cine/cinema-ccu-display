@@ -227,3 +227,5 @@ Se registró ID-01 para el alta de responsables y operadores. Basta con el núme
 - Coordinación personaliza y previsualiza la identidad de la sede. El nombre corto aparece en el manifiesto de instalación. La red reutiliza la presentación, el color y el logotipo o icono propio.
 - Portadas opcionales de 1440 × 480 px por sede con recorte proporcional. Datos de llegada y accesibilidad en «Prepara tu visita».
 - Sin cambios en cuentas, roles, URL de instalación, controles del lobby ni cartelera pública. [Operación y reversión](IDENTITY_18_3.md).
+
+- Publicada en el laboratorio privado v8 sobre 682e2fd. [Verificación y límites](TESTS.md). Producción v29 sin cambios.

@@ -756,3 +756,11 @@ El Worker generado desde la base coincide byte por byte con worker/index.js de S
 La revisión de Sites indicó cero visitantes externos. Se mantiene en pausa 18.1 sin alterar accesos. No se repitió el recorrido visual anterior ni se hicieron pruebas físicas, escrituras alojadas o despliegues. Permanecen pendientes la restauración por sede y las verificaciones indicadas en IDENTITY_18_3.md.
 
 Batería completa adicional con node --test --test-reporter=tap tests/*.test.mjs en Linux. Node 22.24.0 y 24.24.0 pasaron 289/289 cada uno, sin fallos, cancelaciones ni omisiones. Incluye los 144 casos anteriores y simulaciones locales de hasta 50 sedes. Estas simulaciones no miden la capacidad del servicio alojado.
+
+### 18.3 · Publicación privada v8 · 28 de diciembre de 2026
+
+Sobre 682e2fd se recompiló el Worker y se cotejó con la candidata de las dos versiones de Node. Pasaron 19/19 con Node 24.24.0 y `node --test tests/apps.test.mjs tests/isolation.test.mjs`. En Sites cambió únicamente worker/index.js respecto a 091f054. Se ejecutaron bash scripts/build.sh y node scripts/validate-artifact.mjs. Fuente cbefe851e541950e11d888ed134628d0e1182829, despliegue appgdep_6b32ceec06948191b22647a52ece70c2 exitoso. Política de acceso sin cambio, cero visitantes externos. Lectura de lab_head antes y después idéntica en las filas obtenidas (secuencias 1, 2, 3). Producción continúa en v29.
+
+Chrome autenticado. Red con 5 funciones en 2 sedes, Horizonte con 3 y Del Valle con 2. Coordinación → Sedes mostró los campos de portada, encuadre, nombre corto, presentación, llegada y accesibilidad. La vista previa reflejó el texto de prueba, que se retiró sin guardar. Al abrir los tres apartados de QR aparecieron tres lienzos de 540 × 540 y sus enlaces de descarga. Chrome registró mensajes de cierre de canal asíncrono de origen sin determinar, sin impedir estas comprobaciones.
+
+Sin carga ni restauración de fotos en D1 alojado, lectura física de QR, instalación en dispositivos o contraste entre cuentas. Mantener 18.1 en pausa. Reversión a v7 conforme a IDENTITY_18_3.md con autorización independiente y resguardo de medios.
