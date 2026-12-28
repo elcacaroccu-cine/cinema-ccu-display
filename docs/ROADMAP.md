@@ -235,3 +235,15 @@ Base PR #27 en 737897e, laboratorio v5 cotejado por bytes con la copia de Sites.
 ### 18.3 · Identidad por sede
 
 [Candidata probada localmente](IDENTITY_18_3.md) sobre el PR #33. Portada, presentación, nombre corto, datos de visita y continuidad visual en la red. La comprobación de permisos entre cuentas de 18.1 espera el regreso de los colaboradores. Pendientes las pruebas físicas, la escritura alojada de medios y las comprobaciones de recuperación. La etapa 19 continúa sin iniciar.
+
+### Continuidad prevista después de 18.3 · 28 de diciembre de 2026
+
+Propuestas sin iniciar. Se conserva la agenda original 00–20 y sus pendientes.
+
+- **18.4**. Compatibilidad, rendimiento y accesibilidad móvil. Verificar instalación y uso en iPhone, Safari, Chrome y Android con dispositivos reales.
+- **18.5**. Respaldo y restauración por sede. Probar en aislamiento la recuperación de programación, iconos, portadas y medios sin alterar otras sedes.
+- **18.6**. DEVOCIONARIO CINEMATOGRÁFICO. Publicaciones periódicas de cine de autor, directores, biografías, análisis y formación de públicos. Incluir referencias verificables y distinguir hechos, interpretaciones e hipótesis. Evitar depender de una API de IA de pago para la operación cotidiana.
+- **18.7**. Capacitación de colaboradores universitarios con acceso administrativo, contenidos, seguimiento y evaluaciones.
+- **18.8**. Simulación operativa de la red, crecimiento, consumo de recursos y costos.
+
+El piloto 19 requiere resolver los pendientes indispensables, incluida la separación efectiva de permisos entre cuentas (18.1 en pausa) y la recuperación verificada. Reservar la liberación definitiva, manuales y documentación final para 20. Mantener una fuente de programación y prever identificadores estables y contratos API versionados para una futura integración con CINEMA NEXUS, sin intervenirlo en esta etapa.

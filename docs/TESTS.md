@@ -745,4 +745,14 @@ sha256sum /tmp/ccu-18-3.mjs
 - Chromium local y SQLite en memoria. En la sede Horizonte de ensayo se seleccionó un PNG de prueba, se cambió el encuadre, se guardó y se comprobó el JPEG de 1440 × 480 servido por el Worker. La presentación apareció en una sola ficha de red. Del Valle siguió sin portada. Se sustituyó la foto, cambió su URL de recurso y después se retiró. Dos recorridos satisfactorios. Se abrió «Prepara tu visita» con Enter. Sin desbordamiento horizontal en el editor, la aplicación y la red a 320 × 640, 390 × 844 y 1366 × 768.
 - El recorrido de 18.2 también se repitió en local con una sede nueva. El QR leído correspondió a su ruta. La desconexión simulada devolvió el aviso 503 previsto. Sin medición de instalación física ni prueba entre cuentas alojadas. Pendiente validar la escritura y restauración de fotos en D1 alojado. Sin uso de datos institucionales.
 
-Estado de entrega. Se rechazó la creación del commit remoto. La rama remota permanece en la base del PR #33, `ffa11e6`. Se conserva la implementación local `c4744c8` y se prepara un parche contra esa base. Sin PR nuevo ni despliegue de 18.3.
+Antecedente anterior a la recuperación. Se rechazó la creación del commit remoto. La rama remota permanece en la base del PR #33, `ffa11e6`. Se conserva la implementación local `c4744c8` y se prepara un parche contra esa base. Sin PR nuevo ni despliegue de 18.3.
+
+### 18.3 · Recuperación verificada el 28 de diciembre de 2026
+
+Cinema_CCU_18_3.zip (SHA-256 c7ff8cc61718255ad3745fefb90c5187858378d0a9d70c44f9e82b2606a22015) contiene un parche conjunto, sin los objetos originales de c4744c8 y 9306e62. La base de ambas ramas fue ffa11e6. Se comprobó el parche antes de aplicarlo, su aplicación inversa en seco y git diff --cached --check. Los 19 archivos recuperados producen el árbol 39c6a5aaf0a4ee6ad046e11e47444a98d847e9c5 del commit 065eda3 en GitHub.
+
+El Worker generado desde la base coincide byte por byte con worker/index.js de Sites v7 (091f054). Se repitieron los comandos anteriores con Node 22.24.0 y 24.24.0. En ambos pasaron 144/144 y se reprodujo el SHA-256 de la candidata. En una copia aislada de v7 con el Worker candidato, bash scripts/build.sh y node scripts/validate-artifact.mjs validaron el módulo y su exportación fetch.
+
+La revisión de Sites indicó cero visitantes externos. Se mantiene en pausa 18.1 sin alterar accesos. No se repitió el recorrido visual anterior ni se hicieron pruebas físicas, escrituras alojadas o despliegues. Permanecen pendientes la restauración por sede y las verificaciones indicadas en IDENTITY_18_3.md.
+
+Batería completa adicional con node --test --test-reporter=tap tests/*.test.mjs en Linux. Node 22.24.0 y 24.24.0 pasaron 289/289 cada uno, sin fallos, cancelaciones ni omisiones. Incluye los 144 casos anteriores y simulaciones locales de hasta 50 sedes. Estas simulaciones no miden la capacidad del servicio alojado.
