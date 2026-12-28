@@ -17,7 +17,7 @@ test('18.3.1 · Visita y QR independientes del catálogo y del QR social',()=>{
 function setup(){
  const handlers={},items={},sent=[];
  const element=id=>items[id]??={hidden:true,addEventListener(k,f){this[k]=f},focus(){},setAttribute(){}};
- element('publicLink').href=canonical;
+ element('publicLink').href=canonical;element('question').textContent="Montaje";
  const location=new URL(canonical+'?prueba=1#visita');
  const window={scrollY:321,scrollTo(x,y){window.scrollY=y}};
  const context={URL,location,window,addEventListener(k,f){handlers[k]=f},
@@ -37,4 +37,22 @@ test('18.3.1 · Volver conserva la posición y nunca sale de la app',()=>{
  location.hash='#compartir';window.scrollY=800;items.backSection.click();
  assert.equal(location.hash,'#visita');assert.equal(window.scrollY,321);
  items.backSection.click();assert.equal(location.hash,'');assert.equal(window.scrollY,0);
+});
+test('Entrada · la portada precede a la función y enlaza la programación y la mirada',()=>{
+ assert.ok(html.indexOf('butacas.jpg')<html.indexOf('id="featured"'));
+ for(const id of ['cartelera','eventos','miradas','visita'])assert.ok(html.includes('href="#'+id+'"'));
+ const {items}=setup();
+ const prompts=new Set();
+ for(let i=0;i<4;i++){prompts.add(items.question.textContent);items.nextQuestion.click()}
+ assert.equal(prompts.size,4);assert.equal(items.question.textContent,'Montaje');
+});
+test('Entrada · la película destacada usa la agenda, escapa títulos y admite un catálogo vacío',()=>{
+ const source=read('app.js').split('function renderFeatured(){')[1].split('\n}')[0];
+ const box={},db={upcoming:[]},cards=[];
+ const ctx={db,$:()=>box,activeMovies:()=>[],availableDates:()=>[],agendaCards:()=>cards,dates:()=>['2026-12-28'],pretty:s=>s,yt:()=>null,safeImage:()=>'',filmAnchor:()=>'p',esc:s=>String(s).replaceAll('<','&lt;')};
+ const render=()=>vm.runInNewContext('(function(){'+source+'})()',ctx);
+ render();assert.match(box.innerHTML,/#visita/);
+ db.upcoming.push({date:'2027-01-17',title:'Encuentro'});render();assert.match(box.innerHTML,/Encuentro/);
+ cards.push({title:'<cine>',room:'Sala 1',free:true,schedule:[{date:'2027-01-18',times:['17:00','19:00']}]});
+ render();assert.doesNotMatch(box.innerHTML,/<cine>/);assert.match(box.innerHTML,/17:00 \/ 19:00 · Sala 1 · Entrada libre/);
 });

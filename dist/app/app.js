@@ -21,9 +21,20 @@ const schedule=m=>{
 
 function renderFeatured(){
  const m=agendaCards(activeMovies(),availableDates())[0];
- if(!m){$('#featured').innerHTML='<div class="featureCopy"><p class="eyebrow">Cinema CCU · Salas de Cine de Arte</p><h1>Cine para<br>encontrarnos.</h1><p>La próxima historia está por llegar. Consulta nuestros eventos y actividades.</p><a class="primary" href="#eventos">Explorar agenda</a></div>';return}
- const first=m.schedule[0],clip=yt(m.trailer),src=safeImage(m.poster)||'./placeholder.svg';
- $('#featured').innerHTML='<div class="featureCopy"><p class="eyebrow">'+(first.date===dates()[0]?'Hoy en Cinema CCU':'Tu próxima visita al cine')+'</p><h1>'+esc(m.title)+'</h1><p class="featureMeta">'+esc([m.year,m.rating,m.room].filter(Boolean).join(' · '))+'</p>'+(m.synopsis?'<p class="featureSynopsis">'+esc(m.synopsis)+'</p>':'')+'<p class="featureSchedule"><strong>'+esc(pretty(first.date))+'</strong> · '+esc(first.times.join(' / '))+'<br>'+esc(m.free?'Entrada libre':money(m.price))+'</p><div class="featureActions"><a class="primary" data-feature-film="'+esc(filmAnchor(m))+'" href="#'+esc(filmAnchor(m))+'">Ver todas las funciones</a>'+(clip?'<a class="secondary" href="https://www.youtube.com/watch?v='+clip.id+'" target="_blank" rel="noopener noreferrer">Ver avance</a>':'')+'</div></div><div class="featureArt" aria-hidden="true"><img class="featureBackdrop" src="'+src+'" alt=""><img class="featurePoster" fetchpriority="high" src="'+src+'" alt=""></div>';
+ const box=$('#featured');
+ if(!m){
+  const upcoming=db.upcoming.filter(x=>x.active!==false&&x.date>=dates()[0]).sort((a,b)=>a.date.localeCompare(b.date))[0];
+  box.innerHTML=upcoming?'<div><p class="eyebrow">Próximamente · '+esc(pretty(upcoming.date))+'</p><h2>'+esc(upcoming.title)+'</h2></div><a href="#eventos">Ver agenda →</a>':'<div><p class="eyebrow">Cinema CCU</p><h2>Conoce nuestras salas</h2></div><a href="#visita">Prepara tu visita →</a>';
+  return;
+ }
+ const first=m.schedule[0],clip=yt(m.trailer),src=safeImage(m.poster);
+ const meta=[pretty(first.date),first.times.join(' / '),m.room,m.free?'Entrada libre':money(m.price)];
+ const extra=[m.year,m.rating].filter(Boolean).join(' · ');
+ box.innerHTML=(src?'<img src="'+src+'" alt="">':'')+
+  '<div><p class="eyebrow">'+(first.date===dates()[0]?'Hoy en Cinema CCU':'En cartelera')+(extra?' · '+esc(extra):'')+'</p><h2>'+esc(m.title)+'</h2>'+
+  '<p class="showInfo">'+esc(meta.join(' · '))+'</p>'+(m.synopsis?'<p class="featureSynopsis">'+esc(m.synopsis)+'</p>':'')+'</div>'+
+  '<div class="spotLinks"><a data-feature-film="'+esc(filmAnchor(m))+'" href="#'+esc(filmAnchor(m))+'">Ver funciones →</a>'+
+  (clip?'<a href="https://www.youtube.com/watch?v='+clip.id+'" target="_blank" rel="noopener noreferrer">Ver avance ↗</a>':'')+'</div>';
 }
 function renderFilms(){
  const calendar=availableDates(),today=dates()[0],tomorrow=dates()[1];

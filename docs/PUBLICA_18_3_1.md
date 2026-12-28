@@ -7,3 +7,7 @@ Objetivo. Facilitar la visita al CCU, regresar a la cartelera y compartir la apl
 Riesgos. El mapa abre un tercero solo por acción de la persona. Usar la dirección oficial, sin prometer servicios ni rutas de transporte sin verificar. Evitar que el QR o el enlace compartido incluyan sesiones, búsquedas, rutas de edición o datos personales. Mantener el ámbito de caché de la aplicación y verificar la actualización y el uso sin conexión. Revisar peso, foco y anchos móviles.
 
 La publicación general sigue bloqueada por RELEASE_GATE.json. Antes de desplegar, verificar protección de ramas, nueva copia independiente D1/R2, restauración del corte, ensayo autenticado con roles distintos y autorización específica del titular. Reversión antes del despliegue mediante cierre del borrador o nuevo commit. Después, con autorización, volver al artefacto de Sites 29, comprobar actualización de caché en clientes existentes y revisar app, administración y lobby. No reponer datos por un cambio visual.
+
+## Ajuste de la entrada antes del ensayo
+
+La portada debe abrir el recorrido cultural. Conectar la primera pantalla con la película destacada, los estrenos, la visita y la conversación sobre cine. Usar preguntas editoriales propias sobre montaje, sonido y fuera de campo. Mantener el catálogo como única fuente. Evitar estrenos ficticios y enlaces a fichas ocultas por filtros. Volver al diseño anterior mediante reversión del commit en rama. Se conserva la versión 4 del entorno de recuperación para una reversión autorizada del ensayo, sin modificar sus datos.

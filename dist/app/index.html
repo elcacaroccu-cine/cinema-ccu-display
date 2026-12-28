@@ -13,7 +13,17 @@
 <a href="#inicio">Inicio</a><button hidden id="backSection" type="button">← Volver</button>
 <a href="#visita">Tu visita</a><a href="#compartir">Compartir</a>
 </nav>
-<section id="featured" class="featured" aria-label="Película destacada"><div class="featureCopy"><p class="eyebrow">Salas de Cine de Arte · BUAP</p><h1>Cine para<br>encontrarnos.</h1><p>Historias que abren otras formas de mirar.</p><a class="primary" href="#cartelera">Explorar cartelera</a></div></section>
+<section class="opening" aria-labelledby="welcome">
+<img src="./butacas.jpg" width="1440" height="480" alt="" fetchpriority="high">
+<div><p class="eyebrow">Cine de arte &nbsp; / &nbsp; BUAP · Puebla</p>
+<h1 id="welcome">Cine para<br>encontrarnos.</h1>
+<nav aria-label="Explora Cinema CCU"><a class="primary" href="#cartelera">Elegir película</a><a href="#eventos">Estrenos y encuentros</a><a href="#miradas">Mirar de cerca</a></nav></div>
+</section>
+<section id="featured" aria-label="Película destacada"></section>
+<section id="miradas" aria-labelledby="lookTitle">
+<div><p class="eyebrow">Mirar de cerca</p><h2 id="lookTitle">Una pregunta para llevar a la sala</h2></div>
+<div><p id="question" aria-live="polite">Cuando una película pasa de un rostro a un lugar vacío, ¿qué empiezas a leer en ese rostro al volver a verlo?</p>
+<button type="button" id="nextQuestion" hidden>Otra pregunta ↗</button></div></section>
 <div class="connection"><p id="status" role="status">Cargando la cartelera compartida…</p><button id="refresh" type="button" aria-label="Actualizar cartelera">Actualizar</button></div>
 <div id="startupProblem" class="empty" role="status" hidden><p>La cartelera tarda en cargar. Revisa tu conexión y vuelve a intentarlo.</p><button id="reloadApp" type="button">Volver a cargar</button><p><a href="https://elcacaroccu-cine.github.io/cinema-ccu-display/app/">Abrir Cinema CCU en GitHub Pages</a></p></div>
 <p id="updateNotice" hidden>Hay una nueva versión. <button id="update" type="button">Actualizar aplicación</button></p>
@@ -31,8 +41,7 @@
 <nav class="communityLinks" id="networks" aria-label="Redes sociales" hidden></nav>
 <aside class="communityLinks" id="partners" aria-label="Patrocinadores" hidden></aside>
 <section class="pageSection visit" id="visita" aria-labelledby="visitTitle">
-<div class="visitCover"><img src="./butacas.jpg" width="1440" height="480" alt="" loading="lazy">
-<div><p class="eyebrow">Salas de Cine de Arte · BUAP</p><h2 id="visitTitle">Prepara tu visita</h2></div></div>
+<p class="eyebrow">Salas de Cine de Arte · BUAP</p><h2 id="visitTitle">Prepara tu visita</h2>
 <div class="visitGrid">
 <div><h3>Cómo llegar</h3><p>Complejo Cultural Universitario<br>Vía Atlixcáyotl 2299, Puebla, Pue.</p>
 <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps ↗</a></div>
