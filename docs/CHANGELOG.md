@@ -150,3 +150,6 @@ La imagen de butacas abre la aplicación junto con los accesos a cartelera, estr
 ## 28 de diciembre de 2026 · Ensayo de recuperación v7
 
 Siete lecturas vinculadas a películas y 22 lugares en 11 categorías. Carga local con la interfaz v10, sin API editorial ni rastreo de ubicación. Producción y laboratorio multisede sin cambios.
+
+### 28 de diciembre de 2026 · 18.3.1 · Ensayo privado v8
+Agenda mensual por película y sala con todas las fechas disponibles y actividades. Se conserva la vista de próximas funciones. Accesibilidad enlaza a Recepción y muestra la extensión. Devocionario cinematográfico reúne las siete publicaciones y preguntas. El directorio incorpora búsqueda por plataforma, rutas y copia de dirección. Caché del shell v11. Solo se desplegó en recuperación. Reversión documentada en PUBLICA_18_3_1.md.

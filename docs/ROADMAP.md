@@ -149,3 +149,5 @@ Rama desde la publicación 11.1, fuera de la línea multisede. Mantener las etap
 Avance de 18.3.1. Entrada cultural y precios verificados con la sesión del administrador en el ensayo de recuperación v6. Continúan pendientes las condiciones de publicación general.
 
 Actualización 18.3.1. El ensayo de recuperación v7 incorpora las primeras siete lecturas y el directorio precargado. El contenido se edita en el código. Sigue pendiente el flujo editorial periódico de 18.6. Conservar los controles de publicación y la separación de entornos.
+
+Ensayo de recuperación v8 de 18.3.1 publicado y comprobado en Chrome de escritorio. La Agenda mensual, el contacto de Recepción y el Devocionario se revisan en la aplicación informativa. Quedan pendientes las pruebas físicas de apertura en Android y iPhone y el flujo editorial periódico. Se mantiene la numeración de etapas y la pausa de 18.1.

@@ -203,3 +203,6 @@ La entrada debe destacar la oferta cultural y dar acceso a Mirar de cerca. Las p
 ### 18.3.1 · Lecturas y servicios precargados
 
 Cada pregunta debe partir de una película o una lectura publicada, con dirección, año, trama, interpretación y fuente. Identificar las coincidencias de título y año con la cartelera y mantener disponible el resto del archivo. Cómo llegar debe ofrecer un directorio útil desde la primera consulta, con categorías, búsquedas y rutas. No solicitar geolocalización ni asumir horarios.
+
+### Aplicación 18.3.1 · Agenda y visita
+La Agenda reúne todas las funciones activas del mes, pasadas y próximas, con su sala, horarios, cobro, entrada libre o precio por confirmar. Incluye los anuncios y actividades publicados con fecha. Los medios especiales sin calendario se distinguen de las actividades fechadas. Una sola fuente de programación. Accesibilidad remite a Recepción, 222 229 5500, extensión 5503. Se pide abrir el buscador preferido al consultar espacios en Android y iPhone. Se ofrecen enlaces por plataforma y copia de la dirección. La elección automática del buscador personal queda limitada por el navegador y el sistema. El Devocionario reúne las preguntas junto a las lecturas por película.

@@ -1,3 +1,4 @@
+import {monthName,monthlyAgenda} from './agenda.js';
 import {conectarLecturas,enlaceLectura} from './guia.js';
 import {currentBranding} from './branding.js';
 import {mediaUrl,renderLinks} from './public-links.js';
@@ -47,6 +48,29 @@ function renderFilms(){
  const cards=agendaCards(activeMovies(),selected==='all'?calendar:[selected]).filter(m=>m.title.toLocaleLowerCase('es').includes(term));
  $('#films').innerHTML=cards.length?cards.map(m=>'<article class="film" id="'+esc(filmAnchor(m))+'"><div class="filmTop"><div class="posterFrame">'+image(m.poster,'poster','Cartel de '+m.title)+'</div><div><p class="eyebrow">'+esc(m.exhibition?'Cine estreno':m.schedule.length>1?'En programación':pretty(m.date))+'</p><h3>'+esc(m.title)+'</h3><p class="filmMeta">'+esc([m.year,m.rating].filter(Boolean).join(' · '))+'</p><p class="room">'+esc(m.room)+'</p>'+schedule(m)+'<p class="price">'+(m.free?'ENTRADA LIBRE':esc(money(m.price)))+'</p></div></div><details><summary>Sinopsis y detalles</summary><p>'+esc(m.synopsis||'Sinopsis no disponible.')+'</p>'+(m.awards?'<p class="detailLabel">Premios y festivales</p><p class="awards">'+esc(m.awards)+'</p>':'')+trailer(m.trailer)+'</details>'+enlaceLectura(m)+sourceLink(m)+'</article>').join(''):'<p class="empty">'+(term?'No encontramos películas con ese título.':'No hay funciones publicadas para esta fecha. Consulta Próximas funciones.')+'</p>';
 }
+let chosenMonth;
+function renderMonth(){
+ const {months,month,entries,shows,activities}=monthlyAgenda(db,dates()[0],chosenMonth);
+ const select=$('#monthSelect');
+ if(chosenMonth && chosenMonth!==month)chosenMonth=undefined;
+ select.replaceChildren(...months.map(m=>new Option(monthName(m),m)));
+ select.value=month;
+ select.disabled=months.length<2;
+ const counts=[shows===1?'1 función':shows+' funciones',activities===1?'1 actividad':activities+' actividades'];
+ $('#monthSummary').textContent=monthName(month)+' · '+counts.join(' · ');
+ $('#events').innerHTML=entries.map(e=>{
+  const film=e.kind==='movie';
+  const info=film?'<p class="room">'+esc(e.room)+' · '+esc(e.admission)+'</p>'+datedSchedule(e):'';
+  const label=film?(e.exhibition?'Cine estreno':'Película'):(e.label||'Actividad')+' · '+pretty(e.date);
+  return '<article class="event"><div class="eventVisual">'+image(e.poster,'','Cartel de '+e.title)+'</div>'+
+   '<div><p class="eyebrow">'+esc(label)+'</p><h3>'+esc(e.title)+'</h3>'+info+
+   trailer(e.trailer)+(e.tmdb?sourceLink(e):'')+enlaceLectura(e)+'</div></article>';
+ }).join('')||'<p class="empty">Aún no hay funciones ni actividades publicadas para este mes.</p>';
+}
+$('#monthSelect').addEventListener('change',event=>{
+ chosenMonth=event.target.value;
+ renderMonth();
+});
 function renderExtras(){
  const p=db.presentation||{};
  const {socials,sponsors}=currentBranding(db.branding);
@@ -54,11 +78,11 @@ function renderExtras(){
  renderLinks($('#partners'),sponsors.filter(row=>['app','both'].includes(row.placement)));
  $('#banner').hidden=p.bannerEnabled===false||!p.bannerImage;
  $('#banner').innerHTML=$('#banner').hidden?'':image(p.bannerImage,'',p.bannerAlt||'Información del ciclo');
- const events=db.upcoming.filter(x=>x.active!==false&&x.date>=dates()[0]).sort((a,b)=>a.date.localeCompare(b.date));
- let html=events.map(e=>'<article class="event"><div class="eventVisual">'+image(e.poster,'','Cartel de '+e.title)+'</div>'+'<p class="eyebrow">'+esc(e.label||'Próximamente')+' · '+esc(pretty(e.date))+'</p><h3>'+esc(e.title)+'</h3>'+trailer(e.trailer)+(e.tmdb?sourceLink(e):'')+'</article>').join('');
+ renderMonth();
+ let html='';
  const event=db.specialEvent;
- if(event?.active){let media='';if(event.source==='youtube'&&/^[\w-]{11}$/.test(event.youtubeId||''))media=trailer('https://youtu.be/'+event.youtubeId);else if(event.key){const src='https://cinema-ccu-display.diosdelcine.chatgpt.site/api/event-media/'+encodeURIComponent(event.key);media=event.type?.startsWith('video/')?'<video controls playsinline preload="none" src="'+src+'"></video>':image(src,'',event.title||'Evento especial')};html='<article class="event special"><p class="eyebrow">Evento especial</p><h3>'+esc(event.title||'En Cinema CCU')+'</h3>'+media+'<p>El contenido multimedia requiere conexión.</p></article>'+html}
- $('#events').innerHTML=html||'<p class="empty">Aquí aparecerán los próximos eventos publicados.</p>';
+ if(event?.active){let media='';if(event.source==='youtube'&&/^[\w-]{11}$/.test(event.youtubeId||''))media=trailer('https://youtu.be/'+event.youtubeId);else if(event.key){const src='https://cinema-ccu-display.diosdelcine.chatgpt.site/api/event-media/'+encodeURIComponent(event.key);media=event.type?.startsWith('video/')?'<video controls playsinline preload="none" src="'+src+'"></video>':image(src,'',event.title||'Evento especial')};html='<article class="event special"><p class="eyebrow">Evento especial vigente · Sin fecha publicada</p><h3>'+esc(event.title||'En Cinema CCU')+'</h3>'+media+'<p>El contenido multimedia requiere conexión.</p></article>'}
+ $('#specialEvent').innerHTML=html;
  $('#candy').innerHTML=db.candy.filter(x=>x.active!==false).map(c=>'<article class="product"><div class="productVisual">'+image(mediaUrl(c.poster),'',c.title)+'</div><h3>'+esc(c.title)+'</h3><strong>'+esc(money(c.price))+'</strong><p>'+esc(c.description)+'</p></article>').join('')||'<p class="empty">Sin productos publicados.</p>';
  let href='';try{const url=new URL(p.qrUrl);if(url.protocol==='https:')href=url.href}catch{}
  $('#social').hidden=p.qrEnabled===false||!href;

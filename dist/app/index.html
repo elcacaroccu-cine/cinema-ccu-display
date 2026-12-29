@@ -17,11 +17,11 @@
 <img src="./butacas.jpg" width="1440" height="480" alt="" fetchpriority="high">
 <div><p class="eyebrow">Cine de arte &nbsp; / &nbsp; BUAP · Puebla</p>
 <h1 id="welcome">Cine para<br>encontrarnos.</h1>
-<nav aria-label="Explora Cinema CCU"><a class="primary" href="#cartelera">Elegir película</a><a href="#eventos">Estrenos y encuentros</a><a href="#miradas">Mirar de cerca</a></nav></div>
+<nav aria-label="Explora Cinema CCU"><a class="primary" href="#cartelera">Elegir película</a><a href="#eventos">Agenda del mes</a><a href="#miradas">Devocionario</a></nav></div>
 </section>
 <section id="featured" aria-label="Película destacada"></section>
 <section id="miradas" aria-labelledby="lookTitle">
-<div><p class="eyebrow">Mirar de cerca</p><h2 id="lookTitle">Una pregunta para llevar a la sala</h2>
+<div><p class="eyebrow">Una pregunta para llevar a la sala</p><h2 id="lookTitle">Devocionario cinematográfico</h2>
 <label for="readingSelect">Película y dirección</label><select id="readingSelect"></select>
 <p class="guideNote">Las lecturas de cine universal se pueden consultar aunque la película no esté en cartelera.</p></div>
 <div class="editorial"><div aria-live="polite" aria-atomic="true"><p class="eyebrow" id="readingTag"></p><h3 id="filmAuthor"></h3><p id="question"></p></div>
@@ -41,7 +41,9 @@
 </nav>
 <section id="cartelera" aria-labelledby="filmsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">Una invitación a mirar distinto</p><h2 id="filmsTitle">En cartelera<span>.</span></h2></div><label class="search"><span class="srOnly">Buscar película</span><input id="search" type="search" placeholder="Buscar una película" autocomplete="off"></label></div><div id="days" class="days" aria-label="Fecha de las funciones"></div><p class="hint">Horarios de Puebla · Programación sujeta a cambios.</p><div id="films" class="films"><p class="empty">Cargando películas…</p></div></section>
 <section id="banner" aria-label="Información publicada por Cinema CCU" hidden></section>
-<section id="eventos" aria-labelledby="eventsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El cine continúa</p><h2 id="eventsTitle">Estrenos y encuentros<span>.</span></h2></div><p class="sectionNote">Próximas películas y encuentros.</p></div><div id="events" class="events"></div></section>
+<section id="eventos" aria-labelledby="eventsTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El cine continúa</p><h2 id="eventsTitle">Agenda del mes<span>.</span></h2></div><p class="sectionNote">Funciones de entrada libre, funciones con costo y otras actividades del cine.</p></div>
+<div class="monthBar"><label for="monthSelect">Mes</label><select id="monthSelect" disabled></select><p id="monthSummary" role="status"></p></div>
+<div id="events" class="events"></div><div id="specialEvent"></div></section>
 <section id="dulceria" aria-labelledby="candyTitle" class="pageSection"><div class="sectionHeading"><div><p class="eyebrow">El ritual de ir al cine</p><h2 id="candyTitle">Algo para acompañar<span>.</span></h2></div><p class="sectionNote">Encuéntralo en nuestra dulcería.</p></div><div id="candy" class="products"></div></section>
 <aside id="social" hidden></aside>
 <nav class="communityLinks" id="networks" aria-label="Redes sociales" hidden></nav>
@@ -50,20 +52,20 @@
 <p class="eyebrow">Salas de Cine de Arte · BUAP</p><h2 id="visitTitle">Prepara tu visita</h2>
 <div class="visitGrid">
 <div><h3>Cómo llegar</h3><p>Complejo Cultural Universitario<br>Vía Atlixcáyotl 2299, Puebla, Pue.</p>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps ↗</a><br><a href="#servicios">Buscar servicios cercanos ↓</a></div>
+<a id="campusRoute" href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta al CCU ↗</a><br><a href="#servicios">Buscar servicios cercanos ↓</a></div>
 <div><h3>Antes de salir</h3><p>Revisa la sala, el horario y el precio de tu función. También puedes consultar la dulcería antes de llegar.</p>
 <a href="#cartelera">Ver funciones</a> · <a href="#dulceria">Dulcería</a></div>
-<div><h3>Accesibilidad y servicios</h3><p>¿Necesitas una ruta sin escalones o apoyo para entrar a la sala? Consulta al CCU antes de tu visita.</p>
-<a href="https://www.complejocultural.buap.mx/contacto/" target="_blank" rel="noopener noreferrer">Contactar al CCU ↗</a></div>
+<div><h3>Accesibilidad y servicios</h3><p>¿Necesitas una ruta sin escalones o apoyo para entrar a la sala? Comunícate con Recepción antes de tu visita.</p>
+<a href="tel:+522222295500">Llamar a Recepción · 222 229 5500</a><p>Al contestar, marca la extensión <strong>5503</strong>.</p></div>
 </div></section>
 <section id="servicios" class="pageSection" aria-labelledby="serviceTitle">
 <p class="eyebrow">Cómo llegar · Puebla</p><h2 id="serviceTitle">En el CCU y sus alrededores</h2>
-<p>Busca lo que necesitas antes o después de la función. Confirma el horario y el acceso con cada lugar. Las rutas se abren en Google Maps.</p>
+<p>Busca lo que necesitas antes o después de la función. Confirma el horario y el acceso con cada lugar. Toca «Buscar en mapas» para abrir el lugar en tu teléfono. Si no abre, prueba «Ver ruta» o copia la dirección.</p>
 <div class="serviceBar"><label>¿Qué necesitas?<input type="search" id="placeSearch" placeholder="Comida, gasolina, efectivo…"></label>
 <label>Categoría<select id="placeType"><option value="">Todas las categorías</option></select></label>
 <button type="button" id="placeReset">Limpiar</button></div>
 <label class="fromCampus"><input type="checkbox" id="fromCampus" checked> Trazar rutas desde el CCU</label>
-<p class="guideNote">Desmarca la casilla para elegir otro origen en el mapa. La aplicación no solicita tu ubicación.</p>
+<p class="guideNote">La casilla solo cambia el origen de «Ver ruta». Desmárcala para elegir otro punto de partida. La aplicación no solicita tu ubicación.</p>
 <a href="https://www.buap.mx/content/sistema-de-transporte-universitario-0" target="_blank" rel="noopener noreferrer">Consultar el transporte universitario BUAP ↗</a>
 <div id="placeCount" role="status"></div><div id="places"></div>
 <p class="guideNote">Directorio de referencia · Revisión del 28 de diciembre de 2026. Las lecturas y el directorio están incluidos en la aplicación. Las rutas y fuentes externas requieren conexión.</p>

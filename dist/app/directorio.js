@@ -24,8 +24,30 @@ export const lugares=[
  ["Libros y papelería","Hiperlumen","Osa Mayor 2902, local 2","ChIJK2M0ZznHz4URJv9aPGhb874"]
 ];
 export const ccu='Complejo Cultural Universitario BUAP, Vía Atlixcáyotl 2299, Puebla, México';
-export function ruta([,nombre,domicilio,id],origenCCU=false){
- const p=new URLSearchParams({api:'1',destination:nombre+', '+domicilio.split(' · ')[0]+', Puebla, México'});
+export function direccion(lugar){
+ if(!lugar)return ccu;
+ const [,nombre,domicilio]=lugar;
+ return nombre+', '+domicilio.split(' · ')[0]+', Puebla, México';
+}
+export function plataforma(ua,touch=0){
+ if(/Android/i.test(ua))return 'android';
+ if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&touch>1))return 'ios';
+ return 'web';
+}
+export function buscarMapa(lugar,sistema){
+ const query=encodeURIComponent(direccion(lugar));
+ if(sistema==='android')return 'geo:0,0?q='+query;
+ if(sistema==='ios')return 'https://maps.apple.com/?q='+query;
+ return 'https://www.google.com/maps/search/?api=1&query='+query;
+}
+export function ruta(lugar,origenCCU=false,sistema='web'){
+ const destination=direccion(lugar),id=lugar?.[3];
+ if(sistema==='ios'){
+  const params=new URLSearchParams({daddr:destination});
+  if(origenCCU)params.set('saddr',ccu);
+  return 'https://maps.apple.com/?'+params;
+ }
+ const p=new URLSearchParams({api:'1',destination});
  if(id)p.set('destination_place_id',id);
  if(origenCCU)p.set('origin',ccu);
  return 'https://www.google.com/maps/dir/?'+p.toString();
