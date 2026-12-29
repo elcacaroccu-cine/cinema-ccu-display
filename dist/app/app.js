@@ -1,3 +1,4 @@
+import {conectarLecturas,enlaceLectura} from './guia.js';
 import {currentBranding} from './branding.js';
 import {mediaUrl,renderLinks} from './public-links.js';
 import {esc,safeImage,dates,pretty,money,yt} from './util.js';
@@ -20,7 +21,9 @@ const schedule=m=>{
 };
 
 function renderFeatured(){
- const m=agendaCards(activeMovies(),availableDates())[0];
+ const cards=agendaCards(activeMovies(),availableDates());
+ conectarLecturas(cards);
+ const m=cards[0];
  const box=$('#featured');
  if(!m){
   const upcoming=db.upcoming.filter(x=>x.active!==false&&x.date>=dates()[0]).sort((a,b)=>a.date.localeCompare(b.date))[0];
@@ -42,7 +45,7 @@ function renderFilms(){
  $('#days').innerHTML=[['all','Próximas funciones'],...calendar.map(d=>[d,d===today?'Hoy':d===tomorrow?'Mañana':pretty(d)])].map(([key,label])=>'<button type="button" data-date="'+esc(key)+'" aria-pressed="'+(key===selected)+'">'+esc(label)+'</button>').join('');
  const term=$('#search').value.trim().toLocaleLowerCase('es');
  const cards=agendaCards(activeMovies(),selected==='all'?calendar:[selected]).filter(m=>m.title.toLocaleLowerCase('es').includes(term));
- $('#films').innerHTML=cards.length?cards.map(m=>'<article class="film" id="'+esc(filmAnchor(m))+'"><div class="filmTop"><div class="posterFrame">'+image(m.poster,'poster','Cartel de '+m.title)+'</div><div><p class="eyebrow">'+esc(m.exhibition?'Cine estreno':m.schedule.length>1?'En programación':pretty(m.date))+'</p><h3>'+esc(m.title)+'</h3><p class="filmMeta">'+esc([m.year,m.rating].filter(Boolean).join(' · '))+'</p><p class="room">'+esc(m.room)+'</p>'+schedule(m)+'<p class="price">'+(m.free?'ENTRADA LIBRE':esc(money(m.price)))+'</p></div></div><details><summary>Sinopsis y detalles</summary><p>'+esc(m.synopsis||'Sinopsis no disponible.')+'</p>'+(m.awards?'<p class="detailLabel">Premios y festivales</p><p class="awards">'+esc(m.awards)+'</p>':'')+trailer(m.trailer)+'</details>'+sourceLink(m)+'</article>').join(''):'<p class="empty">'+(term?'No encontramos películas con ese título.':'No hay funciones publicadas para esta fecha. Consulta Próximas funciones.')+'</p>';
+ $('#films').innerHTML=cards.length?cards.map(m=>'<article class="film" id="'+esc(filmAnchor(m))+'"><div class="filmTop"><div class="posterFrame">'+image(m.poster,'poster','Cartel de '+m.title)+'</div><div><p class="eyebrow">'+esc(m.exhibition?'Cine estreno':m.schedule.length>1?'En programación':pretty(m.date))+'</p><h3>'+esc(m.title)+'</h3><p class="filmMeta">'+esc([m.year,m.rating].filter(Boolean).join(' · '))+'</p><p class="room">'+esc(m.room)+'</p>'+schedule(m)+'<p class="price">'+(m.free?'ENTRADA LIBRE':esc(money(m.price)))+'</p></div></div><details><summary>Sinopsis y detalles</summary><p>'+esc(m.synopsis||'Sinopsis no disponible.')+'</p>'+(m.awards?'<p class="detailLabel">Premios y festivales</p><p class="awards">'+esc(m.awards)+'</p>':'')+trailer(m.trailer)+'</details>'+enlaceLectura(m)+sourceLink(m)+'</article>').join(''):'<p class="empty">'+(term?'No encontramos películas con ese título.':'No hay funciones publicadas para esta fecha. Consulta Próximas funciones.')+'</p>';
 }
 function renderExtras(){
  const p=db.presentation||{};

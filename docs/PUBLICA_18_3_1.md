@@ -15,3 +15,7 @@ La portada debe abrir el recorrido cultural. Conectar la primera pantalla con la
 ### Precios opcionales
 
 Si falta el precio o es inválido, indicar «Precio por confirmar» y mantener la gratuidad explícita. No inferir gratuidad por ausencia del dato. Probar importes y fichas incompletas. Renovar la caché de la aplicación sin afectar el catálogo. La corrección se revierte mediante un commit nuevo. Conservar la fuente de v5 del ensayo.
+
+### Contenidos precargados · 28 de diciembre de 2026
+
+Reemplazar las preguntas sueltas por lecturas vinculadas por título y año a las películas. Ofrecer el archivo editorial aunque la programación del ensayo no coincida. Distinguir trama, interpretación y fuente. Complementar Cómo llegar con un directorio local filtrable, datos de referencia, enlaces de mapa y opciones de transporte. Sin seguimiento de ubicación, API de pago, altas en D1 ni cambios de permisos. Los textos residen en la aplicación, la cartelera sigue en su fuente única. Riesgos de homónimos y de ubicaciones desactualizadas. Comprobar año, no presentar una lectura como función, indicar que se confirme el destino. Volver a v6 del ensayo solo con autorización, comprobar la renovación de la caché y conservar los datos.

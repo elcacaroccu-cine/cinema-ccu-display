@@ -11,7 +11,7 @@
 <main>
 <nav class="shortcuts" aria-label="Navegación rápida">
 <a href="#inicio">Inicio</a><button hidden id="backSection" type="button">← Volver</button>
-<a href="#visita">Tu visita</a><a href="#compartir">Compartir</a>
+<a href="#visita">Cómo llegar</a><a href="#compartir">Compartir</a>
 </nav>
 <section class="opening" aria-labelledby="welcome">
 <img src="./butacas.jpg" width="1440" height="480" alt="" fetchpriority="high">
@@ -21,9 +21,15 @@
 </section>
 <section id="featured" aria-label="Película destacada"></section>
 <section id="miradas" aria-labelledby="lookTitle">
-<div><p class="eyebrow">Mirar de cerca</p><h2 id="lookTitle">Una pregunta para llevar a la sala</h2></div>
-<div><p id="question" aria-live="polite">Cuando una película pasa de un rostro a un lugar vacío, ¿qué empiezas a leer en ese rostro al volver a verlo?</p>
-<button type="button" id="nextQuestion" hidden>Otra pregunta ↗</button></div></section>
+<div><p class="eyebrow">Mirar de cerca</p><h2 id="lookTitle">Una pregunta para llevar a la sala</h2>
+<label for="readingSelect">Película y dirección</label><select id="readingSelect"></select>
+<p class="guideNote">Las lecturas de cine universal se pueden consultar aunque la película no esté en cartelera.</p></div>
+<div class="editorial"><div aria-live="polite" aria-atomic="true"><p class="eyebrow" id="readingTag"></p><h3 id="filmAuthor"></h3><p id="question"></p></div>
+<details id="reading"><summary>Leer la publicación</summary>
+<h4 id="essayTitle"></h4><p><strong>Trama. </strong><span id="plot"></span></p>
+<p class="eyebrow">Interpretación editorial</p><p id="essay"></p>
+<p class="guideNote">Referencia para la película</p><a id="filmSource" target="_blank" rel="noopener noreferrer"></a></details>
+<button type="button" id="nextQuestion">Otra película y su pregunta →</button></div></section>
 <div class="connection"><p id="status" role="status">Cargando la cartelera compartida…</p><button id="refresh" type="button" aria-label="Actualizar cartelera">Actualizar</button></div>
 <div id="startupProblem" class="empty" role="status" hidden><p>La cartelera tarda en cargar. Revisa tu conexión y vuelve a intentarlo.</p><button id="reloadApp" type="button">Volver a cargar</button><p><a href="https://elcacaroccu-cine.github.io/cinema-ccu-display/app/">Abrir Cinema CCU en GitHub Pages</a></p></div>
 <p id="updateNotice" hidden>Hay una nueva versión. <button id="update" type="button">Actualizar aplicación</button></p>
@@ -44,12 +50,24 @@
 <p class="eyebrow">Salas de Cine de Arte · BUAP</p><h2 id="visitTitle">Prepara tu visita</h2>
 <div class="visitGrid">
 <div><h3>Cómo llegar</h3><p>Complejo Cultural Universitario<br>Vía Atlixcáyotl 2299, Puebla, Pue.</p>
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps ↗</a></div>
+<a href="https://www.google.com/maps/dir/?api=1&amp;destination=Complejo+Cultural+Universitario+BUAP+Puebla" target="_blank" rel="noopener noreferrer">Ver ruta en Google Maps ↗</a><br><a href="#servicios">Buscar servicios cercanos ↓</a></div>
 <div><h3>Antes de salir</h3><p>Revisa la sala, el horario y el precio de tu función. También puedes consultar la dulcería antes de llegar.</p>
 <a href="#cartelera">Ver funciones</a> · <a href="#dulceria">Dulcería</a></div>
 <div><h3>Accesibilidad y servicios</h3><p>¿Necesitas una ruta sin escalones o apoyo para entrar a la sala? Consulta al CCU antes de tu visita.</p>
 <a href="https://www.complejocultural.buap.mx/contacto/" target="_blank" rel="noopener noreferrer">Contactar al CCU ↗</a></div>
 </div></section>
+<section id="servicios" class="pageSection" aria-labelledby="serviceTitle">
+<p class="eyebrow">Cómo llegar · Puebla</p><h2 id="serviceTitle">En el CCU y sus alrededores</h2>
+<p>Busca lo que necesitas antes o después de la función. Confirma el horario y el acceso con cada lugar. Las rutas se abren en Google Maps.</p>
+<div class="serviceBar"><label>¿Qué necesitas?<input type="search" id="placeSearch" placeholder="Comida, gasolina, efectivo…"></label>
+<label>Categoría<select id="placeType"><option value="">Todas las categorías</option></select></label>
+<button type="button" id="placeReset">Limpiar</button></div>
+<label class="fromCampus"><input type="checkbox" id="fromCampus" checked> Trazar rutas desde el CCU</label>
+<p class="guideNote">Desmarca la casilla para elegir otro origen en el mapa. La aplicación no solicita tu ubicación.</p>
+<a href="https://www.buap.mx/content/sistema-de-transporte-universitario-0" target="_blank" rel="noopener noreferrer">Consultar el transporte universitario BUAP ↗</a>
+<div id="placeCount" role="status"></div><div id="places"></div>
+<p class="guideNote">Directorio de referencia · Revisión del 28 de diciembre de 2026. Las lecturas y el directorio están incluidos en la aplicación. Las rutas y fuentes externas requieren conexión.</p>
+</section>
 <section id="acerca" class="about pageSection" aria-labelledby="aboutTitle"><div><p class="eyebrow">Cinema CCU · BUAP</p><h2 id="aboutTitle">Conoce Cinema CCU</h2><p>En las Salas de Cine de Arte de la BUAP reunimos películas que pocas veces llegan a las pantallas comerciales de Puebla. Cada ciclo propone una conversación entre obras, épocas y miradas. La invitación está abierta a la comunidad universitaria y al público en general.</p><div class="visitActions">
 <button type="button" id="rental" hidden aria-expanded="true" aria-controls="rentalInfo">Renta de salas de cine</button>
 <div id="rentalInfo">

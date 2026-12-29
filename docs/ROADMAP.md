@@ -147,3 +147,5 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 Rama desde la publicación 11.1, fuera de la línea multisede. Mantener las etapas originales 00–20 y la planificación de 18.4–18.8 en la rama multisede. [Alcance y reversión](PUBLICA_18_3_1.md). Pendiente de ensayo alojado y publicación.
 
 Avance de 18.3.1. Entrada cultural y precios verificados con la sesión del administrador en el ensayo de recuperación v6. Continúan pendientes las condiciones de publicación general.
+
+Actualización 18.3.1. El ensayo de recuperación v7 incorpora las primeras siete lecturas y el directorio precargado. El contenido se edita en el código. Sigue pendiente el flujo editorial periódico de 18.6. Conservar los controles de publicación y la separación de entornos.

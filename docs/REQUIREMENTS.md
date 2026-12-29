@@ -199,3 +199,7 @@ La excepción autorizada cubre una publicación de 03–07 en Sites. Los requisi
 Inicio y Volver dentro de la app, presentación del CCU, guía de visita, mapa por enlace, contacto para accesibilidad, portada ilustrativa y QR descargable de /app/. Compartir solo la URL pública canónica. Conservar la fuente única, créditos, privacidad y accesos existentes. No sustituir el QR administrable ni cambiar controles de taquilla o lobby.
 
 La entrada debe destacar la oferta cultural y dar acceso a Mirar de cerca. Las preguntas son propuestas editoriales, independientes de las fichas. Un registro sin importe debe mostrar «Precio por confirmar» a menos que esté marcado como entrada libre.
+
+### 18.3.1 · Lecturas y servicios precargados
+
+Cada pregunta debe partir de una película o una lectura publicada, con dirección, año, trama, interpretación y fuente. Identificar las coincidencias de título y año con la cartelera y mantener disponible el resto del archivo. Cómo llegar debe ofrecer un directorio útil desde la primera consulta, con categorías, búsquedas y rutas. No solicitar geolocalización ni asumir horarios.

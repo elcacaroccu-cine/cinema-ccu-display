@@ -146,3 +146,7 @@ Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se conf
 ## 18.3.1 · Entrada cultural en el ensayo privado de recuperación
 
 La imagen de butacas abre la aplicación junto con los accesos a cartelera, estrenos y Mirar de cerca. Preguntas propias sobre montaje, sonido y fuera de campo. Ensayo v5 y corrección de precio en v6 con caché de interfaz v9. En producción se conserva Sites 29.
+
+## 28 de diciembre de 2026 · Ensayo de recuperación v7
+
+Siete lecturas vinculadas a películas y 22 lugares en 11 categorías. Carga local con la interfaz v10, sin API editorial ni rastreo de ubicación. Producción y laboratorio multisede sin cambios.

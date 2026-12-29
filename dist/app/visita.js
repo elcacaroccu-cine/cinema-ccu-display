@@ -28,14 +28,6 @@
   else moveToHash();
   window.scrollTo(0,prior?.y||0);
  });
- const question=byId('question'),next=byId('nextQuestion');
- const prompts=[question.textContent,
-  'Cierra los ojos durante unos segundos. ¿Qué lugar construye el sonido y qué cambia cuando vuelves a mirar?',
-  '¿En qué momento sentiste la presencia de alguien que todavía no aparecía en el encuadre?',
-  'Al salir de la sala, elige una imagen y pregúntale a otra persona cuál recuerda. ¿En qué se parecen las dos películas que acaban de ver?'];
- let current=0;
- next.hidden=false;
- next.addEventListener('click',()=>{current=(current+1)%prompts.length;question.textContent=prompts[current]});
  const link=byId('publicLink'),send=byId('sendApp'),copy=byId('copyApp'),status=byId('shareStatus');
  if(navigator.share){
   send.hidden=false;
