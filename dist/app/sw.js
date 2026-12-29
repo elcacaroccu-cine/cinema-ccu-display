@@ -1,6 +1,6 @@
-const CACHE='cinema-ccu-app-shell-v7';
-const SHELL=['./','./index.html','./app.css','./app.js','./startup.js','./catalog.js','./branding.js','./public-links.js','./references.js','./brand-original.png','./util.js','./screenings.js','./manifest.webmanifest','./cinema-icon-180.png','./cinema-icon-192.png','./cinema-icon-512.png','./placeholder.svg'];
-const OPTIONAL=['./tmdb-logo.svg','./brand-symbol-original.png','./facebook.svg'];
+const CACHE='cinema-ccu-app-shell-v11';
+const SHELL=['./','./index.html','./app.css','./app.js','./agenda.js','./startup.js','./visita.js','./guia.js','./lecturas.js','./directorio.js','./catalog.js','./branding.js','./public-links.js','./references.js','./brand-original.png','./util.js','./screenings.js','./manifest.webmanifest','./cinema-icon-180.png','./cinema-icon-192.png','./cinema-icon-512.png','./placeholder.svg'];
+const OPTIONAL=['./butacas.jpg','./qr-cinema.svg','./tmdb-logo.svg','./brand-symbol-original.png','./facebook.svg'];
 const ROOT=new URL('./',self.location.href);
 const ASSETS=new Set(SHELL.concat(OPTIONAL).map(path=>new URL(path,ROOT).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{

@@ -141,3 +141,13 @@ Corte 153. Las cuatro comprobaciones técnicas de 02 quedan registradas. Falta l
 ## Entrega 11.1 · 17 de diciembre de 2026
 
 [Publicación verificada en Sites 29](RELEASE_11_1.md) del alcance 03–07. La tabla recoge el estado vigente y las anotaciones anteriores conservan su contexto histórico. Se mantienen 08–11 en aislamiento y 12 sin iniciar. La autorización puntual se agotó con esta entrega.
+
+### 18.3.1 · Candidata independiente para la aplicación pública
+
+Rama desde la publicación 11.1, fuera de la línea multisede. Mantener las etapas originales 00–20 y la planificación de 18.4–18.8 en la rama multisede. [Alcance y reversión](PUBLICA_18_3_1.md). Pendiente de ensayo alojado y publicación.
+
+Avance de 18.3.1. Entrada cultural y precios verificados con la sesión del administrador en el ensayo de recuperación v6. Continúan pendientes las condiciones de publicación general.
+
+Actualización 18.3.1. El ensayo de recuperación v7 incorpora las primeras siete lecturas y el directorio precargado. El contenido se edita en el código. Sigue pendiente el flujo editorial periódico de 18.6. Conservar los controles de publicación y la separación de entornos.
+
+Ensayo de recuperación v8 de 18.3.1 publicado y comprobado en Chrome de escritorio. La Agenda mensual, el contacto de Recepción y el Devocionario se revisan en la aplicación informativa. Quedan pendientes las pruebas físicas de apertura en Android y iPhone y el flujo editorial periódico. Se mantiene la numeración de etapas y la pausa de 18.1.

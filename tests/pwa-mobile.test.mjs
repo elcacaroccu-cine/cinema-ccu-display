@@ -13,7 +13,8 @@ test('Public rental information and two labelled Facebook links also exist witho
  const html=read('index.html');
  assert.match(html,/aria-controls="rentalInfo">Renta de salas de cine/);
  assert.match(html,/id="rentalInfo">[\s\S]*Asesor de Espacios[\s\S]*2617, 2645 y 2514/);
- assert.doesNotMatch(html,/href="tel:|href="[^"]*admin/);
+ assert.deepEqual(html.match(/href="tel:[^"]*"/g),['href="tel:+522222295500"']);
+ assert.doesNotMatch(html,/href="[^"]*admin/);
  const links=html.match(/<a [^>]*href="https:\/\/www\.facebook\.com\/salasdecinedearte\/"[^>]*>.*?<\/a>/g);
  assert.equal(links.length,2);
  for(const link of links){

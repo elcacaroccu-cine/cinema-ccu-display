@@ -137,3 +137,19 @@ Herramientas aisladas de exportación y recuperación. Se retiró el acceso temp
 ## 2026-12-17 · Entrega intermedia 11.1
 
 Publicada y verificada en Sites 29 la candidata 03–07 para Cinema CCU. Se confirmó la custodia de 153 y se renovó la verificación hasta 164. Se retiraron las herramientas de prueba y exportación. Se observó una actualización pendiente de la PWA y se probó el botón de actualización. La custodia en disco de 164 está por confirmar. [Decisión, evidencias y reversión](RELEASE_11_1.md). El desarrollo multisede sigue aislado.
+
+## 28 de diciembre de 2026 · 18.3.1 · Candidata para revisión
+
+- Nueva navegación, presentación, visita y difusión en la aplicación pública. Imagen ilustrativa generada para esta entrega, independiente de la ficha destacada. Orientación para instalación en Safari. Caché de la interfaz v8 y tipo MIME JPEG en el compilador.
+- Sin despliegue. Producción en Sites 29. [Límites y reversión](PUBLICA_18_3_1.md).
+
+## 18.3.1 · Entrada cultural en el ensayo privado de recuperación
+
+La imagen de butacas abre la aplicación junto con los accesos a cartelera, estrenos y Mirar de cerca. Preguntas propias sobre montaje, sonido y fuera de campo. Ensayo v5 y corrección de precio en v6 con caché de interfaz v9. En producción se conserva Sites 29.
+
+## 28 de diciembre de 2026 · Ensayo de recuperación v7
+
+Siete lecturas vinculadas a películas y 22 lugares en 11 categorías. Carga local con la interfaz v10, sin API editorial ni rastreo de ubicación. Producción y laboratorio multisede sin cambios.
+
+### 28 de diciembre de 2026 · 18.3.1 · Ensayo privado v8
+Agenda mensual por película y sala con todas las fechas disponibles y actividades. Se conserva la vista de próximas funciones. Accesibilidad enlaza a Recepción y muestra la extensión. Devocionario cinematográfico reúne las siete publicaciones y preguntas. El directorio incorpora búsqueda por plataforma, rutas y copia de dirección. Caché del shell v11. Solo se desplegó en recuperación. Reversión documentada en PUBLICA_18_3_1.md.
