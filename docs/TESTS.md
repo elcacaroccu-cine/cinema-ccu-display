@@ -726,3 +726,41 @@ sha256sum /tmp/cinema-lab.mjs
 - Chromium local temporal. El ejecutable inicial no estaba disponible y se volvió a extraer antes de repetir el recorrido. Crear Aurora con icono, abrir sus detalles, leer su QR mediante jsQR y comprobar destino exacto. Cambiar de tipo de identificación limpia el valor. Cero errores de instalabilidad en Aurora, Horizonte y red, con ámbitos separados. Sin desbordamiento horizontal en esas tres vistas, lobby Del Valle y Sedes a 320 × 640, 390 × 844 y 1366 × 768. La navegación sin conexión devolvió el aviso 503 previsto. Se corrigió el contraste del enlace de sede y se comprobó el foco, texto blanco y altura de 44 px. Se repitieron las dos regresiones y el recorrido tras el ajuste.
 - En la fuente privada, `bash scripts/build.sh` y `node scripts/validate-artifact.mjs` validaron el módulo. Sites confirmó despliegue v7 exitoso, misma política privada y dos visitantes. Lectura de lab_head con secuencias 1, 2 y 3 antes y después. No se modificaron registros para probar la versión alojada.
 - En Chrome con sesión autorizada, abrir la red y las dos sedes. Se observaron 5 funciones en conjunto, 3 en Horizonte y 2 en Del Valle, y «Instalar ahora» en las tres. En Sedes se generaron tres QR de 540 px con enlaces de descarga. En Catálogos → Responsables se vieron ambos roles y los tres tipos de identificación. La lectura del QR y las escrituras se probaron solo en local. Sin instalación física, sin verificación institucional ni validación cruzada de cuentas alojadas.
+
+## 18.3 · 28 de diciembre · Preparación
+
+La comparación SHA-256 del Worker reconstruido de la base `ffa11e6` y la fuente privada de v7 fue idéntica. Tras añadir el almacenamiento y la proyección se ejecutó `node --test --test-reporter=tap tests/{apps,network,laboratory,isolation}.test.mjs` en Node 24.24.0. Pasaron 53 de 53. Esta pasada aún no ejercita la captura de la portada.
+
+### 18.3 · Resultado de la candidata local
+
+Segunda pasada de los mismos cuatro archivos tras integrar la captura, 53/53. Se agregaron tres pruebas de identidad en tests/apps.test.mjs. Pasaron 8/8 en ese archivo. La regresión abarcó los 13 archivos disponibles en la copia de trabajo. No equivale a toda la batería histórica del repositorio.
+
+```sh
+node --test --test-reporter=tap tests/{access,apps,central,culture,distribution,isolation,laboratory,network,pages,rights,scalability,users,venues}.test.mjs
+node scripts/lab/build.mjs /tmp/ccu-18-3.mjs
+sha256sum /tmp/ccu-18-3.mjs
+```
+
+- Node 22.24.0 y 24.24.0, 144 de 144 en cada versión, sin omisiones. Los dos Worker coincidieron byte por byte. SHA-256 `3687820a4cc40742231171dff6f60389f82d8c1ab23cf14991a7e62abaeaf6ea`. De 241 100 a 251 976 bytes sin comprimir, 10 876 adicionales. No es una medición de tráfico de red.
+- Chromium local y SQLite en memoria. En la sede Horizonte de ensayo se seleccionó un PNG de prueba, se cambió el encuadre, se guardó y se comprobó el JPEG de 1440 × 480 servido por el Worker. La presentación apareció en una sola ficha de red. Del Valle siguió sin portada. Se sustituyó la foto, cambió su URL de recurso y después se retiró. Dos recorridos satisfactorios. Se abrió «Prepara tu visita» con Enter. Sin desbordamiento horizontal en el editor, la aplicación y la red a 320 × 640, 390 × 844 y 1366 × 768.
+- El recorrido de 18.2 también se repitió en local con una sede nueva. El QR leído correspondió a su ruta. La desconexión simulada devolvió el aviso 503 previsto. Sin medición de instalación física ni prueba entre cuentas alojadas. Pendiente validar la escritura y restauración de fotos en D1 alojado. Sin uso de datos institucionales.
+
+Antecedente anterior a la recuperación. Se rechazó la creación del commit remoto. La rama remota permanece en la base del PR #33, `ffa11e6`. Se conserva la implementación local `c4744c8` y se prepara un parche contra esa base. Sin PR nuevo ni despliegue de 18.3.
+
+### 18.3 · Recuperación verificada el 28 de diciembre de 2026
+
+Cinema_CCU_18_3.zip (SHA-256 c7ff8cc61718255ad3745fefb90c5187858378d0a9d70c44f9e82b2606a22015) contiene un parche conjunto, sin los objetos originales de c4744c8 y 9306e62. La base de ambas ramas fue ffa11e6. Se comprobó el parche antes de aplicarlo, su aplicación inversa en seco y git diff --cached --check. Los 19 archivos recuperados producen el árbol 39c6a5aaf0a4ee6ad046e11e47444a98d847e9c5 del commit 065eda3 en GitHub.
+
+El Worker generado desde la base coincide byte por byte con worker/index.js de Sites v7 (091f054). Se repitieron los comandos anteriores con Node 22.24.0 y 24.24.0. En ambos pasaron 144/144 y se reprodujo el SHA-256 de la candidata. En una copia aislada de v7 con el Worker candidato, bash scripts/build.sh y node scripts/validate-artifact.mjs validaron el módulo y su exportación fetch.
+
+La revisión de Sites indicó cero visitantes externos. Se mantiene en pausa 18.1 sin alterar accesos. No se repitió el recorrido visual anterior ni se hicieron pruebas físicas, escrituras alojadas o despliegues. Permanecen pendientes la restauración por sede y las verificaciones indicadas en IDENTITY_18_3.md.
+
+Batería completa adicional con node --test --test-reporter=tap tests/*.test.mjs en Linux. Node 22.24.0 y 24.24.0 pasaron 289/289 cada uno, sin fallos, cancelaciones ni omisiones. Incluye los 144 casos anteriores y simulaciones locales de hasta 50 sedes. Estas simulaciones no miden la capacidad del servicio alojado.
+
+### 18.3 · Publicación privada v8 · 28 de diciembre de 2026
+
+Sobre 682e2fd se recompiló el Worker y se cotejó con la candidata de las dos versiones de Node. Pasaron 19/19 con Node 24.24.0 y `node --test tests/apps.test.mjs tests/isolation.test.mjs`. En Sites cambió únicamente worker/index.js respecto a 091f054. Se ejecutaron bash scripts/build.sh y node scripts/validate-artifact.mjs. Fuente cbefe851e541950e11d888ed134628d0e1182829, despliegue appgdep_6b32ceec06948191b22647a52ece70c2 exitoso. Política de acceso sin cambio, cero visitantes externos. Lectura de lab_head antes y después idéntica en las filas obtenidas (secuencias 1, 2, 3). Producción continúa en v29.
+
+Chrome autenticado. Red con 5 funciones en 2 sedes, Horizonte con 3 y Del Valle con 2. Coordinación → Sedes mostró los campos de portada, encuadre, nombre corto, presentación, llegada y accesibilidad. La vista previa reflejó el texto de prueba, que se retiró sin guardar. Al abrir los tres apartados de QR aparecieron tres lienzos de 540 × 540 y sus enlaces de descarga. Chrome registró mensajes de cierre de canal asíncrono de origen sin determinar, sin impedir estas comprobaciones.
+
+Sin carga ni restauración de fotos en D1 alojado, lectura física de QR, instalación en dispositivos o contraste entre cuentas. Mantener 18.1 en pausa. Reversión a v7 conforme a IDENTITY_18_3.md con autorización independiente y resguardo de medios.

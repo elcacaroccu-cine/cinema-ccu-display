@@ -348,3 +348,7 @@ Antes de recopilar datos reales, definir la finalidad, los permisos de consulta,
 ## Aplicaciones por sede y general · 18.2
 
 Cada sede activa dispone de su enlace y QR, identidad de instalación, nombre, imagen, color, ubicación, redes y cartelera propia. La aplicación general reúne la programación accesible y enlaza cada sede. Mantener un único origen de programación, la vigencia de derechos y los permisos por sede. No incluir controles administrativos, números de identificación ni datos de sesión en los QR. [Ensayo privado v7](APPS_18_2.md). La apertura pública y las pruebas en dispositivos quedan pendientes.
+
+## Personalización de la aplicación por sede · 18.3
+
+Coordinación puede personalizar el nombre de instalación, la presentación, la fotografía panorámica y los datos de visita de cada sede. Conservar el sello universitario, la identidad de instalación, el enlace, el QR, el icono individual y la programación. Permitir vista previa, encuadre sin deformar, texto alternativo, sustitución y retirada de la portada. La red recoge la presentación y la identidad visual sin duplicar la agenda. Las sedes anteriores siguen funcionando sin llenar campos nuevos. [Criterios y límites](IDENTITY_18_3.md).

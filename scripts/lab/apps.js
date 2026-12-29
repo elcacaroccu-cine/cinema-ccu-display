@@ -10,6 +10,7 @@ function installLinks(path,title){
 function brandingFields(x,field,select){
  return '<fieldset class="identity"><legend>Aplicación de la sede</legend>'+
  select('tone','Color de la aplicación',[['carmesi','Carmesí'],['azul','Azul'],['pino','Verde pino'],['ciruela','Ciruela']],x.tone)+
+ identityFields(x,field,select)+
  field('socialName','Red social o sitio web',x.socialName,'text','maxlength="40" placeholder="Facebook"')+
  field('socialUrl','Enlace HTTPS',x.socialUrl,'url','maxlength="600"')+
  field('secondName','Otra red',x.secondName,'text','maxlength="40" placeholder="Instagram"')+
@@ -23,7 +24,7 @@ function brandingFields(x,field,select){
 function brandData(p,old){
  const tone=p.tone??old?.tone??'carmesi';
  requireLab(Object.hasOwn(tones,tone),'Color no válido.');
- const data={tone};
+ const data={tone,...identityData(p,old)};
  for(const prefix of ['social','second']){
   const n=prefix+'Name',url=prefix+'Url';
   data[n]=cleanLab(p[n]??old?.[n]??'',40,true);
@@ -63,12 +64,18 @@ function appIconUrl(v,n){
  return venueApp(v.alias)+'icon-'+n+'.png?v='+(v.iconTag||'ccu');
 }
 async function appResource(db,owner,v,file){
+ if(file==='portada.jpg'){
+  requireLab(v.coverTag,'Sin portada.',404);
+  const row=await db.prepare('SELECT jpeg FROM lab_cover WHERE owner=? AND alias=?').bind(owner,v.alias).first();
+  requireLab(row,'Sin portada.',404);
+  return sendLab(new Uint8Array(row.jpeg),'image/jpeg');
+ }
  if(file==='sw.js')return sendLab(assets['/red/sw.js'][0],'text/javascript');
  if(file==='app.webmanifest'){
   const path=venueApp(v.alias);
   const data={...JSON.parse(assets['/red/app.webmanifest'][0]),id:path,scope:path,start_url:path,
-   name:v.name,short_name:Array.from(v.name.replace(/^Cineclub\s+/i,'')||v.name).slice(0,16).join(''),
-   description:'Programación de '+v.name,theme_color:tones[v.tone]||tones.carmesi,
+   name:v.name,short_name:v.appName||Array.from(v.name.replace(/^Cineclub\s+/i,'')||v.name).slice(0,16).join(''),
+   description:v.intro||'Programación de '+v.name,theme_color:tones[v.tone]||tones.carmesi,
    icons:[192,512].map(n=>({src:appIconUrl(v,n),type:'image/png',sizes:n+'x'+n,purpose:'any'}))};
   return sendLab(JSON.stringify(data),'application/manifest+json');
  }
@@ -82,7 +89,8 @@ async function appResource(db,owner,v,file){
 function appDocument(model,v,version){
  const color=tones[v.tone]||tones.carmesi;
  const socials=['social','second'].filter(k=>v[k+'Url']).map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(v[k+'Url'])+'">'+esc(v[k+'Name'])+' ↗</a>').join('');
- const extras={install:installTools,links:socials,icon:appIconUrl(v,192)};
+ const extras={cover:v.coverTag?'<img class="venue-cover" src="'+coverPath(v)+'" alt="'+esc(v.coverAlt||'')+'" width="1440" height="480">':'',
+  presentation:v.intro?'<p class="presentation">'+esc(v.intro)+'</p>':'',visit:visitDetails(v),install:installTools,links:socials,icon:appIconUrl(v,192)};
  return '<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'+
   '<title>'+esc(v.name)+' · Cartelera</title><meta name="theme-color" content="'+color+'">'+
   '<link rel="apple-touch-icon" href="'+extras.icon+'"><link rel="manifest" href="app.webmanifest" crossorigin="use-credentials">'+

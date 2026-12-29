@@ -91,3 +91,50 @@ test('ID-01 · tres opciones, sin números en D1, vistas ni errores',async t=>{
   }
  }
 });
+
+test('18.3 · identidad actualizada, información de visita y separación de perfiles',async t=>{
+ const {request,save}=fixture(t);
+ const before=await (await request(path)).text();
+ const version=before.match(/data-version="(\w+)"/)[1];
+ assert.equal((await save({appName:'Pino',intro:'<b>Ensayo</b>',arrival:'Puerta 2',accessInfo:'Elevador'})).status,200);
+ const r=await request(path+'?version='+version);
+ assert.equal(r.status,200);
+ const body=await r.text();
+ assert.match(body,/&lt;b&gt;Ensayo/);
+ assert.match(body,/Prepara tu visita/);
+ assert.match(body,/Puerta 2/);
+ assert.match(body,/Elevador/);
+ const m=await (await request(path+'app.webmanifest')).json();
+ assert.equal(m.short_name,'Pino');
+ assert.equal(m.id,path);
+ const net=await (await request('/red/agenda.json')).json();
+ assert.equal(net.sites.find(v=>v.alias==='horizonte').brand.intro,'<b>Ensayo</b>');
+ assert.doesNotMatch(JSON.stringify(net),/Puerta 2|Elevador|coverTag/);
+ for(const other of ['/aplicacion/valle/','/cartelera/horizonte/lobby/'])
+  assert.doesNotMatch(await (await request(other)).text(),/Puerta 2|Elevador|Prepara tu visita/);
+ assert.equal((await save({address:'Otra plaza'},2)).status,200);
+ assert.match(await (await request(path)).text(),/Elevador/);
+ assert.equal((await save({appName:'',arrival:'',accessInfo:'',intro:''},3)).status,200);
+ assert.doesNotMatch(await (await request(path)).text(),/Prepara tu visita|Elevador/);
+});
+test('18.3 · se rechazan archivos inválidos, versiones anteriores y cambios ajenos',async t=>{
+ const {request,save}=fixture(t);
+ for(const bad of [{appName:'a'.repeat(17)},{intro:'a'.repeat(161)},{arrival:'a'.repeat(201)},
+  {cover:'abc'},{cover:'invalid*'},{cover:'a'.repeat(240004)},{cover:'x',removeCover:'yes'},
+  {cover:readFileSync(new URL('../dist/app/cinema-icon-192.png',import.meta.url)).toString('base64')}]){
+  assert.equal((await save(bad)).status,400);
+ }
+ assert.equal((await save({role:'horizonte',intro:'Ajeno'})).status,403);
+ assert.equal((await request(path+'portada.jpg')).status,404);
+ assert.equal((await request(path+'portada.jpg',null,'')).status,401);
+ assert.equal((await save({intro:'Primera'})).status,200);
+ assert.equal((await save({intro:'Otra'})).status,409);
+ assert.match(await (await request(path)).text(),/Primera/);
+});
+test('18.3 · Coordinación dispone de vista previa y las sedes sin portada siguen siendo válidas',async t=>{
+ const {request}=fixture(t);
+ const form=await (await request('/?vista=venues')).text();
+ for(const key of ['data-photo','data-cover','brand-preview','name="appName"','name="accessInfo"','name="intro"','name="arrival"'])assert.ok(form.includes(key));
+ assert.doesNotMatch(await (await request('/?vista=venues&perfil=sede')).text(),/data-cover/);
+ assert.doesNotMatch(await (await request(path)).text(),/venue-cover|Prepara tu visita/);
+});

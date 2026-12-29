@@ -36,7 +36,7 @@ async function handleLab(req,env){
  requireLab(user,'Inicia sesión en el laboratorio privado.',401);
  const write=req.method==='POST'&&path==='/guardar';
  requireLab(write||req.method==='GET','Método no permitido.',405);
- const limit=340000;
+ const limit=720000;
  if(write){
   requireLab(req.headers.get('origin')===u.origin&&req.headers.get('X-CCU')==='ensayo','Solicitud de otro origen.',403);
   requireLab(req.headers.get('content-type')?.split(';')[0]==='application/x-www-form-urlencoded','Formato no válido.',415);
@@ -53,7 +53,7 @@ async function handleLab(req,env){
   }
   return sendLab(type==='image/png'?Uint8Array.from(atob(body),c=>c.charCodeAt(0)):body,type);
  }
- const app=path.match(/^\/aplicacion\/([a-z0-9-]{1,50})\/(app\.webmanifest|icon-(?:192|512)\.png|sw\.js)?$/);
+ const app=path.match(/^\/aplicacion\/([a-z0-9-]{1,50})\/(app\.webmanifest|icon-(?:192|512)\.png|portada\.jpg|sw\.js)?$/);
  const match=app||path.match(/^\/cartelera\/([a-z0-9-]{1,50})\/(lobby\/)?$/);
  requireLab(write||match||['/','/red/agenda.json','/red/cultura.json'].includes(path),'Página no disponible.',404);
  const observing=q.get('vista')==='observatorio'&&(write||path==='/');
@@ -68,14 +68,15 @@ async function handleLab(req,env){
  }
  let p;
  if(write){
-  const raw=await req.text();
-  requireLab(new TextEncoder().encode(raw).length<=limit,'Formulario demasiado largo.',413);
+  const raw=await req.text(),length=new TextEncoder().encode(raw).length;
+  requireLab(length<=limit,'Formulario demasiado largo.',413);
   const parsed=new URLSearchParams(raw);
-  const hasIcon=parsed.has('icon192')||parsed.has('icon512');
-  requireLab(hasIcon||new TextEncoder().encode(raw).length<=65536,'El formulario supera 64 KiB.',413);
-  for(const key of ['icon192','icon512','idKind','idValue'])requireLab(parsed.getAll(key).length<=1,'Indica una sola identificación.');
+  const hasMedia=parsed.has('icon192')||parsed.has('icon512')||parsed.has('cover');
+  if(!parsed.has('cover'))requireLab(length<=340000,'Formulario demasiado largo.',413);
+  requireLab(hasMedia||length<=65536,'El formulario supera 64 KiB.',413);
+  for(const key of ['icon192','icon512','idKind','idValue','cover','removeCover','appName','intro','arrival','accessInfo','coverAlt'])requireLab(parsed.getAll(key).length<=1,'No repitas campos del formulario.');
   p=Object.fromEntries(parsed);
-  if(hasIcon)requireLab(!assigned&&p.role==='central'&&['createVenue','venue'].includes(p.op),'Icono no permitido.',403);
+  if(hasMedia)requireLab(!assigned&&p.role==='central'&&['createVenue','venue'].includes(p.op),'Imagen no permitida.',403);
   if(p.op==='catalog'&&p.kind==='people')requireLab(Object.keys(p).every(k=>
    ['op','role','alias','id','rev','tab','kind','name','duty','note','idKind','idValue'].includes(k)),'Campo inesperado.');
   for(const key of ['targets','weekdays'])if(parsed.has(key))p[key]=parsed.getAll(key).filter(Boolean).join(',');
@@ -86,7 +87,7 @@ async function handleLab(req,env){
  const clock=await labClock(db,owner,alias,today,sample);
  if(match||assigned)requireLab(clock.published!=null,'Sede desconocida.',404);
  const audience=!write&&path!=='/';
- const versionFor=c=>digestLab(JSON.stringify(['18.2',owner,assigned,path,today,selected,q.get('dia'),
+ const versionFor=c=>digestLab(JSON.stringify(['18.3',owner,assigned,path,today,selected,q.get('dia'),
    ...(match?[c.shared,c.published]:[c.feed])]));
  if(audience&&!app?.[2]&&q.has('version')&&q.get('version')===await versionFor(clock))return sendLab(null,'text/plain',204);
  const run=write?(p.op==='show'&&p.id):((q.get('vista')||'agenda')==='agenda'&&q.get('editar'));

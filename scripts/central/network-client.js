@@ -102,8 +102,18 @@
    if(!cards.length&&(free.checked||filter))continue;
    const block=element('section',undefined,'venue'),head=element('div',undefined,'head');
    const info=element('div'),local=element('div',undefined,'local'),clock=element('time');
+   if(!sample&&v.brand){
+    head.dataset.tone=v.brand.tone;
+    if(v.brand.icon||v.logo){
+     const mark=element('img',undefined,'site-mark');
+     mark.alt='';mark.width=52;mark.height=52;mark.loading='lazy';
+     mark.addEventListener('error',()=>{mark.hidden=true},{once:true});
+     mark.src=v.logo||v.brand.icon;info.append(mark);
+    }
+   }
    if(v.name!==v.club)info.append(element('p',v.club,'eyebrow'));
    info.append(element('h3',v.name));
+   if(v.brand?.intro)info.append(element('p',v.brand.intro,'venue-intro'));
    if(!sample&&new URLSearchParams(location.search).get('app')==='1'&&/^[a-z0-9-]+$/.test(v.alias)){
     const link=element('a','Aplicación de la sede ↗');link.className='venue-link';link.href='/aplicacion/'+v.alias+'/';info.append(link);
    }
